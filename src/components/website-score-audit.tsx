@@ -23,7 +23,16 @@ export const WebsiteScoreAudit: React.FC = () => {
 
   const handleScan = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!url) return;
+    const trimmedUrl = url.trim();
+    if (!trimmedUrl) {
+      setErrorInfo(
+        "Lütfen skorunu öğrenmek istediğiniz web sitesi adresinizi giriniz (Örn: www.firmaniz.com)."
+      );
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 100);
+      return;
+    }
     if (phone && !kvkkConsent) {
       setErrorInfo(
         "Telefon numaranız ile iletişime geçebilmemiz için lütfen KVKK Aydınlatma Metni'ni onaylayınız."
@@ -43,7 +52,7 @@ export const WebsiteScoreAudit: React.FC = () => {
       const res = await fetch("/api/pagespeed", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
+        body: JSON.stringify({ url: trimmedUrl }),
       });
 
       const data = await res.json();
@@ -67,7 +76,7 @@ export const WebsiteScoreAudit: React.FC = () => {
             body: JSON.stringify({
               type: "HIZ_SKORU",
               phone,
-              siteUrl: url,
+              siteUrl: trimmedUrl,
               sector: sector || "Belirtilmedi",
               notes: `Canlı PageSpeed - Performans: ${perf}/100, SEO: ${seo}/100, Best Practices: ${bp}/100, LCP: ${data.data.lcp}, FCP: ${data.data.fcp}, CLS: ${data.data.cls}`,
               source: "Hız & SEO Testi Bölümü (#skor-ogren)",
@@ -127,7 +136,7 @@ export const WebsiteScoreAudit: React.FC = () => {
         </div>
 
         <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#141414] p-6 shadow-2xl sm:p-10">
-          <form onSubmit={handleScan} aria-busy={isScanning} className="space-y-6">
+          <form onSubmit={handleScan} noValidate aria-busy={isScanning} className="space-y-6">
             <WebsiteAuditInputs
               url={url}
               setUrl={setUrl}

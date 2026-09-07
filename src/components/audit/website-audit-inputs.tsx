@@ -53,12 +53,11 @@ export const WebsiteAuditInputs: React.FC<WebsiteAuditInputsProps> = ({
             <Globe className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
             <input
               id="audit-url-input"
-              type="url"
+              type="text"
               inputMode="url"
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              required
               placeholder="www.firmaniz.com"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
