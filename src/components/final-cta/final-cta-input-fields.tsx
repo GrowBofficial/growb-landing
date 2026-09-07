@@ -51,12 +51,13 @@ export const FinalCtaInputFields: React.FC<FinalCtaInputFieldsProps> = ({
           <input
             id="final-name"
             type="text"
+            autoCapitalize="words"
             value={name}
             onFocus={() => onFieldFocus("name")}
             onBlur={() => onFieldBlur("name")}
             onChange={(e) => setName(e.target.value)}
             placeholder="Örn: Mehmet Elma"
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-[#FFC300] focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-base text-white placeholder-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
           />
         </div>
 
@@ -70,13 +71,14 @@ export const FinalCtaInputFields: React.FC<FinalCtaInputFieldsProps> = ({
           <input
             id="final-phone"
             type="tel"
+            inputMode="tel"
             required
             value={phone}
             onFocus={() => onFieldFocus("phone")}
             onBlur={() => onFieldBlur("phone")}
             onChange={(e) => setPhone(e.target.value)}
             placeholder={SITE_CONFIG.phone}
-            className="w-full rounded-xl border border-[#FFC300]/50 bg-white/5 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-[#FFC300] focus:outline-none"
+            className="w-full rounded-xl border border-[#FFC300]/50 bg-white/5 px-4 py-3 text-base text-white placeholder-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
           />
         </div>
       </div>
@@ -97,7 +99,7 @@ export const FinalCtaInputFields: React.FC<FinalCtaInputFieldsProps> = ({
             onBlur={() => onFieldBlur("sector")}
             onChange={(e) => setSector(e.target.value)}
             placeholder="Örn: Evden Eve Nakliyat, Klinik, Otel..."
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-[#FFC300] focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-base text-white placeholder-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
           />
         </div>
 
@@ -114,7 +116,7 @@ export const FinalCtaInputFields: React.FC<FinalCtaInputFieldsProps> = ({
                   key={slot}
                   type="button"
                   onClick={() => setAppointmentTime(slot)}
-                  className={`rounded-lg px-2 py-2 text-center text-xs font-medium transition-all ${
+                  className={`min-h-[40px] rounded-lg px-2 py-2 text-center text-xs font-medium transition-all ${
                     isSelected
                       ? "border border-[#FFC300] bg-[#FFC300]/20 text-[#FFC300]"
                       : "border border-white/5 bg-white/5 text-neutral-400 hover:text-white"
@@ -143,7 +145,7 @@ export const FinalCtaInputFields: React.FC<FinalCtaInputFieldsProps> = ({
           onBlur={() => onFieldBlur("notes")}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Örn: 15 dakikalık strateji görüşmesinde Google reklamlarımızı ve web sitemizi değerlendirmek istiyoruz..."
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-[#FFC300] focus:outline-none"
+          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-base text-white placeholder-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
         />
       </div>
     </>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Gauge, ArrowUpRight, RefreshCw, ShieldCheck, Activity } from "lucide-react";
 import { WebsiteAuditResult, AuditData } from "./audit/website-audit-result";
 import { WebsiteAuditError } from "./audit/website-audit-error";
@@ -19,6 +19,7 @@ export const WebsiteScoreAudit: React.FC = () => {
   );
   const [result, setResult] = useState<AuditData | null>(null);
   const [errorInfo, setErrorInfo] = useState<string | null>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const handleScan = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,6 +28,9 @@ export const WebsiteScoreAudit: React.FC = () => {
       setErrorInfo(
         "Telefon numaranız ile iletişime geçebilmemiz için lütfen KVKK Aydınlatma Metni'ni onaylayınız."
       );
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 100);
       return;
     }
 
@@ -45,6 +49,9 @@ export const WebsiteScoreAudit: React.FC = () => {
       const data = await res.json();
       if (res.ok && data.success && data.data) {
         setResult(data.data);
+        setTimeout(() => {
+          resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 100);
         if (phone && kvkkConsent) {
           trackLead({
             formId: "speed_audit_form",
@@ -74,12 +81,18 @@ export const WebsiteScoreAudit: React.FC = () => {
           data.error ||
             "Web sitenize Google sunucuları üzerinden erişilemedi. Alan adınız yayında olmayabilir."
         );
+        setTimeout(() => {
+          resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 100);
       }
     } catch (err) {
       console.error("Audit fetch error:", err);
       setErrorInfo(
         "Bağlantı zaman aşımına uğradı. Lütfen URL adresinizi kontrol edip tekrar deneyiniz."
       );
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 100);
     } finally {
       setIsScanning(false);
     }
@@ -137,7 +150,7 @@ export const WebsiteScoreAudit: React.FC = () => {
               <button
                 type="submit"
                 disabled={isScanning}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FFC300] px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#0A0A0A] shadow-lg transition-all hover:bg-[#e6b000] focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FFC300] px-8 py-3.5 text-sm font-extrabold tracking-wider text-[#0A0A0A] shadow-lg transition-all hover:bg-[#e6b000] focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {isScanning ? (
                   <>
@@ -165,9 +178,10 @@ export const WebsiteScoreAudit: React.FC = () => {
             </div>
           )}
 
-          {errorInfo && !isScanning && <WebsiteAuditError errorInfo={errorInfo} url={url} />}
-
-          {result && !isScanning && <WebsiteAuditResult result={result} />}
+          <div ref={resultsRef}>
+            {errorInfo && !isScanning && <WebsiteAuditError errorInfo={errorInfo} url={url} />}
+            {result && !isScanning && <WebsiteAuditResult result={result} />}
+          </div>
         </div>
       </div>
     </section>

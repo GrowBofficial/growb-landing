@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { ArrowRight, Sparkles, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/data/content";
 import type { HivePollen } from "@/data/hero-pollens-data";
@@ -17,8 +17,8 @@ import { ConsultationModal } from "@/components/hero/consultation-modal";
 
 export const Hero: React.FC = () => {
   const [variant, setVariant] = useState<HeroVariantKey>("control");
-  const [revealedCount, setRevealedCount] = useState<number>(1);
-  const [isCompleted, setIsCompleted] = useState<boolean>(false);
+  const [revealedCount, setRevealedCount] = useState<number>(13);
+  const [isCompleted, setIsCompleted] = useState<boolean>(true);
   const [hoveredPollen, setHoveredPollen] = useState<HivePollen | null>(null);
   const [isAnalysisModalOpen, setIsAnalysisModalOpen] = useState(false);
 
@@ -27,96 +27,11 @@ export const Hero: React.FC = () => {
   }, []);
 
   const copy = HERO_COPY_VARIANTS[variant];
-  const revealedCountRef = useRef(1);
-  const isCompletedRef = useRef(false);
-  const lastWheelTimeRef = useRef(0);
 
-  useEffect(() => {
-    revealedCountRef.current = revealedCount;
-    isCompletedRef.current = isCompleted;
-  }, [revealedCount, isCompleted]);
-
-  // HERO KİLİT MEKANİZMASI: 13 Polen Dolana Kadar Sayfa Kilitlidir
-  // (WCAG: prefers-reduced-motion, mobil dokunmatik ve klavye gezintisinde kilit devre dışıdır)
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile =
-      window.innerWidth < 1024 || "ontouchstart" in window || navigator.maxTouchPoints > 0;
-
-    if (prefersReducedMotion || isMobile) {
-      setRevealedCount(13);
-      setIsCompleted(true);
-      return;
-    }
-
-    if ("scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "manual";
-    }
-    if (window.scrollY > 0 && !isCompletedRef.current) {
-      window.scrollTo(0, 0);
-    }
-
-    const setLock = (locked: boolean) => {
-      document.documentElement.style.overflow = document.body.style.overflow = locked
-        ? "hidden"
-        : "";
-      document.documentElement.style.height = document.body.style.height = locked ? "100%" : "";
-    };
-    setLock(!isCompleted);
-
-    const advancePollen = (dir: number) => {
-      setRevealedCount((prev) => {
-        if (dir > 0) {
-          const next = Math.min(13, prev + 1);
-          if (next === 13) {
-            setTimeout(() => {
-              setIsCompleted(true);
-              setLock(false);
-            }, 400);
-          }
-          return next;
-        }
-        return Math.max(1, prev - 1);
-      });
-    };
-
-    const handleWheel = (e: WheelEvent) => {
-      if (isCompletedRef.current) return;
-      e.preventDefault();
-      e.stopPropagation();
-
-      const now = Date.now();
-      if (now - lastWheelTimeRef.current < 160) return;
-      lastWheelTimeRef.current = now;
-      advancePollen(e.deltaY > 0 ? 1 : -1);
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (["Tab", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].includes(e.key)) {
-        setRevealedCount(13);
-        setIsCompleted(true);
-        setLock(false);
-      }
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: false });
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.documentElement.style.overflow = document.body.style.overflow = "";
-      document.documentElement.style.height = document.body.style.height = "";
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isCompleted]);
-
+  // Kovan varsayılan olarak 13 polenle tam ve sayfa serbest akışta başlar (Mobil & Masaüstü kilitlenmez)
   const completeInstantly = () => {
     setRevealedCount(13);
     setIsCompleted(true);
-    document.documentElement.style.overflow = document.body.style.overflow = "";
-    document.documentElement.style.height = document.body.style.height = "";
   };
 
   return (

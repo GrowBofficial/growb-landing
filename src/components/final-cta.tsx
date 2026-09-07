@@ -183,16 +183,16 @@ export const FinalCta: React.FC = () => {
                     onFieldBlur={onFieldBlur}
                   />
 
-                  <div className="flex select-none items-start gap-2.5 text-xs text-neutral-400">
+                  <div className="flex select-none items-start gap-2.5 rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-xs text-neutral-300">
                     <input
                       id="kvkk-consent-final"
                       type="checkbox"
                       required
                       checked={kvkkConsent}
                       onChange={(e) => setKvkkConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 cursor-pointer rounded border border-white/20 bg-white/5 text-[#FFC300] accent-[#FFC300] focus:ring-[#FFC300]"
+                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border border-white/20 bg-white/5 text-[#FFC300] accent-[#FFC300] focus:ring-[#FFC300]"
                     />
-                    <label htmlFor="kvkk-consent-final" className="cursor-pointer">
+                    <label htmlFor="kvkk-consent-final" className="cursor-pointer text-neutral-400">
                       <Link
                         href="/kvkk-aydinlatma-metni"
                         target="_blank"
@@ -214,7 +214,7 @@ export const FinalCta: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting || !kvkkConsent}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FFC300] py-4 text-sm font-extrabold tracking-tight text-[#0A0A0A] shadow-[0_10px_25px_rgba(255,195,0,0.35)] transition-all hover:scale-[1.01] hover:bg-[#FFA000] focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50 sm:text-base"
+                    className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FFC300] py-4 text-sm font-extrabold tracking-tight text-[#0A0A0A] shadow-[0_10px_25px_rgba(255,195,0,0.35)] transition-all hover:scale-[1.01] hover:bg-[#FFA000] focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50 sm:text-base"
                   >
                     {isSubmitting ? (
                       <span>Randevu Talebi Telegram&apos;a İletiliyor...</span>

@@ -86,12 +86,12 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="service-modal-title"
-            className="animate-in zoom-in-95 slide-in-from-bottom-5 relative z-10 w-full max-w-lg select-text rounded-3xl border border-white/15 bg-[#111111] p-6 shadow-2xl duration-200 sm:p-8"
+            className="animate-in zoom-in-95 slide-in-from-bottom-5 relative z-10 my-auto max-h-[92vh] w-full max-w-lg select-text overflow-y-auto rounded-3xl border border-white/15 bg-[#111111] p-5 shadow-2xl duration-200 sm:p-8"
           >
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-5 top-5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-neutral-300 transition-colors hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-[#FFC300]"
+              className="absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-neutral-300 transition-colors hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-[#FFC300]"
               aria-label="Kapat"
             >
               <X className="h-4 w-4" />
@@ -106,7 +106,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 <h3 id="service-modal-title" className="mb-2 text-2xl font-black text-white">
                   {service.title}
                 </h3>
-                <p className="mb-6 text-sm text-neutral-400">
+                <p className="mb-5 text-xs text-neutral-400 sm:text-sm">
                   Bu uzmanlık alanımız hakkında detaylı bilgi, kapsam ve işletmenize özel teklif
                   almak için numaranızı iletin.
                 </p>
@@ -145,10 +145,11 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                     <input
                       id="service-author-name"
                       type="text"
+                      autoCapitalize="words"
                       placeholder="Adınız ve Soyadınız"
                       value={detailForm.name}
                       onChange={(e) => setDetailForm({ ...detailForm, name: e.target.value })}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-[#FFC300] focus:outline-none"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-base text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
                     />
                   </div>
 
@@ -162,39 +163,43 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                     <input
                       id="service-phone"
                       type="tel"
+                      inputMode="tel"
                       required
                       placeholder="05XX XXX XX XX"
                       value={detailForm.phone}
                       onChange={(e) => setDetailForm({ ...detailForm, phone: e.target.value })}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-[#FFC300] focus:outline-none"
+                      className="w-full rounded-xl border border-[#FFC300]/40 bg-white/5 px-4 py-3 text-base text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
                     />
 
                     <label
                       htmlFor="service-note"
-                      className="mb-1 mt-4 block font-mono text-xs text-neutral-300"
+                      className="mb-1 mt-3.5 block font-mono text-xs text-neutral-300"
                     >
                       Eklemek İstediğiniz Not (Opsiyonel)
                     </label>
                     <textarea
                       id="service-note"
                       rows={2}
-                      placeholder="Örn: Mevcut sitemiz var, bu hizmetle dönüşümleri artırmak istiyoruz..."
+                      placeholder="Örn: Mevcut sitemiz var, dönüşümleri artırmak istiyoruz..."
                       value={detailForm.note}
                       onChange={(e) => setDetailForm({ ...detailForm, note: e.target.value })}
-                      className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-[#FFC300] focus:outline-none"
+                      className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-base text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
                     />
                   </div>
 
-                  <div className="flex select-none items-start gap-2 pt-1 text-xs text-neutral-400">
+                  <div className="flex select-none items-start gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] p-2.5 text-xs text-neutral-300">
                     <input
                       id="kvkk-consent-service"
                       type="checkbox"
                       required
                       checked={kvkkConsent}
                       onChange={(e) => setKvkkConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 cursor-pointer rounded border border-white/20 bg-white/5 text-[#FFC300] accent-[#FFC300]"
+                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border border-white/20 bg-white/5 text-[#FFC300] accent-[#FFC300]"
                     />
-                    <label htmlFor="kvkk-consent-service" className="cursor-pointer">
+                    <label
+                      htmlFor="kvkk-consent-service"
+                      className="cursor-pointer text-neutral-400"
+                    >
                       <Link
                         href="/kvkk-aydinlatma-metni"
                         target="_blank"
@@ -202,15 +207,14 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                       >
                         KVKK Aydınlatma Metni
                       </Link>
-                      &apos;ni okudum, iletişim kurulması amacıyla verilerimin işlenmesine açık rıza
-                      veriyorum. *
+                      &apos;ni okudum, verilerimin işlenmesine açık rıza veriyorum. *
                     </label>
                   </div>
 
                   <button
                     type="submit"
                     disabled={isDetailSubmitting || !kvkkConsent}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FFC300] py-3.5 text-sm font-black tracking-tight text-[#0A0A0A] shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                    className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FFC300] py-3.5 text-sm font-black tracking-tight text-[#0A0A0A] shadow-lg transition-all hover:bg-[#FFA000] active:scale-[0.98] disabled:opacity-50"
                   >
                     {isDetailSubmitting ? (
                       <span>İletiliyor...</span>
@@ -238,7 +242,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => trackWhatsAppClick("service_modal_success", service.title)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3.5 text-sm font-bold tracking-tight text-white shadow-lg transition-all hover:bg-emerald-400"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3.5 text-sm font-bold tracking-tight text-white shadow-lg transition-all hover:bg-emerald-400"
                 >
                   <MessageSquare className="h-4 w-4" />
                   <span>WhatsApp ile Hızlı Bağlan</span>

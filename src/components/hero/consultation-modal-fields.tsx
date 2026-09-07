@@ -64,7 +64,7 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
             <span>15 Dk Görüşme</span>
           </div>
         </div>
-        <div className="grid grid-cols-4 gap-1.5">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {DATE_OPTIONS.map((d) => {
             const isSelected = formData.appointmentDate === d;
             return (
@@ -72,7 +72,7 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
                 key={d}
                 type="button"
                 onClick={() => setFormData((prev) => ({ ...prev, appointmentDate: d }))}
-                className={`rounded-lg px-2 py-1.5 text-xs font-bold transition-all ${
+                className={`min-h-[36px] rounded-lg px-2 py-1.5 text-xs font-bold transition-all ${
                   isSelected
                     ? "bg-[#FFC300] text-black shadow-sm"
                     : "border border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10"
@@ -96,7 +96,7 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
                   key={t}
                   type="button"
                   onClick={() => setFormData((prev) => ({ ...prev, appointmentTime: t }))}
-                  className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold transition-all ${
+                  className={`min-h-[36px] rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold transition-all ${
                     isSelected
                       ? "border border-[#FFC300] bg-[#FFC300]/20 text-[#FFC300]"
                       : "border border-white/5 bg-white/5 text-neutral-400 hover:text-white"
@@ -122,7 +122,7 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
                   key={c.id}
                   type="button"
                   onClick={() => setFormData((prev) => ({ ...prev, meetingType: c.id }))}
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition-all ${
+                  className={`flex min-h-[38px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition-all ${
                     isSelected
                       ? "border border-[#FFC300]/50 bg-[#FFC300]/15 text-[#FFC300]"
                       : "border border-white/10 bg-white/5 text-neutral-400 hover:text-white"
@@ -146,12 +146,13 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
             id="hero-name"
             type="text"
             required
+            autoCapitalize="words"
             placeholder="Mehmet Bey"
             value={formData.contactName}
             onFocus={() => onFieldFocus("contactName")}
             onBlur={() => onFieldBlur("contactName")}
             onChange={(e) => setFormData((prev) => ({ ...prev, contactName: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-base text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
           />
         </div>
         <div>
@@ -161,13 +162,14 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
           <input
             id="hero-phone"
             type="tel"
+            inputMode="tel"
             required
             placeholder="05XX XXX XX XX"
             value={formData.phone}
             onFocus={() => onFieldFocus("phone")}
             onBlur={() => onFieldBlur("phone")}
             onChange={(e) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
-            className="w-full rounded-xl border border-[#FFC300]/40 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none"
+            className="w-full rounded-xl border border-[#FFC300]/40 bg-white/5 px-3.5 py-2.5 text-base text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
           />
         </div>
       </div>
@@ -185,7 +187,7 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
             onFocus={() => onFieldFocus("siteUrl")}
             onBlur={() => onFieldBlur("siteUrl")}
             onChange={(e) => setFormData((prev) => ({ ...prev, siteUrl: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-base text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
           />
         </div>
         <div>
@@ -200,21 +202,21 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
             onFocus={() => onFieldFocus("sector")}
             onBlur={() => onFieldBlur("sector")}
             onChange={(e) => setFormData((prev) => ({ ...prev, sector: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-base text-white placeholder:text-neutral-500 focus:border-[#FFC300] focus:outline-none sm:text-sm"
           />
         </div>
       </div>
 
-      <div className="flex select-none items-start gap-2 pt-1 text-xs text-neutral-400">
+      <div className="flex select-none items-start gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] p-2.5 text-xs text-neutral-300">
         <input
           id="kvkk-consent-modal"
           type="checkbox"
           required
           checked={kvkkConsent}
           onChange={(e) => setKvkkConsent(e.target.checked)}
-          className="mt-0.5 h-4 w-4 cursor-pointer rounded border border-white/20 bg-white/5 text-[#FFC300] accent-[#FFC300] focus:ring-[#FFC300]"
+          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border border-white/20 bg-white/5 text-[#FFC300] accent-[#FFC300] focus:ring-[#FFC300]"
         />
-        <label htmlFor="kvkk-consent-modal" className="cursor-pointer">
+        <label htmlFor="kvkk-consent-modal" className="cursor-pointer text-neutral-400">
           <Link
             href="/kvkk-aydinlatma-metni"
             target="_blank"
