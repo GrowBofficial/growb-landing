@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { execSync } from "child_process";
 import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -8,10 +9,15 @@ const rootDir = path.resolve(__dirname, "..");
 const appDir = path.join(rootDir, ".next/server/app");
 
 if (!fs.existsSync(appDir)) {
-  console.error(
-    "❌ [check-links] .next/server/app dizini bulunamadı! Lütfen önce 'npm run build' çalıştırın."
+  console.log(
+    "⚠️ [check-links] .next/server/app dizini bulunamadı. Otomatik olarak 'npm run build' çalıştırılıyor..."
   );
-  process.exit(1);
+  try {
+    execSync("npm run build", { cwd: rootDir, stdio: "inherit" });
+  } catch (err) {
+    console.error("❌ [check-links] 'npm run build' başarısız oldu:", err);
+    process.exit(1);
+  }
 }
 
 function getHtmlFiles(dir) {

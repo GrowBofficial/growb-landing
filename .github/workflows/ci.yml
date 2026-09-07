@@ -39,11 +39,11 @@ jobs:
       - name: Unit & Integration Tests (Vitest)
         run: npm test
 
-      - name: Internal Link Integrity Audit
-        run: npm run check:links
-
       - name: Production Build (Next.js)
         run: npm run build
+
+      - name: Internal Link Integrity Audit
+        run: npm run check:links
 
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
@@ -58,6 +58,7 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+          if-no-files-found: ignore
 
       - name: Lighthouse CI Budget Audit
         uses: treosh/lighthouse-ci-action@v12
