@@ -15,7 +15,6 @@ export default function KvkkAydinlatmaPage() {
   return (
     <main
       id="main-content"
-      tabIndex={-1}
       className="min-h-screen bg-[#0A0A0A] font-sans text-white selection:bg-[#FFC300] selection:text-black"
     >
       {/* Header Bar */}

@@ -33,7 +33,7 @@ export const FinalCtaSuccessCard: React.FC<FinalCtaSuccessCardProps> = ({
       <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-neutral-300">
         Talebiniz Telegram bildirim hattımıza ulaştı. Belirttiğiniz saat aralığında (
         <strong className="text-[#FFC300]">{appointmentTime || "En Kısa Sürede"}</strong>) büyüme
-        planınızı kurucularımızla netleştireceğiz.
+        planınızı kurucumuzla netleştireceğiz.
       </p>
 
       {appointmentTime && (
@@ -57,18 +57,10 @@ export const FinalCtaSuccessCard: React.FC<FinalCtaSuccessCardProps> = ({
         <a
           href={SITE_CONFIG.getPhoneUrl()}
           onClick={() => trackPhoneClick("final_cta_success_call_mehmet")}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-3 text-xs font-bold text-white transition-all hover:bg-white/20 sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-3 text-xs font-bold text-white transition-all hover:bg-white/20 sm:w-auto"
         >
           <PhoneCall className="h-3.5 w-3.5 text-[#FFC300]" />
           <span>Mehmet Elma ({SITE_CONFIG.phone})</span>
-        </a>
-        <a
-          href={SITE_CONFIG.getBilgePhoneUrl()}
-          onClick={() => trackPhoneClick("final_cta_success_call_bilge")}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-3 text-xs font-bold text-white transition-all hover:bg-white/20 sm:w-auto"
-        >
-          <PhoneCall className="h-3.5 w-3.5 text-[#FFC300]" />
-          <span>Bilge Taşyürek ({SITE_CONFIG.bilgePhone})</span>
         </a>
       </div>
     </div>

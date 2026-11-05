@@ -14,7 +14,6 @@ export default function CerezPolitikasiPage() {
   return (
     <main
       id="main-content"
-      tabIndex={-1}
       className="min-h-screen bg-[#0A0A0A] font-sans text-white selection:bg-[#FFC300] selection:text-black"
     >
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md">

@@ -100,7 +100,6 @@ export default function PricingPage() {
 
       <main
         id="main-content"
-        tabIndex={-1}
         className="relative mx-auto max-w-7xl px-4 pb-24 pt-32 sm:px-6 lg:px-12"
       >
         {/* Arka Plan Deseni */}

@@ -50,7 +50,10 @@ export const FeaturedWorks: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="relative mb-3.5 flex h-24 w-full items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-white p-3 shadow-inner transition-all duration-300 group-hover:border-[#FFC300]/60 sm:h-28">
+                  <div
+                    onClick={() => setSelectedClient(client)}
+                    className="relative mb-3.5 flex h-24 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-white p-3 shadow-inner transition-all duration-300 group-hover:border-[#FFC300]/60 sm:h-28"
+                  >
                     <Image
                       src={client.logo}
                       alt={client.name}
@@ -60,7 +63,7 @@ export const FeaturedWorks: React.FC = () => {
                     />
                   </div>
 
-                  <div className="mb-3.5">
+                  <div onClick={() => setSelectedClient(client)} className="mb-3.5 cursor-pointer">
                     <h3 className="line-clamp-1 text-sm font-bold tracking-tight text-cream transition-colors group-hover:text-accent sm:text-base">
                       {client.name}
                     </h3>

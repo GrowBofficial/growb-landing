@@ -20,10 +20,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const [internalOpen, setInternalOpen] = useState(false);
   const isOpen = propsIsOpen || internalOpen;
 
-  const handleClose = () => {
+  const handleClose = React.useCallback(() => {
     setInternalOpen(false);
     propsOnClose();
-  };
+  }, [propsOnClose]);
 
   useEffect(() => {
     const handleOpenEvent = () => setInternalOpen(true);
@@ -142,7 +142,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             </h3>
             <p className="mb-4 text-xs text-neutral-400 sm:text-sm">
               İşletmenizin ciro artışını, Google Harita dominasyonunu ve reklam açıklarını
-              kurucularımızla canlı değerlendirin.
+              kurucumuzla canlı değerlendirin.
             </p>
 
             {errorMessage && (

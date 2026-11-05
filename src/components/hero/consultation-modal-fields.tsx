@@ -71,8 +71,12 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
               <button
                 key={d}
                 type="button"
-                onClick={() => setFormData((prev) => ({ ...prev, appointmentDate: d }))}
-                className={`min-h-[36px] rounded-lg px-2 py-1.5 text-xs font-bold transition-all ${
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setFormData((prev) => ({ ...prev, appointmentDate: d }));
+                }}
+                className={`min-h-[36px] cursor-pointer rounded-lg px-2 py-1.5 text-xs font-bold transition-all ${
                   isSelected
                     ? "bg-[#FFC300] text-black shadow-sm"
                     : "border border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10"
@@ -95,8 +99,12 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
                 <button
                   key={t}
                   type="button"
-                  onClick={() => setFormData((prev) => ({ ...prev, appointmentTime: t }))}
-                  className={`min-h-[36px] rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold transition-all ${
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setFormData((prev) => ({ ...prev, appointmentTime: t }));
+                  }}
+                  className={`min-h-[36px] cursor-pointer rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold transition-all ${
                     isSelected
                       ? "border border-[#FFC300] bg-[#FFC300]/20 text-[#FFC300]"
                       : "border border-white/5 bg-white/5 text-neutral-400 hover:text-white"
@@ -121,8 +129,12 @@ export const ConsultationModalFields: React.FC<ConsultationModalFieldsProps> = (
                 <button
                   key={c.id}
                   type="button"
-                  onClick={() => setFormData((prev) => ({ ...prev, meetingType: c.id }))}
-                  className={`flex min-h-[38px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition-all ${
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setFormData((prev) => ({ ...prev, meetingType: c.id }));
+                  }}
+                  className={`flex min-h-[38px] cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition-all ${
                     isSelected
                       ? "border border-[#FFC300]/50 bg-[#FFC300]/15 text-[#FFC300]"
                       : "border border-white/10 bg-white/5 text-neutral-400 hover:text-white"

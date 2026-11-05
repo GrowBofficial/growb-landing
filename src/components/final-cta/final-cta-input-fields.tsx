@@ -115,8 +115,12 @@ export const FinalCtaInputFields: React.FC<FinalCtaInputFieldsProps> = ({
                 <button
                   key={slot}
                   type="button"
-                  onClick={() => setAppointmentTime(slot)}
-                  className={`min-h-[40px] rounded-lg px-2 py-2 text-center text-xs font-medium transition-all ${
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setAppointmentTime(slot);
+                  }}
+                  className={`min-h-[40px] cursor-pointer rounded-lg px-2 py-2 text-center text-xs font-medium transition-all ${
                     isSelected
                       ? "border border-[#FFC300] bg-[#FFC300]/20 text-[#FFC300]"
                       : "border border-white/5 bg-white/5 text-neutral-400 hover:text-white"

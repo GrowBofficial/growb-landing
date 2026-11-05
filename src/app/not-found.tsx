@@ -6,7 +6,6 @@ export default function NotFound() {
   return (
     <main
       id="main-content"
-      tabIndex={-1}
       className="flex min-h-screen flex-col items-center justify-center bg-[#0A0A0A] px-4 py-16 text-center text-white"
     >
       <div className="relative mx-auto w-full max-w-xl rounded-3xl border border-white/15 bg-[#121212] p-8 shadow-2xl sm:p-12">

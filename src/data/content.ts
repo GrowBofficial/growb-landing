@@ -341,7 +341,7 @@ export const FAQ_DATA: FaqItem[] = [
   {
     id: "faq-8",
     question: "İş bittikten sonra bir sorun çıkarsa muhatap bulabilecek miyim?",
-    answer: `Kesinlikle evet. Aracı sekreter veya çağrı merkezi yoktur. Kurucularımız Mehmet Elma (${SITE_CONFIG.phone}) ve Bilge Taşyürek'in (${SITE_CONFIG.bilgePhone}) doğrudan cep telefonları tüm müşterilerimize açıktır ve 1 yıl boyunca kesintisiz yazılım desteği sunulmaktadır.`,
+    answer: `Kesinlikle evet. Aracı sekreter veya çağrı merkezi yoktur. Kurucumuz Mehmet Elma'nın (${SITE_CONFIG.phone}) doğrudan cep telefonu tüm müşterilerimize açıktır ve 1 yıl boyunca kesintisiz yazılım desteği sunulmaktadır.`,
   },
 ];
 

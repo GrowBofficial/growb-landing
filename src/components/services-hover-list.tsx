@@ -105,7 +105,7 @@ export const ServicesHoverList: React.FC = () => {
                   {String(currentIndex + 1).padStart(2, "0")}
                 </span>
                 <span className="text-neutral-500">/</span>
-                <span className="font-bold text-neutral-300">13 Hizmet</span>
+                <span className="font-bold text-neutral-300">13 Hizmet Peteği</span>
               </div>
 
               <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10 sm:w-32">
@@ -138,19 +138,52 @@ export const ServicesHoverList: React.FC = () => {
               </div>
             </div>
 
+            {/* 13 Petekli Kovan Dolum Göstergesi */}
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              {ALL_13_SERVICES_DETAILED.map((srv, idx) => {
+                const isFilled = idx <= currentIndex;
+                const isCurrent = idx === currentIndex;
+                return (
+                  <button
+                    key={srv.slug}
+                    type="button"
+                    onClick={() => goToCard(idx)}
+                    title={`${srv.num} - ${srv.title}`}
+                    aria-label={`${srv.num} ${srv.title} peteğine geç`}
+                    className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg font-mono text-[10px] font-black transition-all ${
+                      isCurrent
+                        ? "scale-110 border-2 border-white bg-[#FFC300] text-[#0A0A0A] shadow-[0_0_15px_rgba(255,195,0,0.6)]"
+                        : isFilled
+                          ? "border border-[#FFC300]/60 bg-[#FFC300]/25 text-[#FFC300]"
+                          : "border border-white/10 bg-white/5 text-neutral-500 hover:border-white/30 hover:text-white"
+                    }`}
+                  >
+                    {srv.num}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs text-neutral-400">
               <div className="flex items-center gap-1.5 text-neutral-300">
                 <Sparkles className="h-3.5 w-3.5 text-[#FFC300]" />
-                <span>Kartları inceleyebilir veya kaydırarak sayfada gezinebilirsiniz</span>
+                <span>
+                  {currentIndex >= totalServices - 1
+                    ? "✓ 13/13 Kovan tamamlandı! Aşağı kaydırarak devam edebilirsiniz"
+                    : `Aşağı kaydırdıkça kovan dolar (${currentIndex + 1}/13)`}
+                </span>
               </div>
               <span className="hidden text-neutral-600 sm:inline">•</span>
               <button
                 type="button"
-                onClick={skipAllServices}
+                onClick={() => {
+                  setCurrentIndex(totalServices - 1);
+                  skipAllServices();
+                }}
                 className="flex cursor-pointer items-center gap-1 font-bold text-[#FFC300] transition-colors hover:text-white hover:underline"
-                title="Tüm hizmet kartlarını atla ve sonraki sayfaya in"
+                title="Tüm hizmet kartlarını doldur ve sonraki sayfaya in"
               >
-                <span>Aşağı Kaydır</span>
+                <span>Kovanı Doldur & Aşağı İn</span>
                 <ArrowDown className="h-3 w-3" />
               </button>
             </div>

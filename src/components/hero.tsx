@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowRight, Sparkles, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/data/content";
 import type { HivePollen } from "@/data/hero-pollens-data";
@@ -17,10 +17,14 @@ import { ConsultationModal } from "@/components/hero/consultation-modal";
 
 export const Hero: React.FC = () => {
   const [variant, setVariant] = useState<HeroVariantKey>("control");
-  const [revealedCount, setRevealedCount] = useState<number>(13);
-  const [isCompleted, setIsCompleted] = useState<boolean>(true);
+  const [revealedCount, setRevealedCount] = useState<number>(1);
+  const [isCompleted, setIsCompleted] = useState<boolean>(false);
   const [hoveredPollen, setHoveredPollen] = useState<HivePollen | null>(null);
   const [isAnalysisModalOpen, setIsAnalysisModalOpen] = useState(false);
+
+  const revealedCountRef = useRef<number>(1);
+  const isCompletedRef = useRef<boolean>(false);
+  const lastWheelTimeRef = useRef<number>(0);
 
   useEffect(() => {
     setVariant(getABVariant(HERO_EXPERIMENT));
@@ -28,11 +32,116 @@ export const Hero: React.FC = () => {
 
   const copy = HERO_COPY_VARIANTS[variant];
 
-  // Kovan varsayılan olarak 13 polenle tam ve sayfa serbest akışta başlar (Mobil & Masaüstü kilitlenmez)
-  const completeInstantly = () => {
+  const unlockDocumentScroll = useCallback(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      document.documentElement.style.height = "";
+      document.body.style.height = "";
+    }
+  }, []);
+
+  const lockDocumentScroll = useCallback(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+    }
+  }, []);
+
+  const completeInstantly = useCallback(() => {
+    revealedCountRef.current = 13;
+    isCompletedRef.current = true;
     setRevealedCount(13);
     setIsCompleted(true);
-  };
+    unlockDocumentScroll();
+  }, [unlockDocumentScroll]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    // Yalnızca dar mobil ekranlarda (< 768px) kovan dikey akışın altında kaldığı için kilitsiz başlat
+    if (window.innerWidth < 768) {
+      completeInstantly();
+      return;
+    }
+
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    if (window.scrollY < 150 && !isCompletedRef.current) {
+      window.scrollTo(0, 0);
+      lockDocumentScroll();
+    } else if (window.scrollY >= 150) {
+      completeInstantly();
+      return;
+    }
+
+    const advancePollen = (dir: number) => {
+      const current = revealedCountRef.current;
+      if (dir > 0) {
+        const next = Math.min(13, current + 1);
+        revealedCountRef.current = next;
+        setRevealedCount(next);
+        if (next >= 13) {
+          setTimeout(() => {
+            isCompletedRef.current = true;
+            setIsCompleted(true);
+            unlockDocumentScroll();
+          }, 300);
+        }
+      } else {
+        const prev = Math.max(1, current - 1);
+        revealedCountRef.current = prev;
+        setRevealedCount(prev);
+      }
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      if (isCompletedRef.current) return;
+      if (window.innerWidth < 768) {
+        completeInstantly();
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const now = Date.now();
+      if (now - lastWheelTimeRef.current < 110) return;
+      lastWheelTimeRef.current = now;
+
+      advancePollen(e.deltaY > 0 ? 1 : -1);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (isCompletedRef.current) return;
+      if (["PageDown", "Tab", "End"].includes(e.key)) {
+        completeInstantly();
+      } else if (e.key === "ArrowDown" || e.key === " ") {
+        e.preventDefault();
+        advancePollen(1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        advancePollen(-1);
+      }
+    };
+
+    const handleExternalUnlock = () => {
+      completeInstantly();
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("unlock-all-scroll-locks", handleExternalUnlock);
+
+    return () => {
+      unlockDocumentScroll();
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("unlock-all-scroll-locks", handleExternalUnlock);
+    };
+  }, [completeInstantly, lockDocumentScroll, unlockDocumentScroll]);
 
   return (
     <section className="relative mx-auto flex min-h-[92vh] max-w-7xl flex-col justify-center overflow-hidden px-4 pb-8 pt-24 sm:min-h-screen sm:px-6 sm:pb-12 sm:pt-28 lg:px-8">
@@ -106,7 +215,12 @@ export const Hero: React.FC = () => {
 
             <a
               href="#hizmetler"
-              className="group inline-flex items-center gap-1.5 px-2 py-2 text-xs font-bold text-neutral-300 transition-colors hover:text-[#FFC300] sm:text-sm"
+              onClick={(e) => {
+                e.preventDefault();
+                completeInstantly();
+                document.getElementById("hizmetler")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group inline-flex cursor-pointer items-center gap-1.5 px-2 py-2 text-xs font-bold text-neutral-300 transition-colors hover:text-[#FFC300] sm:text-sm"
             >
               <span>Hizmetleri görün</span>
               <span className="transition-transform group-hover:translate-x-1">→</span>

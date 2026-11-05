@@ -47,8 +47,15 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const unlockScroll = () => {
-    document.documentElement.style.overflow = "";
-    document.body.style.overflow = "";
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("unlock-all-scroll-locks"));
+    }
+    if (typeof document !== "undefined") {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      document.documentElement.style.height = "";
+      document.body.style.height = "";
+    }
     setIsServicesOpen(false);
     setIsMobileOpen(false);
   };
@@ -114,6 +121,7 @@ export const Navbar: React.FC = () => {
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <a
             href="/#iletisim"
+            onClick={unlockScroll}
             className="inline-flex items-center gap-1 rounded-full bg-[#FFC300] px-4 py-2 text-xs font-bold text-[#0A0A0A] hover:bg-[#FFA000]"
           >
             <span>Başlat</span>

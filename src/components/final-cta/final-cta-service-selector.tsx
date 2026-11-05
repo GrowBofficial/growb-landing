@@ -63,7 +63,11 @@ export const FinalCtaServiceSelector: React.FC<FinalCtaServiceSelectorProps> = (
               key={opt.id}
               role="checkbox"
               aria-checked={isSelected}
-              onClick={() => onToggleService(opt.title)}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onToggleService(opt.title);
+              }}
               className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-left transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#FFC300] ${
                 isSelected
                   ? "border-[#FFC300] bg-[#FFC300]/15 shadow-[0_0_20px_rgba(255,195,0,0.15)]"

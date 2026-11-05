@@ -34,7 +34,6 @@ export default function Home() {
   return (
     <main
       id="main-content"
-      tabIndex={-1}
       className="relative min-h-screen overflow-x-hidden bg-[#0A0A0A] font-sans"
     >
       <script
@@ -74,30 +73,22 @@ export default function Home() {
       {/* 10. Birlikte Çalışalım / Birlikte Büyüyelim Marquee (Süreç Sonrası Dinamik Köprü) */}
       <WorkTogetherMarquee />
 
-      {/* 9. Fiyatlandırma & Kampanya Paketleri */}
-      <div className="content-visibility-auto">
-        <Pricing />
-      </div>
+      {/* 11. Fiyatlandırma & Kampanya Paketleri */}
+      <Pricing />
 
-      {/* 10. Canlı Referanslarımız (Yayında Olan Canlı Projelerimiz) */}
-      <div className="content-visibility-auto">
-        <FeaturedWorks />
-      </div>
+      {/* 12. Canlı Referanslarımız (Yayında Olan Canlı Projelerimiz) */}
+      <FeaturedWorks />
 
-      {/* 11. Site Checker / Website Skorunu Öğren (Hız & SEO Testi) */}
-      <div className="content-visibility-auto">
-        <WebsiteScoreAudit />
-      </div>
+      {/* 13. Site Checker / Website Skorunu Öğren (Hız & SEO Testi) */}
+      <WebsiteScoreAudit />
 
-      {/* 12. Sıkça Sorulan Sorular (FAQ) */}
-      <div className="content-visibility-auto">
-        <Faq />
-      </div>
+      {/* 14. Sıkça Sorulan Sorular (FAQ) */}
+      <Faq />
 
-      {/* 13. Final İletişim Formu */}
+      {/* 15. Final İletişim Formu */}
       <FinalCta />
 
-      {/* 14. Footer */}
+      {/* 16. Footer */}
       <Footer />
     </main>
   );

@@ -6,6 +6,11 @@ const FOCUSABLE_SELECTORS =
 export function useFocusTrap(isOpen: boolean, onClose?: () => void) {
   const containerRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef<(() => void) | undefined>(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -16,16 +21,16 @@ export function useFocusTrap(isOpen: boolean, onClose?: () => void) {
       if (!containerRef.current) return;
       const focusables = containerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS);
       if (focusables.length > 0) {
-        focusables[0]?.focus();
+        focusables[0]?.focus({ preventScroll: true });
       } else {
-        containerRef.current.focus();
+        containerRef.current.focus({ preventScroll: true });
       }
     }, 50);
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && onClose) {
+      if (e.key === "Escape" && onCloseRef.current) {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -42,12 +47,12 @@ export function useFocusTrap(isOpen: boolean, onClose?: () => void) {
         if (e.shiftKey) {
           if (document.activeElement === firstEl) {
             e.preventDefault();
-            lastEl?.focus();
+            lastEl?.focus({ preventScroll: true });
           }
         } else {
           if (document.activeElement === lastEl) {
             e.preventDefault();
-            firstEl?.focus();
+            firstEl?.focus({ preventScroll: true });
           }
         }
       }
@@ -62,10 +67,10 @@ export function useFocusTrap(isOpen: boolean, onClose?: () => void) {
         previousActiveElement.current &&
         typeof previousActiveElement.current.focus === "function"
       ) {
-        previousActiveElement.current.focus();
+        previousActiveElement.current.focus({ preventScroll: true });
       }
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   return containerRef;
 }

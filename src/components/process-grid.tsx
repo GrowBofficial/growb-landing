@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { CircularBadge } from "./ui/circular-badge";
 
@@ -60,6 +62,11 @@ export const ProcessGrid: React.FC = () => {
             <div className="mt-8">
               <a
                 href="#iletisim"
+                onClick={() => {
+                  if (typeof window !== "undefined") {
+                    window.dispatchEvent(new CustomEvent("unlock-all-scroll-locks"));
+                  }
+                }}
                 className="inline-flex items-center justify-center rounded-full bg-[#0A0A0A] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all duration-200 hover:scale-105 hover:bg-neutral-800 hover:shadow-lg"
               >
                 BİZİMLE ÇALIŞIN & BÜYÜYÜN ↗

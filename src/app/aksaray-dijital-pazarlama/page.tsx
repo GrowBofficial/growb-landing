@@ -64,7 +64,6 @@ export default function AksarayLandingPage() {
 
       <main
         id="main-content"
-        tabIndex={-1}
         className="relative mx-auto max-w-5xl px-4 pb-24 pt-32 sm:px-6 lg:px-12"
       >
         <div className="mb-8">
@@ -99,15 +98,15 @@ export default function AksarayLandingPage() {
                 CANLI REFERANS VAKASI
               </span>
               <a
-                href="https://www.ozaksaraynakliyat.com.tr/"
+                href="https://www.ozaksarayexpress.com/"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1 text-xs text-neutral-400 hover:text-white"
               >
-                ozaksaraynakliyat.com.tr <ExternalLink className="h-3 w-3" />
+                ozaksarayexpress.com <ExternalLink className="h-3 w-3" />
               </a>
             </div>
-            <h3 className="mb-2 text-xl font-bold text-white">Öz Aksaray Nakliyat</h3>
+            <h3 className="mb-2 text-xl font-bold text-white">Öz Aksaray Ekspres</h3>
             <p className="text-xs text-neutral-300">
               Aksaray şehirlerarası nakliyat ve asansörlü taşımada Google yerel aramalarda ilk sıra
               konumu ve mobil arama optimizasyonu sağlandı.
