@@ -46,26 +46,42 @@ export const AnalyticsProvider: React.FC<{ children?: React.ReactNode }> = ({ ch
 
   return (
     <>
-      {/* GA4 Script Yüklemesi (Sadece ID tanimlanmissa) */}
+      {/* GA4 Script Yüklemesi (Sadece ID tanimlanmissa; Consent Mode v2 default daima config oncesinde calisir) */}
       {GA_TRACKING_ID && (
         <>
-          <Script
-            strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
-          />
           <Script
             id="google-analytics"
             strategy="afterInteractive"
             dangerouslySetInnerHTML={{
               __html: `
                 window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${GA_TRACKING_ID}', {
-                  page_path: window.location.pathname,
+                window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+                if (!window.__growbConsentInitialized) {
+                  var consentState = 'denied';
+                  try {
+                    if (window.localStorage.getItem('growb_cookie_consent') === 'all') {
+                      consentState = 'granted';
+                    }
+                  } catch (e) {}
+                  window.gtag('consent', 'default', {
+                    analytics_storage: consentState,
+                    ad_storage: consentState,
+                    ad_user_data: consentState,
+                    ad_personalization: consentState,
+                    wait_for_update: 500,
+                  });
+                  window.__growbConsentInitialized = true;
+                }
+                window.gtag('js', new Date());
+                window.gtag('config', ${JSON.stringify(GA_TRACKING_ID)}, {
+                  send_page_view: false,
                 });
               `,
             }}
+          />
+          <Script
+            strategy="afterInteractive"
+            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_TRACKING_ID)}`}
           />
         </>
       )}

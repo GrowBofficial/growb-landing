@@ -62,17 +62,14 @@ test.describe("GrowB Landing — E2E Test Suite", () => {
     await page.goto("/");
     await page.waitForLoadState("domcontentloaded");
 
-    // Hero kovan kilidini açarak sayfa akışını serbest bırak (WCAG 2.1.1 klavye / buton)
-    const unlockBtn = page.getByTestId("hero-unlock-hive");
-    if (await unlockBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
-      await unlockBtn.click();
-    } else {
-      await page.keyboard.press("PageDown");
-    }
-
-    // Hizmetler tekerlek kilidini klavye navigasyonuyla serbest bırak
-    await page.keyboard.press("PageDown");
-    await page.waitForTimeout(100);
+    // Masaüstünde sayfa kilitsiz olmalı (overflow != hidden)
+    const isOverflowLocked = await page.evaluate(() => {
+      return (
+        document.documentElement.style.overflow === "hidden" ||
+        document.body.style.overflow === "hidden"
+      );
+    });
+    expect(isOverflowLocked).toBe(false);
 
     const section = page.locator("#iletisim");
     await section.scrollIntoViewIfNeeded();

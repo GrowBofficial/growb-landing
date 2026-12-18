@@ -2,60 +2,29 @@
 
 import React from "react";
 import Link from "next/link";
-import { Lock, Unlock, Zap } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { HIVE_POLLENS, getHexPath, HivePollen } from "@/data/hero-pollens-data";
 
 interface HeroHoneycombProps {
-  revealedCount: number;
-  isCompleted: boolean;
   hoveredPollen: HivePollen | null;
   setHoveredPollen: (pollen: HivePollen | null) => void;
-  completeInstantly?: () => void;
 }
 
 export const HeroHoneycomb: React.FC<HeroHoneycombProps> = ({
-  revealedCount,
-  isCompleted,
   hoveredPollen,
   setHoveredPollen,
-  completeInstantly,
 }) => {
   return (
     <div className="relative flex flex-col items-center justify-center lg:col-span-6">
-      {/* Durum Rozeti: Kilit / Tamamlandı Bilgisi */}
+      {/* Kovan Başlık Rozeti */}
       <div className="mb-3 flex w-full max-w-[520px] select-none items-center justify-between px-2 font-mono text-xs text-neutral-300">
         <div className="flex items-center gap-2">
-          {isCompleted ? (
-            <>
-              <Unlock className="h-3.5 w-3.5 text-emerald-400" />
-              <strong className="text-emerald-400">
-                ✨ Kovan tamamlandı! Sayfa akışı serbest ↓
-              </strong>
-            </>
-          ) : (
-            <>
-              <Lock className="h-3.5 w-3.5 animate-pulse text-[#FFC300]" />
-              <span>
-                🐝 GrowB Kovanı Örülüyor:{" "}
-                <strong className="text-sm text-[#FFC300]">{revealedCount}/13</strong>{" "}
-                <span className="text-neutral-400">(Aşağı kaydırın)</span>
-              </span>
-            </>
-          )}
+          <Sparkles className="h-3.5 w-3.5 text-[#FFC300]" />
+          <span>
+            🐝 GrowB Hizmet Kovanı:{" "}
+            <strong className="text-sm text-[#FFC300]">13/13 Uzmanlık</strong>
+          </span>
         </div>
-
-        {!isCompleted && completeInstantly && (
-          <button
-            type="button"
-            data-testid="hero-unlock-hive"
-            onClick={completeInstantly}
-            className="flex cursor-pointer items-center gap-1 text-[11px] font-bold text-[#FFC300] transition-colors hover:underline"
-            title="Kovanı anında tamamla ve kilidi aç"
-          >
-            <Zap className="h-3 w-3 fill-current" />
-            <span>Kovanı Doldur</span>
-          </button>
-        )}
       </div>
 
       {/* MASAÜSTÜ & MOBİL: 13 POLEN KOVAN ÇİZİMİ */}
@@ -88,28 +57,8 @@ export const HeroHoneycomb: React.FC<HeroHoneycombProps> = ({
             </filter>
           </defs>
 
-          {/* 1. Henüz Örülmemiş Polenlerin Taslak Çizgisi (Blueprint) */}
+          {/* 13 Polen Kovan Çizimi */}
           {HIVE_POLLENS.map((pollen) => {
-            if (pollen.order <= revealedCount) return null;
-            const pathData = getHexPath(pollen.cx, pollen.cy, 44);
-            return (
-              <path
-                key={`blueprint-${pollen.id}`}
-                d={pathData}
-                fill="rgba(255, 195, 0, 0.015)"
-                stroke="rgba(255, 195, 0, 0.15)"
-                strokeWidth="1"
-                strokeDasharray="4 3"
-                className="transition-opacity duration-300"
-              />
-            );
-          })}
-
-          {/* 2. Scroll ile Sırayla Gelen Polenler */}
-          {HIVE_POLLENS.map((pollen) => {
-            const isRevealed = pollen.order <= revealedCount;
-            if (!isRevealed) return null;
-
             const isHovered = hoveredPollen?.id === pollen.id;
             const r = pollen.isCenter ? 48 : 44;
             const pathData = getHexPath(pollen.cx, pollen.cy, r);
@@ -127,7 +76,6 @@ export const HeroHoneycomb: React.FC<HeroHoneycombProps> = ({
                   filter="url(#pollenGlow)"
                   style={{
                     transformOrigin: `${pollen.cx}px ${pollen.cy}px`,
-                    animation: "popInPollen 0.38s cubic-bezier(0.16, 1, 0.3, 1) both",
                   }}
                   className="transition-transform duration-200 group-hover:scale-105"
                 >
@@ -218,14 +166,9 @@ export const HeroHoneycomb: React.FC<HeroHoneycombProps> = ({
             👉 <strong className="text-[#FFC300]">{hoveredPollen.fullName}:</strong>{" "}
             {hoveredPollen.tagline}
           </span>
-        ) : isCompleted ? (
-          <span className="font-bold text-emerald-400">
-            ✓ 13/13 Polen tamamlandı! Aşağı kaydırarak devam edebilirsiniz.
-          </span>
         ) : (
           <span className="text-neutral-400">
-            Fare tekerleğini aşağı kaydırın; her hamlede bir arı poleni eklenir (
-            {13 - revealedCount} polen kaldı).
+            Detayları görmek için bir hizmet peteğinin üzerine gelin veya tıklayın.
           </span>
         )}
       </div>

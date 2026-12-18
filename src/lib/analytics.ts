@@ -9,11 +9,12 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
+    __growbConsentInitialized?: boolean;
   }
 }
 
-export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID || "";
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
+export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
+export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || "";
 
 export type ConsentType = "all" | "necessary" | "denied";
 
@@ -56,10 +57,15 @@ export function initConsentMode(): void {
 
   window.dataLayer = window.dataLayer || [];
   if (!window.gtag) {
-    window.gtag = function (...args: unknown[]) {
-      window.dataLayer?.push(args);
+    // Google gtag.js dataLayer'da dizi (Array) yerine native `arguments` nesnesi bekler
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
     };
   }
+
+  if (window.__growbConsentInitialized) return;
+  window.__growbConsentInitialized = true;
 
   const isGranted = hasAnalyticsConsent();
   const consentState = isGranted ? "granted" : "denied";

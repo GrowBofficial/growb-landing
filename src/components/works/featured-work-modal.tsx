@@ -129,12 +129,7 @@ export const FeaturedWorkModal: React.FC<FeaturedWorkModalProps> = ({ client, on
 
             <a
               href="#iletisim"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("unlock-all-scroll-locks"));
-                }
-                onClose();
-              }}
+              onClick={onClose}
               className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC300]/40 bg-[#FFC300]/10 px-4 py-2.5 text-xs font-bold text-[#FFC300] transition-all hover:bg-[#FFC300] hover:text-[#0A0A0A]"
             >
               <span>Benzer Proje Başlat</span>

@@ -9,9 +9,9 @@ const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval'" : ""} https://www.googletagmanager.com https://connect.facebook.net;
   style-src 'self' 'unsafe-inline';
-  img-src 'self' data: blob: https://images.unsplash.com https://growbdijital.com https://www.facebook.com;
+  img-src 'self' data: blob: https://images.unsplash.com https://growbdijital.com https://www.facebook.com https://*.google-analytics.com https://*.googletagmanager.com;
   font-src 'self' data:;
-  connect-src 'self' https://api.telegram.org https://api.resend.com https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://www.facebook.com;
+  connect-src 'self' https://api.telegram.org https://api.resend.com https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com;
   frame-ancestors 'self';
   base-uri 'self';
   form-action 'self';

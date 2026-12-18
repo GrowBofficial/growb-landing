@@ -1,14 +1,12 @@
 "use client";
 
-import React, { useState, useRef, useCallback, useEffect } from "react";
-import { Sparkles, ChevronLeft, ChevronRight, ArrowDown } from "lucide-react";
+import React, { useState, useCallback } from "react";
+import { Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { ALL_13_SERVICES_DETAILED } from "@/data/services-detail-data";
 import { ServiceCardDisplay } from "@/components/services/service-card-display";
 import { ServiceDetailModal } from "@/components/services/service-detail-modal";
-import { useServicesWheelLock } from "@/components/services/use-services-wheel-lock";
 
 export const ServicesHoverList: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [direction, setDirection] = useState<number>(1);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
@@ -44,26 +42,11 @@ export const ServicesHoverList: React.FC = () => {
     });
   }, []);
 
-  const { skipAllServices, unlockPage } = useServicesWheelLock({
-    totalServices,
-    currentIndex,
-    onNext: handleNext,
-    onPrev: handlePrev,
-    sectionRef,
-  });
-
-  useEffect(() => {
-    if (currentIndex >= totalServices - 1) {
-      unlockPage();
-    }
-  }, [currentIndex, totalServices, unlockPage]);
-
   const activeService = ALL_13_SERVICES_DETAILED[currentIndex] ?? ALL_13_SERVICES_DETAILED[0]!;
 
   return (
     <section
       id="hizmetler"
-      ref={sectionRef}
       className="relative flex min-h-[92vh] items-center justify-center overflow-hidden border-t border-white/10 bg-[#0A0A0A] px-4 py-10 text-white sm:min-h-screen sm:px-6 sm:py-16 lg:px-8"
     >
       <div
@@ -168,24 +151,9 @@ export const ServicesHoverList: React.FC = () => {
               <div className="flex items-center gap-1.5 text-neutral-300">
                 <Sparkles className="h-3.5 w-3.5 text-[#FFC300]" />
                 <span>
-                  {currentIndex >= totalServices - 1
-                    ? "✓ 13/13 Kovan tamamlandı! Aşağı kaydırarak devam edebilirsiniz"
-                    : `Aşağı kaydırdıkça kovan dolar (${currentIndex + 1}/13)`}
+                  Oklarla veya petek numaralarına tıklayarak tüm hizmetlerimizi inceleyebilirsiniz.
                 </span>
               </div>
-              <span className="hidden text-neutral-600 sm:inline">•</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setCurrentIndex(totalServices - 1);
-                  skipAllServices();
-                }}
-                className="flex cursor-pointer items-center gap-1 font-bold text-[#FFC300] transition-colors hover:text-white hover:underline"
-                title="Tüm hizmet kartlarını doldur ve sonraki sayfaya in"
-              >
-                <span>Kovanı Doldur & Aşağı İn</span>
-                <ArrowDown className="h-3 w-3" />
-              </button>
             </div>
           </div>
 

@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import {
   hasAnalyticsConsent,
+  initConsentMode,
   updateConsent,
   trackPageView,
   trackLead,
@@ -13,6 +14,10 @@ import { getABVariant, HERO_EXPERIMENT, HERO_COPY_VARIANTS } from "@/lib/ab-test
 describe("Analytics & Consent Mode v2", () => {
   beforeEach(() => {
     localStorage.clear();
+    delete window.dataLayer;
+    delete window.gtag;
+    delete window.fbq;
+    delete window.__growbConsentInitialized;
     // Clear cookies
     if (typeof document !== "undefined") {
       document.cookie.split(";").forEach((c) => {
@@ -69,6 +74,28 @@ describe("Analytics & Consent Mode v2", () => {
       trackPhoneClick("hero");
       trackFormAbandon({ formId: "test", lastField: "phone", timeSpentSec: 10 });
     }).not.toThrow();
+  });
+
+  it("should initialize Consent Mode v2 using gtag arguments format before config", () => {
+    initConsentMode();
+
+    expect(window.dataLayer).toBeDefined();
+    expect(window.dataLayer?.length).toBe(1);
+
+    const entry = window.dataLayer?.[0] as IArguments;
+    expect(Array.isArray(entry)).toBe(false);
+    expect(entry[0]).toBe("consent");
+    expect(entry[1]).toBe("default");
+    expect(entry[2]).toMatchObject({
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+
+    // Calling initConsentMode again should not emit a duplicate consent default
+    initConsentMode();
+    expect(window.dataLayer?.length).toBe(1);
   });
 });
 

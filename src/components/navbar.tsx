@@ -46,16 +46,7 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  const unlockScroll = () => {
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("unlock-all-scroll-locks"));
-    }
-    if (typeof document !== "undefined") {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-      document.documentElement.style.height = "";
-      document.body.style.height = "";
-    }
+  const closeMenus = () => {
     setIsServicesOpen(false);
     setIsMobileOpen(false);
   };
@@ -99,7 +90,7 @@ export const Navbar: React.FC = () => {
             <Link
               key={link.href}
               href={link.href}
-              onClick={unlockScroll}
+              onClick={closeMenus}
               className="rounded-md px-1 py-0.5 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-[#FFC300]"
             >
               {link.label}
@@ -110,7 +101,7 @@ export const Navbar: React.FC = () => {
         <div className="hidden shrink-0 items-center justify-end gap-4 lg:flex lg:flex-1 xl:gap-5">
           <a
             href="/#iletisim"
-            onClick={unlockScroll}
+            onClick={closeMenus}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFC300] px-5 py-2.5 text-xs font-bold tracking-tight text-[#0A0A0A] shadow-md transition-all hover:scale-105 hover:bg-[#FFA000] focus-visible:ring-2 focus-visible:ring-white active:scale-95 sm:text-sm"
           >
             <span>Proje Başlat</span>
@@ -121,7 +112,7 @@ export const Navbar: React.FC = () => {
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <a
             href="/#iletisim"
-            onClick={unlockScroll}
+            onClick={closeMenus}
             className="inline-flex items-center gap-1 rounded-full bg-[#FFC300] px-4 py-2 text-xs font-bold text-[#0A0A0A] hover:bg-[#FFA000]"
           >
             <span>Başlat</span>
@@ -163,7 +154,7 @@ export const Navbar: React.FC = () => {
         </div>
         <Link
           href="/hizmetler"
-          onClick={unlockScroll}
+          onClick={closeMenus}
           className="flex items-center justify-between text-base font-bold text-neutral-200"
         >
           <span>Hizmetlerimiz (Kovan)</span>
@@ -175,7 +166,7 @@ export const Navbar: React.FC = () => {
           <Link
             key={link.href}
             href={link.href}
-            onClick={unlockScroll}
+            onClick={closeMenus}
             className="block text-base font-bold text-neutral-200"
           >
             {link.label}
@@ -185,7 +176,7 @@ export const Navbar: React.FC = () => {
         <div className="border-t border-white/10 pt-3">
           <a
             href="/#iletisim"
-            onClick={unlockScroll}
+            onClick={closeMenus}
             className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#FFC300] py-3 text-sm font-bold text-[#0A0A0A]"
           >
             <span>Proje Başlat</span>

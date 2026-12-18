@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Ana Koyu Kart */}
-        <div className="relative flex-1 overflow-hidden rounded-[2rem] border border-neutral-800 bg-[#111111] p-6 text-white shadow-2xl sm:rounded-[3rem] sm:p-10 md:p-12 lg:p-14">
+        <div className="relative min-w-0 flex-1 overflow-hidden rounded-[2rem] border border-neutral-800 bg-[#111111] p-6 text-white shadow-2xl sm:rounded-[3rem] sm:p-10 md:p-12 lg:p-14">
           <div className="mb-6 flex w-fit items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-neutral-300 backdrop-blur-xl lg:hidden">
             <a
               href={SITE_CONFIG.socials.instagram}
@@ -139,8 +139,8 @@ export const Footer: React.FC = () => {
             <FooterNavColumns />
           </div>
 
-          <div className="relative flex w-full select-none flex-col items-center justify-center overflow-hidden py-4 sm:py-8">
-            <h2 className="cursor-default whitespace-nowrap text-center font-sans text-[11vw] font-black leading-none tracking-[-0.04em] text-white transition-colors duration-500 hover:text-[#FFC300] sm:text-[9.5vw]">
+          <div className="relative flex w-full select-none flex-col items-center justify-center py-4 [container-type:inline-size] sm:py-8">
+            <h2 className="w-full cursor-default whitespace-nowrap text-center font-sans text-[length:clamp(1.5rem,10.5cqi,8.5rem)] font-black leading-[1.12] tracking-[-0.04em] text-white transition-colors duration-500 hover:text-[#FFC300]">
               Büyüme Ortağın<span className="text-[#FFC300]">.</span>
             </h2>
           </div>
