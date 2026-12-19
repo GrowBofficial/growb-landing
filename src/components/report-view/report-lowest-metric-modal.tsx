@@ -12,6 +12,9 @@ export interface ReportLowestMetricModalProps {
   domain: string;
 }
 
+/** Delay so the visitor can read the report before the warning popup appears. */
+const AUTO_OPEN_DELAY_MS = 10_000;
+
 export function selectLowestMetricSection(sections: ReportSection[]): ReportSection | null {
   if (!Array.isArray(sections) || sections.length === 0) {
     return null;
@@ -88,14 +91,20 @@ export const ReportLowestMetricModal: React.FC<ReportLowestMetricModalProps> = (
     const dialog = dialogRef.current;
     if (!dialog || !lowestSection || hasAutoOpenedRef.current) return;
 
-    hasAutoOpenedRef.current = true;
-    if (!dialog.open) {
-      try {
-        dialog.showModal();
-      } catch {
-        // Ignore if showModal is unsupported in a synthetic test environment
+    const timeoutId = window.setTimeout(() => {
+      hasAutoOpenedRef.current = true;
+      if (!dialog.open) {
+        try {
+          dialog.showModal();
+        } catch {
+          // Ignore if showModal is unsupported in a synthetic test environment
+        }
       }
-    }
+    }, AUTO_OPEN_DELAY_MS);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
   }, [lowestSection]);
 
   if (!lowestSection) {
