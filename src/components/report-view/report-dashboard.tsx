@@ -26,6 +26,7 @@ import {
 import { ReportScreenshotCard } from "./report-screenshot-card";
 import { ReportPostitCards } from "./report-postit-cards";
 import { ReportPdfButton } from "./report-pdf-button";
+import { ReportLowestMetricModal } from "./report-lowest-metric-modal";
 
 export interface ReportDashboardProps {
   report: ClientReportDocument;
@@ -97,6 +98,9 @@ export const ReportDashboard: React.FC<ReportDashboardProps> = ({
 
   return (
     <>
+      {/* Automatic Lowest-Metric Hellish Red Warning Popup (outside PDF capture root) */}
+      <ReportLowestMetricModal sections={sections} domain={displayDomain} />
+
       {/* Big Fixed Top-Right "PDF'ye Dönüştür" Direct Download Button */}
       <ReportPdfButton targetId="growb-report-capture-root" domain={displayDomain} />
 
