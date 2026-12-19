@@ -27,7 +27,7 @@ export const Hero: React.FC = () => {
   const copy = HERO_COPY_VARIANTS[variant];
 
   return (
-    <section className="relative mx-auto flex min-h-[92vh] max-w-7xl flex-col justify-center overflow-hidden px-4 pb-8 pt-24 sm:min-h-screen sm:px-6 sm:pb-12 sm:pt-28 lg:px-8">
+    <section className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-center overflow-hidden px-4 pb-8 pt-8 sm:min-h-[82vh] sm:px-6 sm:pb-12 sm:pt-12 lg:px-8">
       {/* Ambient Arka Plan Işıkları */}
       <div className="pointer-events-none absolute left-1/4 top-1/4 -z-10 h-[400px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFC300]/[0.06] blur-[160px]" />
       <div className="pointer-events-none absolute right-10 top-1/3 -z-10 h-[450px] w-[450px] rounded-full bg-[#FFC300]/[0.04] blur-[170px]" />

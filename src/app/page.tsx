@@ -1,6 +1,7 @@
 import { Preloader } from "@/components/preloader";
 import { BackgroundEffects } from "@/components/background-effects";
 import { Navbar } from "@/components/navbar";
+import { HomeReportBanner } from "@/components/report-entry/home-report-banner";
 import { Hero } from "@/components/hero";
 import { Manifesto } from "@/components/manifesto";
 import { LogoMarquee } from "@/components/logo-marquee";
@@ -48,6 +49,9 @@ export default function Home() {
 
       {/* 2. Navbar (Geniş siyah bar, aşağı inince ferah buzlu cam yüzen kapsül) */}
       <Navbar />
+
+      {/* 2.5. Canlı Performans Raporu Giriş Kartı (Hero Üstü Hızlı Başlatıcı) */}
+      <HomeReportBanner />
 
       {/* 3. Hero Screen (Can alıcı stüdyo kompozisyonu, cutout kart & video görüşme hapı) */}
       <Hero />
