@@ -125,6 +125,7 @@ export const Navbar: React.FC = () => {
             className="rounded-lg p-2 text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#FFC300]"
             aria-label={isMobileOpen ? "Menüyü Kapat" : "Menüyü Aç"}
             aria-expanded={isMobileOpen}
+            aria-controls="mobile-nav-menu"
           >
             {isMobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -133,10 +134,12 @@ export const Navbar: React.FC = () => {
 
       {/* Mobil Açılır Menü */}
       <div
-        className={`pointer-events-auto fixed left-4 right-4 top-20 z-50 space-y-4 rounded-3xl border border-white/15 bg-[#0A0A0A]/95 p-6 text-white shadow-2xl backdrop-blur-2xl transition-all duration-200 ease-out lg:hidden ${
+        id="mobile-nav-menu"
+        aria-hidden={!isMobileOpen}
+        className={`fixed left-4 right-4 top-20 z-50 space-y-4 rounded-3xl border border-white/15 bg-[#0A0A0A]/95 p-6 text-white shadow-2xl backdrop-blur-2xl transition-all duration-200 ease-out lg:hidden ${
           isMobileOpen
-            ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
-            : "pointer-events-none -translate-y-2 scale-95 opacity-0"
+            ? "pointer-events-auto visible translate-y-0 scale-100 opacity-100"
+            : "pointer-events-none invisible -translate-y-2 scale-95 opacity-0"
         }`}
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-3">

@@ -21,7 +21,7 @@ export default function RaporPage() {
     <div className="flex min-h-dvh flex-col bg-[#0A0A0A] text-[#FFFDF5]">
       {/* Dedicated /rapor Top Bar — leaves top-right clear so the big fixed "PDF'ye Dönüştür" button never overlaps */}
       <header className="w-full border-b border-white/10 bg-[#0A0A0A]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 pr-56 sm:px-6 sm:py-5 sm:pr-72 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 pr-44 sm:px-6 sm:py-5 sm:pr-72 lg:px-8">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               href="/"
