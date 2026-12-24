@@ -45,6 +45,7 @@ export default function GizlilikPolitikasiPage() {
             GrowB Dijital olarak ziyaretçilerimizin ve müşterilerimizin mahremiyetine ve veri
             güvenliğine en yüksek düzeyde saygı gösteriyoruz.
           </p>
+          <p className="mt-3 font-mono text-xs text-neutral-500">Son Güncelleme: 24 Aralık 2026</p>
         </div>
       </section>
 
@@ -90,9 +91,15 @@ export default function GizlilikPolitikasiPage() {
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-white">4. Çerezler ve Takip Teknolojileri</h2>
           <p>
-            Sitemizde çerezler yalnızca site deneyimini iyileştirmek ve anonim performans verilerini
-            ölçümlemek için kullanılır. Kullanıcılarımız istedikleri zaman Çerez Politikamız
-            üzerinden tercihlerini değiştirebilir veya tarayıcı ayarlarından çerezleri silebilir.
+            Sitemizde zorunlu çerezler site güvenliği ve temel işlevler için kullanılır; Google
+            Analytics 4, Meta Pixel ve Microsoft Clarity yalnızca onay vermeniz halinde yüklenerek
+            anonim performans, ısı haritası ve oturum verilerini ölçümlemek için çalışır.
+            Kullanıcılarımız istedikleri zaman{" "}
+            <Link href="/cerez-politikasi" className="font-medium text-[#FFC300] underline">
+              Çerez Politikamız
+            </Link>{" "}
+            üzerinden detayları inceleyebilir, tercihlerini güncelleyebilir veya tarayıcı
+            ayarlarından çerezleri silebilir.
           </p>
         </div>
 

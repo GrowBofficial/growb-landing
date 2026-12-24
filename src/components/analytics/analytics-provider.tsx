@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   GA_TRACKING_ID,
   META_PIXEL_ID,
+  CLARITY_PROJECT_ID,
   initConsentMode,
   trackPageView,
   hasAnalyticsConsent,
@@ -13,26 +14,29 @@ import {
 
 export const AnalyticsProvider: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname();
-  const [hasMetaConsent, setHasMetaConsent] = React.useState(false);
+  const isDemoRoute = pathname?.startsWith("/demo/") ?? false;
+  const [hasTrackingConsent, setHasTrackingConsent] = React.useState(false);
 
   // 1. Consent Mode v2'yi en basta baslat ve mevcut riza durumunu oku
   useEffect(() => {
+    if (isDemoRoute) return;
     initConsentMode();
-    setHasMetaConsent(hasAnalyticsConsent());
-  }, []);
+    setHasTrackingConsent(hasAnalyticsConsent());
+  }, [isDemoRoute]);
 
   // 2. Sayfa degisimlerinde otomatik page_view gonder
   useEffect(() => {
-    if (pathname) {
+    if (pathname && !isDemoRoute) {
       trackPageView(window.location.href);
     }
-  }, [pathname]);
+  }, [pathname, isDemoRoute]);
 
   // 3. Cerez onay tercihi degistiginde consent guncelle
   useEffect(() => {
+    if (isDemoRoute) return;
     const handleConsentChange = () => {
       const consentGiven = hasAnalyticsConsent();
-      setHasMetaConsent(consentGiven);
+      setHasTrackingConsent(consentGiven);
       if (consentGiven && pathname) {
         trackPageView(window.location.href);
       }
@@ -42,7 +46,11 @@ export const AnalyticsProvider: React.FC<{ children?: React.ReactNode }> = ({ ch
     return () => {
       window.removeEventListener("cookie_consent_updated", handleConsentChange);
     };
-  }, [pathname]);
+  }, [pathname, isDemoRoute]);
+
+  if (isDemoRoute) {
+    return <>{children}</>;
+  }
 
   return (
     <>
@@ -87,7 +95,7 @@ export const AnalyticsProvider: React.FC<{ children?: React.ReactNode }> = ({ ch
       )}
 
       {/* Meta Pixel Script Yüklemesi (Yalnızca açık rıza verildiyse yüklenir, aksi takdirde script hiç yüklenmez ve _fbp çerezi yazılmaz) */}
-      {META_PIXEL_ID && hasMetaConsent && (
+      {META_PIXEL_ID && hasTrackingConsent && (
         <Script
           id="meta-pixel"
           strategy="afterInteractive"
@@ -103,6 +111,24 @@ export const AnalyticsProvider: React.FC<{ children?: React.ReactNode }> = ({ ch
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq('init', '${META_PIXEL_ID}');
               fbq('track', 'PageView');
+            `,
+          }}
+        />
+      )}
+
+      {/* Microsoft Clarity (Yalnızca açık rıza verildiyse yüklenir; aksi takdirde _clck/_clsk çerezleri yazılmaz) */}
+      {CLARITY_PROJECT_ID && hasTrackingConsent && (
+        <Script
+          id="microsoft-clarity"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", ${JSON.stringify(CLARITY_PROJECT_ID)});
+              window.clarity('consent', true);
             `,
           }}
         />

@@ -44,7 +44,7 @@ export default function KvkkAydinlatmaPage() {
             Kişisel Verilerin Korunması ve İşlenmesi Aydınlatma Metni
           </h1>
           <p className="text-sm leading-relaxed text-neutral-400 sm:text-base">
-            Son Güncelleme: 1 Eylül 2026 | Veri Sorumlusu: GrowB Dijital Pazarlama Ajansı
+            Son Güncelleme: 24 Aralık 2026 | Veri Sorumlusu: GrowB Dijital Pazarlama Ajansı
           </p>
         </div>
       </section>
@@ -165,14 +165,22 @@ export default function KvkkAydinlatmaPage() {
           </p>
           <ul className="list-inside list-disc space-y-2 text-xs text-neutral-400">
             <li>
-              <strong className="text-white">Google Ireland Ltd. (Google Analytics 4):</strong> Web
-              sitesi performans ve trafik analizi amacıyla maskelenmiş IP ve gezinme verileri
-              (Çerezler: _ga, _ga_*; Saklama: 2 yıl çerez / 14 ay analitik etkinlik verisi).
+              <strong className="text-white">Google Ireland Ltd. (Google Analytics 4):</strong>{" "}
+              Yalnızca açık rıza vermeniz halinde web sitesi performans ve trafik analizi amacıyla
+              maskelenmiş IP ve gezinme verileri (Çerezler: _ga, _ga_*; Saklama: 2 yıl çerez / 14 ay
+              analitik etkinlik verisi).
             </li>
             <li>
               <strong className="text-white">Meta Platforms Ireland Ltd. (Meta Pixel):</strong>{" "}
               Yalnızca açık rıza vermeniz halinde reklam dönüşüm ölçümü ve hedefleme amacıyla
               gezinme ve Lead dönüşüm verileri (Çerezler: _fbp, _fbc; Saklama: 90 gün).
+            </li>
+            <li>
+              <strong className="text-white">Microsoft Corporation (Microsoft Clarity):</strong>{" "}
+              Yalnızca açık rıza vermeniz halinde ısı haritası, tıklama/kaydırma analizi ve anonim
+              oturum kaydı amacıyla gezinme ve etkileşim verileri; form alanlarındaki kişisel
+              veriler maskelenir (Çerezler: _clck, _clsk, CLID, MUID, ANONCHK, MR, SM; Saklama: 10
+              dakika–1 yıl / oturum).
             </li>
             <li>
               <strong className="text-white">Teknik Altyapı Sağlayıcıları:</strong> Güvenli bulut

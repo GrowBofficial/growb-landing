@@ -1,5 +1,5 @@
 /**
- * GrowB Landing — GA4 & Meta Pixel Analitik Entegrasyonu & Consent Mode v2
+ * GrowB Landing — GA4, Meta Pixel & Microsoft Clarity Analitik Entegrasyonu & Consent Mode v2
  * KVKK/GDPR Uyumlu, Tip Güvenli ve Sıfır Bağımlılıklı İstemci Analitik Katmanı
  */
 import { SITE_CONFIG } from "./site-config";
@@ -9,12 +9,14 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
     __growbConsentInitialized?: boolean;
   }
 }
 
 export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || "";
+export const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim() || "";
 
 export type ConsentType = "all" | "necessary" | "denied";
 
@@ -107,6 +109,10 @@ export function updateConsent(status: ConsentType): void {
 
   if (window.fbq) {
     window.fbq("consent", isGranted ? "grant" : "revoke");
+  }
+
+  if (window.clarity) {
+    window.clarity("consent", isGranted);
   }
 
   window.dispatchEvent(new CustomEvent("cookie_consent_updated", { detail: status }));

@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Çerez Politikası",
   description:
-    "GrowB Dijital çerez kullanım politikası, zorunlu ve analitik çerez türleri, çerez tercihlerinizi nasıl yöneteceğiniz.",
+    "GrowB Dijital çerez kullanım politikası, zorunlu ve analitik çerez türleri, Google Analytics 4, Meta Pixel, Microsoft Clarity ve çerez tercihlerinizi nasıl yöneteceğiniz.",
   robots: { index: true, follow: true },
 };
 
@@ -44,6 +44,7 @@ export default function CerezPolitikasiPage() {
             GrowB Dijital olarak sitemizin kusursuz çalışması ve ziyaretçi deneyiminizin en üst
             düzeye çıkarılması için çerezlerden faydalanıyoruz.
           </p>
+          <p className="mt-3 font-mono text-xs text-neutral-500">Son Güncelleme: 24 Aralık 2026</p>
         </div>
       </section>
 
@@ -89,16 +90,16 @@ export default function CerezPolitikasiPage() {
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-neutral-400">
-                Hangi sayfaların daha çok ziyaret edildiğini, ziyaret sürelerini ve tıklama
-                haritalarını anonim olarak ölçümleyerek web sitemizin hızını ve içeriğini
-                geliştirmemize yardımcı olur. Yalnızca çerez bildiriminde onay vermeniz halinde
-                yüklenir.
+                Hangi sayfaların daha çok ziyaret edildiğini, ziyaret sürelerini, tıklama ve
+                kaydırma haritaları ile anonim oturum kayıtlarını ölçümleyerek web sitemizin hızını
+                ve içeriğini geliştirmemize yardımcı olur. Google Analytics 4, Meta Pixel ve
+                Microsoft Clarity yalnızca çerez bildiriminde onay vermeniz halinde yüklenir.
               </p>
             </div>
           </div>
         </div>
 
-        {/* 3. GA4 ve Meta Pixel Detaylı Envanteri */}
+        {/* 3. GA4, Meta Pixel ve Microsoft Clarity Detaylı Envanteri */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-white">
             3. Kullanılan Üçüncü Taraf Analitik ve Pazarlama İzleyicileri
@@ -168,6 +169,51 @@ export default function CerezPolitikasiPage() {
                     _fbp: 90 Gün
                     <br />
                     _fbc: 90 Gün
+                  </td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-semibold text-white">
+                    Microsoft Clarity
+                    <br />
+                    <span className="font-mono text-[10px] text-neutral-400">
+                      Microsoft Corporation
+                    </span>
+                  </td>
+                  <td className="p-3 text-neutral-400">
+                    Maskelenmiş IP adresi, cihaz/tarayıcı türü, ziyaret edilen URL&apos;ler, tıklama
+                    ve kaydırma etkileşimleri, anonim oturum kaydı. Form alanlarındaki kişisel
+                    veriler maskelenir.
+                  </td>
+                  <td className="p-3 text-neutral-400">
+                    Microsoft Corporation.
+                    <br />
+                    Isı haritası, oturum kaydı ve kullanıcı deneyimi analizi.
+                  </td>
+                  <td className="p-3 font-mono text-amber-300">
+                    _clck
+                    <br />
+                    _clsk
+                    <br />
+                    CLID
+                    <br />
+                    MUID
+                    <br />
+                    ANONCHK
+                    <br />
+                    MR
+                    <br />
+                    SM
+                  </td>
+                  <td className="p-3 text-neutral-400">
+                    _clck / CLID / MUID: 1 Yıl
+                    <br />
+                    _clsk: 1 Gün
+                    <br />
+                    MR: 7 Gün
+                    <br />
+                    ANONCHK: 10 Dakika
+                    <br />
+                    SM: Oturum
                   </td>
                 </tr>
                 <tr>

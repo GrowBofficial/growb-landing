@@ -2,20 +2,27 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Cookie, X, Check } from "lucide-react";
 import { updateConsent } from "@/lib/analytics";
 
 export const CookieBanner: React.FC = () => {
+  const pathname = usePathname();
+  const isDemoRoute = pathname?.startsWith("/demo/") ?? false;
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (isDemoRoute) {
+      setIsVisible(false);
+      return;
+    }
     // Sadece tarayici ortaminda ve henuz onay verilmemisse goster
     const consent = localStorage.getItem("growb_cookie_consent");
     if (!consent) {
       const timer = setTimeout(() => setIsVisible(true), 1200);
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [isDemoRoute]);
 
   const handleAcceptAll = () => {
     updateConsent("all");
@@ -27,7 +34,7 @@ export const CookieBanner: React.FC = () => {
     setIsVisible(false);
   };
 
-  if (!isVisible) return null;
+  if (isDemoRoute || !isVisible) return null;
 
   return (
     <div
@@ -52,8 +59,9 @@ export const CookieBanner: React.FC = () => {
       </div>
 
       <p className="mb-4 text-xs leading-relaxed text-neutral-300">
-        Deneyiminizi iyileştirmek, site güvenliğini sağlamak ve anonim performans verilerini
-        ölçümlemek amacıyla çerezler kullanıyoruz. Detaylı bilgi için{" "}
+        Deneyiminizi iyileştirmek ve site güvenliğini sağlamak için zorunlu çerezler kullanıyoruz.
+        Onay vermeniz halinde Google Analytics 4, Meta Pixel ve Microsoft Clarity yüklenerek anonim
+        performans, ısı haritası ve oturum kayıtları da ölçümlenir. Detaylı bilgi için{" "}
         <Link
           href="/cerez-politikasi"
           className="text-[#FFC300] underline transition-colors hover:text-[#FFD700]"
