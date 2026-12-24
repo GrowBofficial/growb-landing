@@ -1,0 +1,119 @@
+import React, { cache } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { fetchDemoByToken } from "@/lib/growb-demo-server";
+import { DemoErrorState } from "@/components/demo/demo-error-state";
+import { DemoExpiredState } from "@/components/demo/demo-expired-state";
+import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
+import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
+import { YolYardimTemplate } from "@/components/demo/yol-yardim-template";
+
+export const dynamic = "force-dynamic";
+
+interface DemoPageProps {
+  params: {
+    token: string;
+  };
+  searchParams?: {
+    preview?: string | string[];
+  };
+}
+
+function isPreviewRequest(searchParams?: { preview?: string | string[] }): boolean {
+  const value = searchParams?.preview;
+  if (Array.isArray(value)) {
+    return value.includes("1");
+  }
+  return value === "1";
+}
+
+// Per-request memoization so generateMetadata and DemoPage share one upstream fetch
+// (prevents incrementing view_count twice on a single non-preview visit).
+const getDemoForRequest = cache(async (token: string, preview: boolean) => {
+  return fetchDemoByToken(token, { preview });
+});
+
+export async function generateMetadata({ params, searchParams }: DemoPageProps): Promise<Metadata> {
+  const preview = isPreviewRequest(searchParams);
+  const result = await getDemoForRequest(params.token, preview);
+
+  const noIndexRobots: Metadata["robots"] = {
+    index: false,
+    follow: false,
+  };
+
+  if (result.status === "ok") {
+    return {
+      title: `${result.demo.businessName} — Web Sitesi Önizlemesi`,
+      description: result.demo.config.tagline,
+      robots: noIndexRobots,
+    };
+  }
+
+  if (result.status === "expired") {
+    return {
+      title:
+        result.code === "DEMO_REVOKED"
+          ? "İptal Edilen Demo Bağlantısı"
+          : "Süresi Dolan Demo Bağlantısı",
+      description: "Bu geçici web sitesi önizleme bağlantısı artık aktif değil.",
+      robots: noIndexRobots,
+    };
+  }
+
+  return {
+    title: "Web Sitesi Önizlemesi",
+    description: "GrowB Dijital geçici web sitesi önizlemesi.",
+    robots: noIndexRobots,
+  };
+}
+
+export default async function DemoPage({ params, searchParams }: DemoPageProps) {
+  const preview = isPreviewRequest(searchParams);
+  const result = await getDemoForRequest(params.token, preview);
+
+  if (result.status === "not_found") {
+    notFound();
+  }
+
+  if (result.status === "expired") {
+    return <DemoExpiredState code={result.code} />;
+  }
+
+  if (result.status === "error") {
+    return <DemoErrorState />;
+  }
+
+  const { demo } = result;
+
+  switch (demo.config.sector) {
+    case "yol_yardim":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <YolYardimTemplate config={demo.config} />
+        </>
+      );
+
+    case "tasimacilik":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <TasimacilikTemplate config={demo.config} />
+        </>
+      );
+
+    default:
+      notFound();
+  }
+}

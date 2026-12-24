@@ -1,0 +1,439 @@
+import React from "react";
+import { render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  buildMailtoHref,
+  buildSafeHttpsUrl,
+  buildTelHref,
+  buildWhatsAppHref,
+  DemoSiteConfigSchema,
+  formatRemainingTimeTr,
+  getBusinessInitials,
+  getContrastTextColor,
+  isValidDemoToken,
+  PublicDemoPayloadSchema,
+  type TasimacilikDemoConfig,
+  type YolYardimDemoConfig,
+} from "@/lib/growb-demo-types";
+import { fetchDemoByToken, getDemoApiConfig } from "@/lib/growb-demo-server";
+import { DemoExpiredState } from "@/components/demo/demo-expired-state";
+import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
+import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
+import { YolYardimTemplate } from "@/components/demo/yol-yardim-template";
+
+const VALID_TOKEN = "aB3dE5fG7hI9jK1lM3nO5p";
+
+const validYolYardimConfig: YolYardimDemoConfig = {
+  schemaVersion: 1,
+  sector: "yol_yardim",
+  businessName: "Kapadokya Oto Kurtarma",
+  tagline: "Nevşehir ve çevresinde 7/24 hızlı, güvenilir çekici ve yol yardım desteği.",
+  city: "Nevşehir",
+  district: "Ürgüp",
+  phone: "0532 111 22 33",
+  whatsappPhone: "0532 111 22 33",
+  email: "destek@kapadokyaotokurtarma.com",
+  address: "Ürgüp Sanayi Sitesi B Blok No:12, Nevşehir",
+  workingHours: "7 Gün 24 Saat",
+  primaryColor: "#1E3A8A",
+  accentColor: "#F59E0B",
+  aboutText: "15 yıllık saha tecrübesiyle kayar kasa araçlarımızla her saat yanınızdayız.",
+  trustBadges: ["7/24 Kesintisiz", "Kaskolu Taşıma", "Şeffaf Fiyat", "15+ Yıl Tecrübe"],
+  is24Hours: true,
+  avgArrivalMinutes: 18,
+  coverageAreas: ["Nevşehir Merkez", "Ürgüp", "Avanos", "Aksaray Yolu"],
+  services: ["Çekici / Oto Kurtarma", "Akü Takviye", "Lastik Değişimi"],
+  vehicleTypes: ["Otomobil", "SUV", "Ticari", "Motosiklet"],
+};
+
+const validTasimacilikConfig: TasimacilikDemoConfig = {
+  schemaVersion: 1,
+  sector: "tasimacilik",
+  businessName: "Anadolu Ekspres Nakliyat",
+  tagline: "Sigortalı, asansörlü ve zamanında evden eve & şehirlerarası taşımacılık.",
+  city: "Nevşehir",
+  district: "Merkez",
+  phone: "+90 541 222 33 44",
+  whatsappPhone: "905412223344",
+  email: "teklif@anadoluekspres.com.tr",
+  address: "Yeni Mahalle Lojistik Cad. No:8, Nevşehir",
+  workingHours: "Pazartesi - Pazar 08:00 - 21:00",
+  primaryColor: "#0F766E",
+  accentColor: "#FBBF24",
+  aboutText: "Türkiye'nin 81 iline kapalı çelik kasa araçlarla güvenli taşımacılık yapıyoruz.",
+  trustBadges: ["Sözleşmeli Sigorta", "Zamanında Teslim", "Uzman Ekip"],
+  serviceModes: ["Evden Eve Nakliyat", "Şehirlerarası Nakliyat", "Ofis Taşıma"],
+  routes: ["Nevşehir - İstanbul", "Nevşehir - Ankara", "Nevşehir - İzmir"],
+  hasInsuredShipping: true,
+  hasElevatorService: true,
+  hasPackagingService: true,
+  fleetSummary: "6 adet kapalı çelik kasa kamyon ve 2 adet modüler dış cephe asansörü.",
+};
+
+describe("GrowB Demo Types & Zod Validation (growb-demo-types)", () => {
+  describe("DemoSiteConfigSchema", () => {
+    it("geçerli yol_yardim konfigürasyonunu doğrular", () => {
+      const parsed = DemoSiteConfigSchema.safeParse(validYolYardimConfig);
+      expect(parsed.success).toBe(true);
+      if (parsed.success) {
+        expect(parsed.data.sector).toBe("yol_yardim");
+      }
+    });
+
+    it("geçerli tasimacilik konfigürasyonunu doğrular", () => {
+      const parsed = DemoSiteConfigSchema.safeParse(validTasimacilikConfig);
+      expect(parsed.success).toBe(true);
+      if (parsed.success) {
+        expect(parsed.data.sector).toBe("tasimacilik");
+      }
+    });
+
+    it("bilinmeyen veya eksik sektör değerlerini kesin olarak reddeder", () => {
+      const unknownSector = DemoSiteConfigSchema.safeParse({
+        ...validYolYardimConfig,
+        sector: "restoran",
+      });
+      expect(unknownSector.success).toBe(false);
+
+      const { sector: _omitted, ...withoutSector } = validYolYardimConfig;
+      const missingSector = DemoSiteConfigSchema.safeParse(withoutSector);
+      expect(missingSector.success).toBe(false);
+    });
+
+    it("geçersiz hex renk kodlarını reddeder ve #RRGGBB formatını kabul eder", () => {
+      expect(
+        DemoSiteConfigSchema.safeParse({
+          ...validYolYardimConfig,
+          primaryColor: "#a1B2c3",
+          accentColor: "#00ff99",
+        }).success
+      ).toBe(true);
+
+      for (const badColor of ["#FFF", "red", "123456", "#GGGGGG", "#1234567", "javascript:x"]) {
+        expect(
+          DemoSiteConfigSchema.safeParse({
+            ...validYolYardimConfig,
+            primaryColor: badColor,
+          }).success
+        ).toBe(false);
+
+        expect(
+          DemoSiteConfigSchema.safeParse({
+            ...validTasimacilikConfig,
+            accentColor: badColor,
+          }).success
+        ).toBe(false);
+      }
+    });
+
+    it("trustBadges alanını en fazla 4 rozet ile sınırlar", () => {
+      expect(
+        DemoSiteConfigSchema.safeParse({
+          ...validYolYardimConfig,
+          trustBadges: ["1", "2", "3", "4"],
+        }).success
+      ).toBe(true);
+
+      expect(
+        DemoSiteConfigSchema.safeParse({
+          ...validYolYardimConfig,
+          trustBadges: ["1", "2", "3", "4", "5"],
+        }).success
+      ).toBe(false);
+    });
+
+    it("PublicDemoPayloadSchema üst düzey sector ile config.sector uyuşmazlığını reddeder", () => {
+      const mismatched = PublicDemoPayloadSchema.safeParse({
+        token: VALID_TOKEN,
+        sector: "tasimacilik",
+        businessName: validYolYardimConfig.businessName,
+        config: validYolYardimConfig,
+        expiresAt: new Date(Date.now() + 3600_000).toISOString(),
+        remainingSeconds: 3600,
+      });
+      expect(mismatched.success).toBe(false);
+    });
+  });
+
+  describe("Safe Link Builders", () => {
+    it("buildTelHref yalnızca güvenli tel: bağlantıları üretir", () => {
+      expect(buildTelHref("0532 111 22 33")).toBe("tel:05321112233");
+      expect(buildTelHref("+90 (532) 111-22-33")).toBe("tel:+905321112233");
+      expect(buildTelHref("444 1 234")).toBe("tel:4441234");
+      expect(buildTelHref("javascript:alert(1)")).toBeNull();
+      expect(buildTelHref("tel:05321112233")).toBeNull();
+      expect(buildTelHref("123")).toBeNull();
+      expect(buildTelHref("")).toBeNull();
+    });
+
+    it("buildWhatsAppHref Türk numaralarını normalize eder ve yalnızca https://wa.me/ üretir", () => {
+      expect(buildWhatsAppHref("0532 111 22 33")).toBe("https://wa.me/905321112233");
+      expect(buildWhatsAppHref("532 111 22 33")).toBe("https://wa.me/905321112233");
+      expect(buildWhatsAppHref("+90 532 111 22 33")).toBe("https://wa.me/905321112233");
+      expect(buildWhatsAppHref("0090 532 111 22 33")).toBe("https://wa.me/905321112233");
+      expect(buildWhatsAppHref("05321112233", "Merhaba konum")).toBe(
+        "https://wa.me/905321112233?text=Merhaba%20konum"
+      );
+      expect(buildWhatsAppHref("javascript:alert(1)")).toBeNull();
+      expect(buildWhatsAppHref("12345")).toBeNull();
+    });
+
+    it("buildMailtoHref yalnızca güvenli mailto: bağlantıları üretir", () => {
+      expect(buildMailtoHref("info@ornek.com.tr")).toBe("mailto:info@ornek.com.tr");
+      expect(buildMailtoHref("info@ornek.com", "Teklif Talebi")).toBe(
+        "mailto:info@ornek.com?subject=Teklif%20Talebi"
+      );
+      expect(buildMailtoHref("bad-email")).toBeNull();
+      expect(buildMailtoHref("a@b.com\r\nBcc:evil@x.com")).toBeNull();
+    });
+
+    it("buildSafeHttpsUrl yalnızca https:// bağlantıları kabul eder", () => {
+      expect(buildSafeHttpsUrl("https://growbdijital.com/demo")).toBe(
+        "https://growbdijital.com/demo"
+      );
+      expect(buildSafeHttpsUrl("http://growbdijital.com")).toBeNull();
+      expect(buildSafeHttpsUrl("javascript:alert(1)")).toBeNull();
+      expect(buildSafeHttpsUrl("data:text/html,<script>alert(1)</script>")).toBeNull();
+      expect(buildSafeHttpsUrl("https://user:pass@growbdijital.com")).toBeNull();
+    });
+  });
+
+  describe("Turkish Initials & Countdown Helpers", () => {
+    it("getBusinessInitials Türkçe büyük harf kurallarıyla 1-2 karakter üretir", () => {
+      expect(getBusinessInitials("istanbul çekici")).toBe("İÇ");
+      expect(getBusinessInitials("ışık nakliyat")).toBe("IN");
+      expect(getBusinessInitials("Kapadokya Oto Kurtarma")).toBe("KO");
+      expect(getBusinessInitials("ipek")).toBe("İP");
+      expect(getBusinessInitials("7/24 Nevşehir Yol Yardım")).toBe("NY");
+      expect(getBusinessInitials("   ")).toBe("DM");
+    });
+
+    it("formatRemainingTimeTr kalan süreyi anlaşılır Türkçe formata çevirir", () => {
+      expect(formatRemainingTimeTr(47 * 3600 + 12 * 60)).toBe("47 sa 12 dk");
+      expect(formatRemainingTimeTr(18 * 60)).toBe("18 dk");
+      expect(formatRemainingTimeTr(48 * 3600)).toBe("48 sa");
+      expect(formatRemainingTimeTr(45)).toBe("1 dk'dan az");
+      expect(formatRemainingTimeTr(0)).toBe("Süresi doldu");
+      expect(formatRemainingTimeTr(-100)).toBe("Süresi doldu");
+    });
+
+    it("isValidDemoToken base64url token biçimini doğrular ve path traversal'ı engeller", () => {
+      expect(isValidDemoToken(VALID_TOKEN)).toBe(true);
+      expect(isValidDemoToken("abc_123-XYZ_7890-abcdef")).toBe(true);
+      expect(isValidDemoToken("short")).toBe(false);
+      expect(isValidDemoToken("../admin/demos")).toBe(false);
+      expect(isValidDemoToken("token with spaces!!")).toBe(false);
+    });
+
+    it("getContrastTextColor açık ve koyu renkler için okunabilir metin rengi seçer", () => {
+      expect(getContrastTextColor("#FFFFFF")).toBe("#0F172A");
+      expect(getContrastTextColor("#FFC300")).toBe("#0F172A");
+      expect(getContrastTextColor("#0F172A")).toBe("#FFFFFF");
+      expect(getContrastTextColor("#1E3A8A")).toBe("#FFFFFF");
+    });
+  });
+});
+
+describe("GrowB Demo Server Client (growb-demo-server)", () => {
+  const originalEnv = { ...process.env };
+  const fetchMock = vi.fn();
+
+  beforeEach(() => {
+    vi.stubGlobal("fetch", fetchMock);
+    fetchMock.mockReset();
+    delete process.env.GROWB_DEMO_API_BASE_URL;
+    delete process.env.GROWB_DEMO_API_KEY;
+    process.env.GROWB_REPORT_API_BASE_URL = "https://api.growbdijital.com/";
+    process.env.GROWB_REPORT_API_KEY = "test-report-key";
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    process.env = { ...originalEnv };
+  });
+
+  it("GROWB_DEMO_API_* tanımlı değilse GROWB_REPORT_API_* değişkenlerini kullanır, tanımlıysa önceliklendirir", () => {
+    expect(getDemoApiConfig()).toEqual({
+      ok: true,
+      baseUrl: "https://api.growbdijital.com",
+      apiKey: "test-report-key",
+    });
+
+    process.env.GROWB_DEMO_API_BASE_URL = "https://demo-api.growbdijital.com///";
+    process.env.GROWB_DEMO_API_KEY = "test-demo-key";
+    expect(getDemoApiConfig()).toEqual({
+      ok: true,
+      baseUrl: "https://demo-api.growbdijital.com",
+      apiKey: "test-demo-key",
+    });
+  });
+
+  it("geçersiz token formatında upstream isteği atmadan not_found döner", async () => {
+    const result = await fetchDemoByToken("../invalid");
+    expect(result).toEqual({ status: "not_found" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("200 yanıtında geçerli demo verisini döner ve x-api-key + no-store gönderir", async () => {
+    const payload = {
+      token: VALID_TOKEN,
+      sector: "yol_yardim",
+      businessName: validYolYardimConfig.businessName,
+      config: validYolYardimConfig,
+      expiresAt: new Date(Date.now() + 47 * 3600_000).toISOString(),
+      remainingSeconds: 47 * 3600,
+    };
+
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      })
+    );
+
+    const result = await fetchDemoByToken(VALID_TOKEN);
+    expect(result.status).toBe("ok");
+    if (result.status === "ok") {
+      expect(result.demo.businessName).toBe("Kapadokya Oto Kurtarma");
+      expect(result.demo.sector).toBe("yol_yardim");
+    }
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe(`https://api.growbdijital.com/v1/demos/${VALID_TOKEN}`);
+    expect(init.cache).toBe("no-store");
+    expect((init.headers as Record<string, string>)["x-api-key"]).toBe("test-report-key");
+  });
+
+  it("preview=true verildiğinde ?preview=1 sorgu parametresini ekler", async () => {
+    const payload = {
+      token: VALID_TOKEN,
+      sector: "tasimacilik",
+      businessName: validTasimacilikConfig.businessName,
+      config: validTasimacilikConfig,
+      expiresAt: new Date(Date.now() + 3600_000).toISOString(),
+      remainingSeconds: 3600,
+    };
+
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      })
+    );
+
+    const result = await fetchDemoByToken(VALID_TOKEN, { preview: true });
+    expect(result.status).toBe("ok");
+    const [url] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe(`https://api.growbdijital.com/v1/demos/${VALID_TOKEN}?preview=1`);
+  });
+
+  it("404 yanıtında not_found döner", async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ code: "NOT_FOUND" }), { status: 404 })
+    );
+    const result = await fetchDemoByToken(VALID_TOKEN);
+    expect(result).toEqual({ status: "not_found" });
+  });
+
+  it("410 DEMO_EXPIRED ve 410 DEMO_REVOKED yanıtlarını ayırt eder", async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ code: "DEMO_EXPIRED" }), { status: 410 })
+    );
+    expect(await fetchDemoByToken(VALID_TOKEN)).toEqual({
+      status: "expired",
+      code: "DEMO_EXPIRED",
+    });
+
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ code: "DEMO_REVOKED" }), { status: 410 })
+    );
+    expect(await fetchDemoByToken(VALID_TOKEN)).toEqual({
+      status: "expired",
+      code: "DEMO_REVOKED",
+    });
+  });
+
+  it("200 yanıtında bilinmeyen sektör gelirse not_found döner (fallback yok)", async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          token: VALID_TOKEN,
+          sector: "bilinmeyen_sektor",
+          businessName: "Test",
+          config: { ...validYolYardimConfig, sector: "bilinmeyen_sektor" },
+          expiresAt: new Date(Date.now() + 3600_000).toISOString(),
+          remainingSeconds: 3600,
+        }),
+        { status: 200 }
+      )
+    );
+
+    expect(await fetchDemoByToken(VALID_TOKEN)).toEqual({ status: "not_found" });
+  });
+
+  it("500 veya ağ hatasında error döner", async () => {
+    fetchMock.mockResolvedValueOnce(new Response("server error", { status: 500 }));
+    expect(await fetchDemoByToken(VALID_TOKEN)).toEqual({ status: "error" });
+
+    fetchMock.mockRejectedValueOnce(new Error("ECONNREFUSED"));
+    expect(await fetchDemoByToken(VALID_TOKEN)).toEqual({ status: "error" });
+  });
+});
+
+describe("Demo UI Components", () => {
+  it("YolYardimTemplate 7/24 rozeti, varış süresi, hizmetler ve güvenli linkleri render eder", () => {
+    render(<YolYardimTemplate config={validYolYardimConfig} />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Kapadokya Oto Kurtarma" })).toBeTruthy();
+    expect(screen.getByText(/Ortalama 18 dk Varış/)).toBeTruthy();
+    expect(screen.getByText("Çekici / Oto Kurtarma")).toBeTruthy();
+    expect(screen.getByText("Aksaray Yolu")).toBeTruthy();
+    expect(screen.getByText("Motosiklet")).toBeTruthy();
+
+    const telLinks = screen.getAllByRole("link", { name: /Hemen Ara|0532 111 22 33/ });
+    expect(telLinks.some((el) => el.getAttribute("href") === "tel:05321112233")).toBe(true);
+  });
+
+  it("TasimacilikTemplate sigorta/asansör/paketleme vurguları, güzergâhlar ve filoyu render eder", () => {
+    render(<TasimacilikTemplate config={validTasimacilikConfig} />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Anadolu Ekspres Nakliyat" })
+    ).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Sigortalı Taşımacılık" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Asansörlü Taşıma" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Profesyonel Paketleme" })).toBeTruthy();
+    expect(screen.getByText("Nevşehir - İstanbul")).toBeTruthy();
+    expect(screen.getByText(/6 adet kapalı çelik kasa/)).toBeTruthy();
+  });
+
+  it("DemoExpiredState süre dolumu ve iptal mesajlarını müşteri bilgisi sızdırmadan gösterir", () => {
+    const { rerender } = render(<DemoExpiredState code="DEMO_EXPIRED" />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Bu demo bağlantısının süresi doldu (48 saat)",
+      })
+    ).toBeTruthy();
+
+    rerender(<DemoExpiredState code="DEMO_REVOKED" />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Bu demo bağlantısı iptal edildi" })
+    ).toBeTruthy();
+  });
+
+  it("DemoPreviewBar kalan süreyi ve GrowB WhatsApp yayına alma CTA'sını gösterir", () => {
+    render(
+      <DemoPreviewBar
+        businessName="Kapadokya Oto Kurtarma"
+        expiresAt={new Date(Date.now() + 47 * 3600_000 + 12 * 60_000).toISOString()}
+        remainingSeconds={47 * 3600 + 12 * 60}
+      />
+    );
+
+    expect(screen.getByText("47 sa 12 dk")).toBeTruthy();
+    const cta = screen.getByRole("link", { name: /Bu siteyi yayına al/ });
+    expect(cta.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/905414842426\?text=/);
+  });
+});
