@@ -1,0 +1,14 @@
+# Yol Yardım demo images
+
+Both editorial photographs were generated specifically for GrowB Dijital and are stored locally as optimised WebP files so no third-party image requests occur at runtime. Neither depicts a real client, their employees, their equipment, readable number plates, recognisable faces, or third-party logos.
+
+- `hero-yol-yardim.webp` — unbranded flatbed recovery truck with amber warning beacons assisting a parked passenger car on a Turkish blue-hour highway shoulder. Generated with Nano Banana (`image-generator`) for GrowB Dijital, December 2026. Original artwork owned by GrowB Dijital with full commercial usage rights and zero third-party attribution restrictions. Converted to optimised WebP with Sharp.
+- `yol-kenari-destek.webp` — reflective red-orange roadside warning triangle placed behind a parked passenger car with hazard lights on a Turkish twilight highway emergency shoulder. Generated with Nano Banana (`image-generator`) for GrowB Dijital, December 2026. Original artwork owned by GrowB Dijital with full commercial usage rights and zero third-party attribution restrictions. Converted to optimised WebP with Sharp.
+
+## Prompt for hero-yol-yardim
+
+Photorealistic 35mm editorial photograph (landscape 3:2) for a Turkish 7/24 roadside assistance and towing website hero. Blue-hour twilight on a modern Turkish intercity divided highway shoulder. On the right half of the frame, a clean, completely unbranded modern silver-white flatbed recovery truck angled three-quarters toward the right, with crisp warm amber LED roof beacon lights glowing softly against the deep indigo-slate dusk sky. Just ahead on the emergency shoulder sits a modern dark charcoal sedan with warm amber hazard lights on, parked neatly beside a galvanized steel highway guardrail. Soft bokeh of distant highway streetlights stretches down the dark asphalt road. Keep the left 40% of the frame darker, calm, and uncluttered (deep twilight sky and dark clean asphalt road) to provide breathing room. Zero text, zero logos, zero phone numbers, zero readable license plates, zero people or recognisable faces, zero watermarks.
+
+## Prompt for yol-kenari-destek
+
+Photorealistic 35mm editorial photograph (landscape 3:2) for a Turkish roadside assistance website safety section. Calm blue-hour dusk on the wide emergency shoulder of a clean Turkish highway. In the lower-left foreground on the dark asphalt, a standard red-orange reflective roadside warning triangle stands upright. Further back along the shoulder, a modern silver-grey passenger car is parked safely beside a steel highway guardrail with its warm amber hazard lights softly glowing. Soft twilight hills and distant warm city lights appear along the horizon under a deep slate-blue evening sky. Zero people or recognisable faces, zero readable license plates, zero text, zero car brand emblems or company logos, zero watermarks.
