@@ -26,6 +26,10 @@ import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
 import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
 import { YolYardimTemplate } from "@/components/demo/yol-yardim-template";
+import {
+  buildYolYardimThemeTokens,
+  YOL_YARDIM_MIST_BG,
+} from "@/components/demo/yol-yardim/yol-yardim-theme";
 
 const VALID_TOKEN = "aB3dE5fG7hI9jK1lM3nO5p";
 
@@ -388,17 +392,74 @@ describe("GrowB Demo Server Client (growb-demo-server)", () => {
 });
 
 describe("Demo UI Components", () => {
-  it("YolYardimTemplate 7/24 rozeti, varış süresi, hizmetler ve güvenli linkleri render eder", () => {
+  it("YolYardimTemplate 7/24 rozeti, varış süresi, hizmetler, güvenlik ve güvenli linkleri render eder", () => {
     render(<YolYardimTemplate config={validYolYardimConfig} />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Kapadokya Oto Kurtarma" })).toBeTruthy();
-    expect(screen.getByText(/Ortalama 18 dk Varış/)).toBeTruthy();
+    expect(screen.getByText(/Ortalama 18 dk varış/i)).toBeTruthy();
+    expect(screen.getByText("7/24 Açık")).toBeTruthy();
     expect(screen.getByText("Çekici / Oto Kurtarma")).toBeTruthy();
     expect(screen.getByText("Aksaray Yolu")).toBeTruthy();
     expect(screen.getByText("Motosiklet")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Aradıktan sonra nasıl ilerler/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Yardım beklerken güvende kalın/i })).toBeTruthy();
 
     const telLinks = screen.getAllByRole("link", { name: /Hemen Ara|0532 111 22 33/ });
     expect(telLinks.some((el) => el.getAttribute("href") === "tel:05321112233")).toBe(true);
+
+    const waLinks = screen.getAllByRole("link", { name: /WhatsApp/i });
+    expect(
+      waLinks.some((el) => el.getAttribute("href")?.startsWith("https://wa.me/905321112233"))
+    ).toBe(true);
+  });
+
+  it("YolYardimTemplate yalnızca zorunlu alanlarla uydurma 7/24 veya varış süresi göstermeden render edilir", () => {
+    const minimalRoadside: YolYardimDemoConfig = {
+      schemaVersion: 1,
+      sector: "yol_yardim",
+      businessName: "Yalın Oto Çekici",
+      tagline: "Konya içi araç arızalarında doğrudan çekici yönlendirmesi.",
+      city: "Konya",
+      phone: "0535 420 42 42",
+      primaryColor: "#0F766E",
+      accentColor: "#D97706",
+      is24Hours: false,
+      coverageAreas: [],
+      services: ["Oto Çekici"],
+    };
+
+    render(<YolYardimTemplate config={minimalRoadside} />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Yalın Oto Çekici" })).toBeTruthy();
+    expect(screen.getAllByText("Oto Çekici").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole("heading", { name: /Aradıktan sonra nasıl ilerler/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Yardım beklerken güvende kalın/i })).toBeTruthy();
+
+    expect(screen.queryByText(/7\/24|24 Saat/i)).toBeNull();
+    expect(screen.queryByText(/Ortalama .* dk|dakika/i)).toBeNull();
+    expect(screen.queryByRole("link", { name: /WhatsApp/i })).toBeNull();
+    expect(screen.queryByRole("heading", { name: /Nerelere geliyoruz/i })).toBeNull();
+    expect(screen.queryByRole("heading", { name: /Destek verilen araç türleri/i })).toBeNull();
+  });
+
+  it("YolYardimTemplate 20 hizmet bölgesini disclosure ile katlar ve geçersiz iletişim verisinde link üretmez", () => {
+    const twentyAreas = Array.from({ length: 20 }, (_, i) => `Bölge ${i + 1}`);
+    const { container } = render(
+      <YolYardimTemplate
+        config={{
+          ...validYolYardimConfig,
+          phone: "javascript:alert(1)",
+          whatsappPhone: "bad",
+          email: "not-an-email",
+          coverageAreas: twentyAreas,
+        }}
+      />
+    );
+
+    expect(screen.getByText("Bölge 1")).toBeTruthy();
+    expect(screen.getByText("Bölge 8")).toBeTruthy();
+    expect(screen.getByText("Diğer hizmet bölgeleri (12)")).toBeTruthy();
+    expect(container.querySelectorAll('a:not([href^="#"])')).toHaveLength(0);
   });
 
   it("TasimacilikTemplate sigorta/asansör/paketleme vurguları, hikaye, güzergâhlar ve filoyu render eder", () => {
@@ -545,6 +606,15 @@ describe("Demo Theme Adaptive Contrast Engine (demo-theme)", () => {
       expect(getContrastRatio(tokens.accent, DEMO_SURFACE_STONE)).toBeGreaterThanOrEqual(3);
       expect(getContrastRatio(tokens.footer, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(8);
       expect(getContrastRatio(tokens.footerAccent, tokens.footer)).toBeGreaterThanOrEqual(3);
+
+      const yyTokens = buildYolYardimThemeTokens(primary, accent);
+      expect(getContrastRatio(yyTokens.nightBg, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(12);
+      expect(getContrastRatio(yyTokens.heroCallBg, yyTokens.heroCallFg)).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(getContrastRatio(yyTokens.heroCallBg, yyTokens.nightBg)).toBeGreaterThanOrEqual(3);
+      expect(getContrastRatio(yyTokens.heroAccent, yyTokens.nightBg)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(yyTokens.primaryInk, YOL_YARDIM_MIST_BG)).toBeGreaterThanOrEqual(6);
     }
   });
 });

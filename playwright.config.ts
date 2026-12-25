@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const PORT = Number(process.env.PLAYWRIGHT_PORT || 3001);
+const MOCK_PORT = Number(process.env.DEMO_MOCK_PORT || 4010);
+const BASE_URL = `http://localhost:${PORT}`;
+
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
@@ -11,23 +15,26 @@ export default defineConfig({
   webServer: [
     {
       command: "node scripts/demo-mock-server.mjs",
-      url: "http://127.0.0.1:4010/health",
+      url: `http://127.0.0.1:${MOCK_PORT}/health`,
       reuseExistingServer: !process.env.CI,
       timeout: 30000,
+      env: {
+        DEMO_MOCK_PORT: String(MOCK_PORT),
+      },
     },
     {
-      command: "npm run start",
-      url: "http://localhost:3001",
+      command: PORT === 3001 ? "npm run start" : `npx next start -p ${PORT}`,
+      url: BASE_URL,
       reuseExistingServer: !process.env.CI,
       timeout: 120000,
       env: {
-        GROWB_DEMO_API_BASE_URL: "http://127.0.0.1:4010",
+        GROWB_DEMO_API_BASE_URL: `http://127.0.0.1:${MOCK_PORT}`,
         GROWB_DEMO_API_KEY: "local-playwright-demo-key",
       },
     },
   ],
   use: {
-    baseURL: "http://localhost:3001",
+    baseURL: BASE_URL,
     trace: "on-first-retry",
     storageState: {
       cookies: [
