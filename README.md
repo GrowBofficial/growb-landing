@@ -2,6 +2,8 @@
 
 > **GrowB Dijital Pazarlama & Yazılım Ajansı** için yüksek dönüşümlü, Google Core Web Vitals yeşil skor hedefli, ultra hızlı ve mobil öncelikli kurumsal web platformu.
 
+Ürün ilkeleri: [CONTRIBUTING.md](CONTRIBUTING.md#ürün-ilkeleri).
+
 ---
 
 ## 🚀 Teknolojik Mimari & Yığın (Stack)
@@ -66,9 +68,9 @@ growb-landing/
 
 ---
 
-## 📝 Müşteri İçerik Güncelleme Rehberi (Client Content Guide)
+## 📝 İçerik Güncelleme Rehberi (GrowB ekibi)
 
-Site üzerindeki iletişim bilgileri, fiyatlar, referanslar veya metinleri güncellemek için kod dosyalarına dokunmanıza gerek yoktur. Tüm içerikler `src/data/` altındaki dosyalardan yönetilir:
+GrowB ekibi site içeriğini `src/data/` altındaki dosyalardan yönetir; müşterilerden bunu yapmaları asla istenmez. Tüm içerikler `src/data/` altındaki dosyalardan yönetilir:
 
 | Güncellenmek İstenen Alan         | Dosya Yolu                  | Açıklama                                                                                                                                       |
 | :-------------------------------- | :-------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |

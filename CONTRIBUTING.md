@@ -2,6 +2,24 @@
 
 Bu belge, **GrowB Dijital** kurumsal web sitesine (`growb-landing`) katkıda bulunurken izlenmesi gereken mühendislik kurallarını ve kalite standartlarını belirler.
 
+## Ürün İlkeleri
+
+Tüm GrowB ürünleri için geçerlidir (Bumin, 25 Aralık 2026). Kaynak: `growb-orchestration` deposundaki `principles.md`.
+
+- Önce insan, önce sonuç. Gerisi detay.
+- Çok kolay kullanım: en az arayüz, beş yaşındaki bir çocuğun bile anlayacağı bir deneyim.
+- Müşterilerimiz yazılımcı değil, son kullanıcıdır. Onlara teknik kurulum bırakmayız ya da en aza indiririz.
+- Mümkün olan her şeyi otomatikleştiririz. WhatsApp gibi entegrasyonlar bu yüzden çok önemlidir.
+- İnsanları bilgisayar arayüzleriyle ve bilgisayar gibi düşünmekle sınırlamayız.
+
+Bu depoda:
+
+- Metinler, işletme sahibinin günlük diliyle yazılır. Teknik terim gerekiyorsa sonucu sade bir cümleyle anlatılır.
+- Formlarda yalnızca gerçekten gereken bilgi istenir. Her sayfada tek ve net bir sonraki adım olur.
+- Yeni bir adım veya alan eklemeden önce, bunun otomatik yapılıp yapılamayacağına bakılır.
+
+Bu ilkeler KVKK, güvenlik ve aşağıdaki kalite kurallarının yerine geçmez.
+
 ---
 
 ## 1. Değişmez Temel Kurallar (Inviolable Rules)
