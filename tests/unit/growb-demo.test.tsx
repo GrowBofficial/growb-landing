@@ -1,6 +1,12 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  buildDemoThemeTokens,
+  DEMO_SURFACE_STONE,
+  DEMO_SURFACE_WHITE,
+  getContrastRatio,
+} from "@/lib/demo-theme";
 import {
   buildMailtoHref,
   buildSafeHttpsUrl,
@@ -435,5 +441,95 @@ describe("Demo UI Components", () => {
     expect(screen.getByText("47 sa 12 dk")).toBeTruthy();
     const cta = screen.getByRole("link", { name: /Bu siteyi yayına al/ });
     expect(cta.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/905414842426\?text=/);
+  });
+
+  it("TasimacilikTemplate yalnızca zorunlu alanlarla eksiksiz render edilir ve kapalı özellikleri iddia etmez", () => {
+    const minimalConfig: TasimacilikDemoConfig = {
+      schemaVersion: 1,
+      sector: "tasimacilik",
+      businessName: "Yalın Nakliyat",
+      tagline: "Konya içi düzenli ev ve iş yeri taşımacılığı.",
+      city: "Konya",
+      phone: "0532 500 42 42",
+      primaryColor: "#1E3A8A",
+      accentColor: "#F59E0B",
+      serviceModes: ["Evden Eve Nakliyat"],
+      routes: [],
+      hasInsuredShipping: false,
+      hasElevatorService: false,
+      hasPackagingService: false,
+    };
+
+    render(<TasimacilikTemplate config={minimalConfig} />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Yalın Nakliyat" })).toBeTruthy();
+    expect(screen.getByText("Evden Eve Nakliyat")).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 2, name: "Sigortalı Taşımacılık" })).toBeNull();
+    expect(screen.queryByRole("heading", { level: 2, name: "Asansörlü Taşıma" })).toBeNull();
+    expect(screen.queryByRole("heading", { level: 2, name: "Profesyonel Paketleme" })).toBeNull();
+    expect(screen.getByText(/Görüşmeden önce bu 3 bilgiyi paylaşmanız yeterli/)).toBeTruthy();
+  });
+
+  it("TasimacilikTemplate çoklu hizmet ve süreç sekmeleri etkileşimle çalışır", () => {
+    const manyServicesConfig: TasimacilikDemoConfig = {
+      ...validTasimacilikConfig,
+      businessName:
+        "Kapadokya İç Anadolu Uluslararası Asansörlü Sigortalı Evden Eve Nakliyat Lojistik ve Depolama Ltd. Şti.",
+      serviceModes: [
+        "Evden Eve Nakliyat",
+        "Şehirlerarası Nakliyat",
+        "Eşya Depolama",
+        "Ofis Taşıma",
+        "Asansörlü Taşıma",
+        "Parça Eşya Taşıma",
+        "Fuar Taşımacılığı",
+        "Piyano Taşıma",
+      ],
+    };
+
+    render(<TasimacilikTemplate config={manyServicesConfig} />);
+
+    expect(screen.getByText("Tüm Hizmet Kapsamı (8 Hizmet)")).toBeTruthy();
+    expect(screen.getByText("Piyano Taşıma")).toBeTruthy();
+
+    const step2Tab = screen.getByRole("tab", { name: /ADIM 02/i });
+    fireEvent.click(step2Tab);
+    expect(step2Tab.getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByText(/koruyucu ambalaj malzemeleriyle paketlenir/i)).toBeTruthy();
+  });
+});
+
+describe("Demo Theme Adaptive Contrast Engine (demo-theme)", () => {
+  const colorPairs: Array<[string, string]> = [
+    ["#FFFFFF", "#F8FAFC"],
+    ["#FEF08A", "#BAE6FD"],
+    ["#FFC300", "#0A0A0A"],
+    ["#000000", "#111827"],
+    ["#0F766E", "#D97706"],
+    ["#767676", "#888888"],
+    ["#DC2626", "#1E3A8A"],
+  ];
+
+  it("herhangi bir marka renk çifti için WCAG AA (>= 4.5:1) okunabilirlik sağlar", () => {
+    for (const [primary, accent] of colorPairs) {
+      const tokens = buildDemoThemeTokens(primary, accent);
+
+      expect(getContrastRatio(tokens.primary, tokens.primaryFg)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(tokens.accent, tokens.accentFg)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(tokens.primaryInkOnLight, DEMO_SURFACE_STONE)).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(getContrastRatio(tokens.primaryInkOnLight, DEMO_SURFACE_WHITE)).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(getContrastRatio(tokens.primaryOnDark, tokens.heroSurface)).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(getContrastRatio(tokens.accentOnDark, tokens.heroSurface)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(tokens.ctaOnDarkBg, tokens.ctaOnDarkFg)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(tokens.ctaOnDarkBg, tokens.heroSurface)).toBeGreaterThanOrEqual(3.2);
+      expect(getContrastRatio("#FFFFFF", tokens.heroSurface)).toBeGreaterThanOrEqual(10);
+      expect(getContrastRatio("#FFFFFF", tokens.featuredSurface)).toBeGreaterThanOrEqual(8);
+    }
   });
 });

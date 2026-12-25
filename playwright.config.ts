@@ -8,12 +8,24 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: 1,
   reporter: [["list"], ["html", { open: "never" }]],
-  webServer: {
-    command: "npm run start",
-    url: "http://localhost:3001",
-    reuseExistingServer: true,
-    timeout: 120000,
-  },
+  webServer: [
+    {
+      command: "node scripts/demo-mock-server.mjs",
+      url: "http://127.0.0.1:4010/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 30000,
+    },
+    {
+      command: "npm run start",
+      url: "http://localhost:3001",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120000,
+      env: {
+        GROWB_DEMO_API_BASE_URL: "http://127.0.0.1:4010",
+        GROWB_DEMO_API_KEY: "local-playwright-demo-key",
+      },
+    },
+  ],
   use: {
     baseURL: "http://localhost:3001",
     trace: "on-first-retry",
