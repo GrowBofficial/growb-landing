@@ -401,13 +401,20 @@ describe("Demo UI Components", () => {
     expect(telLinks.some((el) => el.getAttribute("href") === "tel:05321112233")).toBe(true);
   });
 
-  it("TasimacilikTemplate sigorta/asansör/paketleme vurguları, güzergâhlar ve filoyu render eder", () => {
+  it("TasimacilikTemplate sigorta/asansör/paketleme vurguları, hikaye, güzergâhlar ve filoyu render eder", () => {
     render(<TasimacilikTemplate config={validTasimacilikConfig} />);
 
-    expect(screen.getByText(validTasimacilikConfig.businessName)).toBeTruthy();
+    expect(screen.getAllByText(validTasimacilikConfig.businessName).length).toBeGreaterThanOrEqual(
+      1
+    );
     expect(screen.getByText("Sigortalı Taşıma Seçeneği")).toBeTruthy();
     expect(screen.getByText("Asansörlü Taşıma")).toBeTruthy();
     expect(screen.getByText("Paketleme")).toBeTruthy();
+    expect(screen.getByText(/eski evinizden yeni adresinize/i)).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Bizi tanıyın" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Araçlarımız" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Taşınma nasıl ilerler/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Taşınma planınızı birlikte/i })).toBeTruthy();
     expect(screen.getByText(validTasimacilikConfig.workingHours!)).toBeTruthy();
     expect(screen.getByText(validTasimacilikConfig.address!)).toBeTruthy();
     expect(screen.queryByText(/Planlı Teslimat Takibi/i)).toBeNull();
@@ -463,13 +470,16 @@ describe("Demo UI Components", () => {
 
     render(<TasimacilikTemplate config={minimalConfig} />);
 
-    expect(screen.getByText("Yalın Nakliyat")).toBeTruthy();
+    expect(screen.getAllByText(/Yalın Nakliyat/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("Evden Eve Nakliyat")).toBeTruthy();
     expect(screen.getByText(minimalConfig.tagline)).toBeTruthy();
-    expect(screen.queryByText(/sigorta|asansör|paketleme|teslimat|takip/i)).toBeNull();
+    expect(screen.getByRole("heading", { name: /Taşınma nasıl ilerler/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Aramadan önce aklınızda olsun/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Taşınma planınızı birlikte/i })).toBeTruthy();
+    expect(screen.queryByText(/sigorta|asansör|paketleme|ambalaj|teslimat|takip/i)).toBeNull();
     expect(screen.queryByRole("link", { name: /WhatsApp/ })).toBeNull();
-    expect(screen.queryByRole("navigation")).toBeNull();
-    expect(screen.queryByRole("contentinfo")).toBeNull();
+    expect(screen.getByRole("navigation")).toBeTruthy();
+    expect(screen.getByRole("contentinfo")).toBeTruthy();
   });
 
   it("geçersiz iletişim alanları bağlantı oluşturmaz", () => {
@@ -534,6 +544,7 @@ describe("Demo Theme Adaptive Contrast Engine (demo-theme)", () => {
       expect(getContrastRatio(tokens.primaryInk, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(6);
       expect(getContrastRatio(tokens.accent, DEMO_SURFACE_STONE)).toBeGreaterThanOrEqual(3);
       expect(getContrastRatio(tokens.footer, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(8);
+      expect(getContrastRatio(tokens.footerAccent, tokens.footer)).toBeGreaterThanOrEqual(3);
     }
   });
 });

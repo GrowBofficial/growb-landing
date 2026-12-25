@@ -119,12 +119,14 @@ export function ensureContrastAgainst(
 export function buildDemoThemeTokens(primaryColor: string, accentColor: string) {
   const primary = normalizeHexColor(primaryColor, DEFAULT_PRIMARY);
   const accent = normalizeHexColor(accentColor, DEFAULT_ACCENT);
+  const footer = ensureContrastAgainst(primary, DEMO_TEXT_WHITE, 8);
   return {
     primary,
     primaryFg: getReadableForeground(primary),
     primaryInk: ensureContrastAgainst(primary, DEMO_SURFACE_STONE, 6),
     accent: ensureContrastAgainst(accent, DEMO_SURFACE_STONE, 3),
-    footer: ensureContrastAgainst(primary, DEMO_TEXT_WHITE, 8),
+    footer,
+    footerAccent: ensureContrastAgainst(accent, footer, 3.2),
   };
 }
 
@@ -137,5 +139,6 @@ export function buildDemoThemeCssVars(primary: string, accent: string): React.CS
     "--demo-ink": theme.primaryInk,
     "--demo-accent": theme.accent,
     "--demo-footer": theme.footer,
+    "--demo-footer-accent": theme.footerAccent,
   } as React.CSSProperties;
 }

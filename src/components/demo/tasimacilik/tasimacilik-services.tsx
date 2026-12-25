@@ -1,10 +1,8 @@
 import React from "react";
-import Image from "next/image";
 import {
   ArrowUpDown,
   Boxes,
   Building2,
-  ChevronDown,
   House,
   Package,
   PackageOpen,
@@ -49,103 +47,94 @@ function serviceIcon(service: string) {
   const extra = extras.find(({ match }) => match.test(name));
   if (extra) return extra.icon;
   if (/depo|arşiv/.test(name)) return Boxes;
-  if (/ofis|iş yeri|fuar/.test(name)) return Building2;
-  if (/parça|piyano/.test(name)) return Package;
+  if (/ofis|iş yeri|fuar|kurumsal/.test(name)) return Building2;
+  if (/parça|piyano|hassas/.test(name)) return Package;
   if (/şehirler|uluslar/.test(name)) return Route;
-  if (/evden|villa|konut/.test(name)) return House;
+  if (/evden|villa|konut|yazlık/.test(name)) return House;
   return Truck;
 }
 
-function Disclosure({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <details className="group border-b border-black/15">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 font-semibold text-[var(--demo-ink)] [&::-webkit-details-marker]:hidden">
-        {title}
-        <ChevronDown
-          size={19}
-          aria-hidden="true"
-          className="shrink-0 group-open:rotate-180 motion-safe:transition-transform"
-        />
-      </summary>
-      <div className="space-y-3 whitespace-pre-line pb-5 leading-relaxed">{children}</div>
-    </details>
-  );
+export function serviceDescription(service: string): string {
+  const name = service.toLocaleLowerCase("tr-TR");
+  if (/sigorta/.test(name)) {
+    return "Yolculuk öncesinde talep ettiğiniz eşyalar için taşıma sigortası seçeneğini birlikte değerlendiriyoruz.";
+  }
+  if (/asansör/.test(name)) {
+    return "Yüksek katlarda dış cephe asansörüyle dar merdivenleri ve bina içi zahmeti azaltıyoruz.";
+  }
+  if (/paketleme|ambalaj/.test(name)) {
+    return "Kırılacak eşyalardan mobilyalara kadar yola çıkmadan önce koruyucu sarma desteği veriyoruz.";
+  }
+  if (/arşiv|evrak/.test(name)) {
+    return "Kurumsal dosya ve evraklarınızı düzenli biçimde muhafaza edip erişilebilir tutuyoruz.";
+  }
+  if (/depo/.test(name)) {
+    return "Yeni eviniz hazır olana kadar eşyalarınızı temiz ve düzenli alanlarda bekletiyoruz.";
+  }
+  if (/fuar|stand/.test(name)) {
+    return "Sergi ve stand malzemelerinizi etkinlik takvimine uygun saatlerde alana ulaştırıyoruz.";
+  }
+  if (/piyano|hassas/.test(name)) {
+    return "Ağır ve hassas parçalar için taşınma öncesi geçiş yollarını ölçüp özel düzen kuruyoruz.";
+  }
+  if (/ofis|iş yeri|kurumsal/.test(name)) {
+    return "Masa, dolap ve çalışma düzeninizi iş akışınızı aksatmayacak saatlerde yeni yere taşıyoruz.";
+  }
+  if (/parça/.test(name)) {
+    return "Tek bir koltuk, beyaz eşya ya da birkaç koli için tam araç tutmadan çözüm sunuyoruz.";
+  }
+  if (/şehirler|uluslar/.test(name)) {
+    return "Farklı şehirler arasındaki taşınmalarda yol ve saat planını baştan netleştiriyoruz.";
+  }
+  if (/villa|yazlık/.test(name)) {
+    return "Geniş evler ve mevsimlik taşınmalar için eşya hacmine göre sakin bir gün planlıyoruz.";
+  }
+  if (/evden|konut/.test(name)) {
+    return "Eşyalarınızı eski evinizden yeni adresinize düzenli ve sakin bir planla taşıyoruz.";
+  }
+  return "Eşya yoğunluğunu ve bina koşullarını baştan konuşup ihtiyacınıza uygun şekilde planlıyoruz.";
 }
 
 interface ServicesProps {
   services: string[];
-  badges: string[];
-  config: TasimacilikDemoConfig;
+  surface?: "white" | "paper";
 }
 
-export function TasimacilikServices({ services, badges, config }: ServicesProps) {
-  const { aboutText, fleetSummary } = config;
+export function TasimacilikServices({ services, surface = "white" }: ServicesProps) {
+  if (services.length === 0) return null;
+
   return (
-    <section id="hizmetler" className="bg-white">
-      <div className={`${styles.section} md:gap-y-4`}>
-        <h2 className="md:self-end">{services.length ? "Hizmetlerimiz" : "Hakkımızda"}</h2>
-        {services.length > 0 && (
-          <ul className={styles.services}>
-            {services.map((service) => {
-              const Icon = serviceIcon(service);
-              return (
-                <li key={service}>
-                  <Icon aria-hidden="true" strokeWidth={1.7} />
-                  {service}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        <div className="md:self-start">
-          {(aboutText || badges.length > 0) && (
-            <Disclosure title="Bizi tanıyın">
-              {aboutText && <p>{aboutText}</p>}
-              {badges.length > 0 && (
-                <ul className="list-inside list-disc">
-                  {badges.map((badge) => (
-                    <li key={badge}>{badge}</li>
-                  ))}
-                </ul>
-              )}
-            </Disclosure>
-          )}
-          {fleetSummary && <Disclosure title="Araçlarımız">{fleetSummary}</Disclosure>}
+    <section id="hizmetler" className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}>
+      <div className={styles.sectionTop}>
+        <div className="md:sticky md:top-24">
+          <h2>Hizmetlerimiz</h2>
+          <p className="mt-4 max-w-[34ch] text-[15.5px] leading-[1.68] text-[#48544c]">
+            Evinizin düzenine ve eşyalarınızın ihtiyacına göre taşınma gününü birlikte planlıyoruz.
+          </p>
         </div>
-      </div>
-    </section>
-  );
-}
 
-export function TasimacilikRoutes({ routes }: { routes: string[] }) {
-  const list = (items: string[]) => (
-    <ul className="grid grid-cols-2 gap-x-5 gap-y-4 text-sm font-medium sm:text-base">
-      {items.map((route) => (
-        <li key={route}>{route}</li>
-      ))}
-    </ul>
-  );
-  return (
-    <section id="guzergahlar" className={styles.section}>
-      <div className="relative hidden aspect-[3/2] overflow-hidden rounded-[28px] md:block">
-        <Image
-          src="/demo/tasimacilik/route-horizon.webp"
-          alt=""
-          fill
-          sizes="(min-width:1280px) 480px, 40vw"
-          className="object-cover"
-        />
-      </div>
-      <div>
-        <h2 className="mb-7">Güzergâhlarımız</h2>
-        {list(routes.slice(0, 6))}
-        {routes.length > 6 && (
-          <div className="mt-4">
-            <Disclosure title={`Diğer güzergâhlar (${routes.length - 6})`}>
-              {list(routes.slice(6))}
-            </Disclosure>
-          </div>
-        )}
+        <ul className={styles.serviceList}>
+          {services.map((service) => {
+            const Icon = serviceIcon(service);
+            return (
+              <li key={service} className="border-[#19251f]/12 border-t pt-5">
+                <div className="flex items-start gap-3.5">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--demo-paper)] text-[var(--demo-ink)]">
+                    <Icon size={19} aria-hidden="true" strokeWidth={1.8} />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-[1.02rem] font-bold leading-snug tracking-[-0.02em] text-[#19251f]">
+                      {service}
+                    </h3>
+                    <p className="mt-1.5 text-[14.5px] leading-[1.6] text-[#48544c]">
+                      {serviceDescription(service)}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

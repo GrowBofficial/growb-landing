@@ -62,28 +62,39 @@ for (const token of samples) {
           expect(
             await page.locator("main").evaluate((el) => el.getAnimations({ subtree: true }).length)
           ).toBe(0);
-          await expect(page.locator("main img").first()).toHaveJSProperty("complete", true);
-          expect(
-            await page
-              .locator("main img")
-              .first()
-              .evaluate((img) => (img as HTMLImageElement).naturalWidth)
-          ).toBeGreaterThan(0);
+          const imgs = await page.locator("main img").all();
+          expect(imgs.length).toBeGreaterThanOrEqual(2);
+          for (const img of imgs) {
+            await img.scrollIntoViewIfNeeded();
+            await expect(img).toHaveJSProperty("complete", true);
+            expect(
+              await img.evaluate((el) => (el as HTMLImageElement).naturalWidth)
+            ).toBeGreaterThan(0);
+          }
           await page.evaluate(() => window.scrollTo(0, 0));
           const call = page.locator('a[href^="tel:"]:visible').first();
           await expect(call).toBeInViewport();
           const whatsapp = page.getByRole("link", { name: /WhatsApp/ });
+          await expect(page.getByRole("heading", { name: /Taşınma nasıl ilerler/i })).toBeVisible();
+          await expect(
+            page.getByRole("heading", { name: /Taşınma planınızı birlikte/i })
+          ).toBeVisible();
           if (token.includes("minimal")) {
-            await expect(page.getByText("Yalın Nakliyat")).toBeVisible();
+            await expect(page.getByText("Yalın Nakliyat", { exact: true }).first()).toBeVisible();
             await expect(page.getByText("Evden Eve Nakliyat")).toBeVisible();
             await expect(
               page.getByText("Konya içi düzenli ev ve iş yeri taşımacılığı.")
+            ).toBeVisible();
+            await expect(
+              page.getByRole("heading", { name: /Aramadan önce aklınızda olsun/i })
             ).toBeVisible();
             await expect(page.getByText(/sigorta|asansör|paketleme|teslimat/i)).toHaveCount(0);
             await expect(whatsapp).toHaveCount(0);
             await expect(call).toHaveAttribute("href", "tel:05325004242");
           } else {
             await expect(whatsapp.first()).toBeInViewport();
+            await expect(page.getByRole("heading", { name: "Bizi tanıyın" })).toBeVisible();
+            await expect(page.getByRole("heading", { name: "Araçlarımız" })).toBeVisible();
             for (const summary of await page.locator("summary").all()) {
               await summary.focus();
               await page.keyboard.press("Enter");
@@ -93,7 +104,7 @@ for (const token of samples) {
               await expect(page.getByText("Kayseri - Kocaeli")).toBeVisible();
             if (token.includes("full")) {
               await expect(
-                page.getByText("Kızılırmak Evden Eve Nakliyat", { exact: true })
+                page.getByText("Kızılırmak Evden Eve Nakliyat", { exact: true }).first()
               ).toBeVisible();
               await expect(page.getByText("Planlı Teslimat Takibi")).toBeVisible();
               await expect(whatsapp.first()).toHaveAttribute(

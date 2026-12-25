@@ -1,20 +1,17 @@
 import React from "react";
+import { DemoHeadingSwash } from "./shared/demo-accent-strokes";
 import { DemoActionButtons } from "./shared/demo-action-buttons";
 import { DemoContactFooter } from "./shared/demo-contact-footer";
+import { DemoMobileDock } from "./shared/demo-mobile-dock";
 import { DemoSiteHeader } from "./shared/demo-site-header";
 import { TasimacilikHero } from "./tasimacilik/tasimacilik-hero";
-import {
-  movingServices,
-  TasimacilikRoutes,
-  TasimacilikServices,
-} from "./tasimacilik/tasimacilik-services";
+import { TasimacilikPrepGuide, TasimacilikProcess } from "./tasimacilik/tasimacilik-moving-guide";
+import { TasimacilikRoutes } from "./tasimacilik/tasimacilik-routes";
+import { movingServices, TasimacilikServices } from "./tasimacilik/tasimacilik-services";
+import { TasimacilikStory } from "./tasimacilik/tasimacilik-story";
 import styles from "./tasimacilik/tasimacilik.module.css";
 import { buildDemoThemeCssVars } from "@/lib/demo-theme";
-import {
-  buildMailtoHref,
-  formatLocationLabel,
-  type TasimacilikDemoConfig,
-} from "@/lib/growb-demo-types";
+import { formatLocationLabel, type TasimacilikDemoConfig } from "@/lib/growb-demo-types";
 
 function MovingMark() {
   return (
@@ -34,16 +31,40 @@ function MovingMark() {
 export function TasimacilikTemplate({ config }: { config: TasimacilikDemoConfig }) {
   const { services, badges } = movingServices(config);
   const routes = [...new Set(config.routes)];
-  const showServices =
-    services.length !== 1 || !!(config.aboutText || config.fleetSummary || badges.length);
-  const showContact = !!(config.address || config.workingHours || buildMailtoHref(config.email));
-  const navItems = [
-    ...(showServices
-      ? [{ href: "#hizmetler", label: services.length ? "Hizmetlerimiz" : "Hakkımızda" }]
-      : []),
-    ...(routes.length ? [{ href: "#guzergahlar", label: "Güzergâhlar" }] : []),
-    ...(showContact ? [{ href: "#iletisim", label: "İletişim" }] : []),
+  const location = formatLocationLabel(config.city, config.district);
+
+  const showServices = services.length > 1;
+  const showStory = Boolean(config.aboutText || config.fleetSummary || badges.length > 0);
+  const showRoutes = routes.length > 0;
+  const showPrepGuide = !showStory && !showRoutes;
+
+  // Alternate section surfaces (white / paper) so adjacent bands never share the same background.
+  const sections: Array<"services" | "story" | "process" | "prep" | "routes"> = [
+    ...(showServices ? (["services"] as const) : []),
+    ...(showStory ? (["story"] as const) : []),
+    "process",
+    ...(showPrepGuide ? (["prep"] as const) : []),
+    ...(showRoutes ? (["routes"] as const) : []),
   ];
+  const surfaceOf = (key: (typeof sections)[number]): "white" | "paper" =>
+    sections.indexOf(key) % 2 === 0 ? "white" : "paper";
+
+  const headerNavItems = [
+    ...(showServices ? [{ href: "#hizmetler", label: "Hizmetlerimiz" }] : []),
+    ...(showStory ? [{ href: "#hakkimizda", label: "Bizi tanıyın" }] : []),
+    ...(!showServices || !showRoutes ? [{ href: "#nasil-ilerler", label: "Nasıl ilerler?" }] : []),
+    ...(showRoutes ? [{ href: "#guzergahlar", label: "Güzergâhlar" }] : []),
+    { href: "#iletisim", label: "İletişim" },
+  ];
+
+  const footerNavItems = [
+    ...(showServices ? [{ href: "#hizmetler", label: "Hizmetlerimiz" }] : []),
+    ...(showStory ? [{ href: "#hakkimizda", label: "Bizi tanıyın" }] : []),
+    { href: "#nasil-ilerler", label: "Nasıl ilerler?" },
+    ...(showPrepGuide ? [{ href: "#hazirlik", label: "Hazırlık" }] : []),
+    ...(showRoutes ? [{ href: "#guzergahlar", label: "Güzergâhlar" }] : []),
+  ];
+
   const contact = {
     phone: config.phone,
     whatsappPhone: config.whatsappPhone,
@@ -58,38 +79,64 @@ export function TasimacilikTemplate({ config }: { config: TasimacilikDemoConfig 
       <DemoSiteHeader
         mark={<MovingMark />}
         businessName={config.businessName}
-        navItems={navItems}
+        navItems={headerNavItems}
       />
       <main id="main-content">
         <TasimacilikHero
-          location={formatLocationLabel(config.city, config.district)}
+          location={location}
           tagline={config.tagline}
           service={!showServices ? services[0] : undefined}
         >
           <DemoActionButtons {...contact} />
         </TasimacilikHero>
+
         {showServices && (
-          <TasimacilikServices services={services} badges={badges} config={config} />
+          <TasimacilikServices services={services} surface={surfaceOf("services")} />
         )}
-        {routes.length > 0 && <TasimacilikRoutes routes={routes} />}
+
+        {showStory && (
+          <TasimacilikStory
+            aboutText={config.aboutText}
+            fleetSummary={config.fleetSummary}
+            badges={badges}
+            surface={surfaceOf("story")}
+          />
+        )}
+
+        <TasimacilikProcess surface={surfaceOf("process")} />
+
+        {showPrepGuide && <TasimacilikPrepGuide surface={surfaceOf("prep")} />}
+
+        {showRoutes && <TasimacilikRoutes routes={routes} surface={surfaceOf("routes")} />}
       </main>
-      {showContact && (
-        <DemoContactFooter
-          address={config.address}
-          email={config.email}
-          workingHours={config.workingHours}
-        >
-          <div>
-            <h2>İletişim</h2>
-            <div className="mt-6 hidden md:block">
-              <DemoActionButtons {...contact} callLabel="Bizi ara" />
-            </div>
+
+      <DemoContactFooter
+        businessName={config.businessName}
+        location={location}
+        phone={config.phone}
+        address={config.address}
+        email={config.email}
+        workingHours={config.workingHours}
+        fallbackNote="Taşınma tarihinizi ve yeni adresinizi paylaşmak için doğrudan arayabilirsiniz."
+        navItems={footerNavItems}
+      >
+        <div>
+          <h2 className="max-w-[16ch] text-white">
+            Taşınma planınızı birlikte <DemoHeadingSwash tone="dark">konuşalım.</DemoHeadingSwash>
+          </h2>
+          <p className="mt-5 max-w-[44ch] text-[15.5px] leading-[1.68] text-white/80">
+            Nereden nereye taşınacağınızı ve uygun gününüzü paylaşın, gerisini birlikte
+            netleştirelim.
+          </p>
+          <div className="mt-7 hidden md:block">
+            <DemoActionButtons {...contact} callLabel="Bizi ara" />
           </div>
-        </DemoContactFooter>
-      )}
-      <div className={styles.dock}>
+        </div>
+      </DemoContactFooter>
+
+      <DemoMobileDock>
         <DemoActionButtons {...contact} />
-      </div>
+      </DemoMobileDock>
     </div>
   );
 }
