@@ -77,7 +77,7 @@ export const Footer: React.FC = () => {
           <div className="mb-8 flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-6 sm:mb-10 sm:flex-row sm:items-center">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-4 py-2 font-mono text-xs font-bold text-emerald-400">
               <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" />
-              <span>Yeni İş Ortaklıklarına Açık • Eylül 2026 Kontenjanı</span>
+              <span>Yeni İş Ortaklıklarına Açık</span>
             </div>
 
             <ScrollToTopButton />
