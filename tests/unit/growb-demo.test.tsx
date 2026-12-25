@@ -1,10 +1,10 @@
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildDemoThemeTokens,
   DEMO_SURFACE_STONE,
-  DEMO_SURFACE_WHITE,
+  DEMO_TEXT_WHITE,
   getContrastRatio,
 } from "@/lib/demo-theme";
 import {
@@ -404,12 +404,13 @@ describe("Demo UI Components", () => {
   it("TasimacilikTemplate sigorta/asansör/paketleme vurguları, güzergâhlar ve filoyu render eder", () => {
     render(<TasimacilikTemplate config={validTasimacilikConfig} />);
 
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Anadolu Ekspres Nakliyat" })
-    ).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "Sigortalı Taşımacılık" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "Asansörlü Taşıma" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "Profesyonel Paketleme" })).toBeTruthy();
+    expect(screen.getByText(validTasimacilikConfig.businessName)).toBeTruthy();
+    expect(screen.getByText("Sigortalı Taşıma Seçeneği")).toBeTruthy();
+    expect(screen.getByText("Asansörlü Taşıma")).toBeTruthy();
+    expect(screen.getByText("Paketleme")).toBeTruthy();
+    expect(screen.getByText(validTasimacilikConfig.workingHours!)).toBeTruthy();
+    expect(screen.getByText(validTasimacilikConfig.address!)).toBeTruthy();
+    expect(screen.queryByText(/Planlı Teslimat Takibi/i)).toBeNull();
     expect(screen.getByText("Nevşehir - İstanbul")).toBeTruthy();
     expect(screen.getByText(/6 adet kapalı çelik kasa/)).toBeTruthy();
   });
@@ -462,19 +463,35 @@ describe("Demo UI Components", () => {
 
     render(<TasimacilikTemplate config={minimalConfig} />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Yalın Nakliyat" })).toBeTruthy();
+    expect(screen.getByText("Yalın Nakliyat")).toBeTruthy();
     expect(screen.getByText("Evden Eve Nakliyat")).toBeTruthy();
-    expect(screen.queryByRole("heading", { level: 2, name: "Sigortalı Taşımacılık" })).toBeNull();
-    expect(screen.queryByRole("heading", { level: 2, name: "Asansörlü Taşıma" })).toBeNull();
-    expect(screen.queryByRole("heading", { level: 2, name: "Profesyonel Paketleme" })).toBeNull();
-    expect(screen.getByText(/Görüşmeden önce bu 3 bilgiyi paylaşmanız yeterli/)).toBeTruthy();
+    expect(screen.getByText(minimalConfig.tagline)).toBeTruthy();
+    expect(screen.queryByText(/sigorta|asansör|paketleme|teslimat|takip/i)).toBeNull();
+    expect(screen.queryByRole("link", { name: /WhatsApp/ })).toBeNull();
+    expect(screen.queryByRole("navigation")).toBeNull();
+    expect(screen.queryByRole("contentinfo")).toBeNull();
   });
 
-  it("TasimacilikTemplate çoklu hizmet ve süreç sekmeleri etkileşimle çalışır", () => {
+  it("geçersiz iletişim alanları bağlantı oluşturmaz", () => {
+    const { container } = render(
+      <TasimacilikTemplate
+        config={{
+          ...validTasimacilikConfig,
+          phone: "javascript:alert(1)",
+          email: "bad-email",
+          whatsappPhone: "123",
+        }}
+      />
+    );
+    expect(container.querySelectorAll('a:not([href^="#"])')).toHaveLength(0);
+  });
+
+  it("aynı hizmeti hizmet adı, rozet ve seçenek olarak tekrarlamaz", () => {
     const manyServicesConfig: TasimacilikDemoConfig = {
       ...validTasimacilikConfig,
       businessName:
         "Kapadokya İç Anadolu Uluslararası Asansörlü Sigortalı Evden Eve Nakliyat Lojistik ve Depolama Ltd. Şti.",
+      trustBadges: ["Dış Cephe Asansör Desteği", "Özenli Ambalajlama", "Planlı Teslimat Takibi"],
       serviceModes: [
         "Evden Eve Nakliyat",
         "Şehirlerarası Nakliyat",
@@ -489,13 +506,11 @@ describe("Demo UI Components", () => {
 
     render(<TasimacilikTemplate config={manyServicesConfig} />);
 
-    expect(screen.getByText("Tüm Hizmet Kapsamı (8 Hizmet)")).toBeTruthy();
     expect(screen.getByText("Piyano Taşıma")).toBeTruthy();
-
-    const step2Tab = screen.getByRole("tab", { name: /ADIM 02/i });
-    fireEvent.click(step2Tab);
-    expect(step2Tab.getAttribute("aria-selected")).toBe("true");
-    expect(screen.getByText(/koruyucu ambalaj malzemeleriyle paketlenir/i)).toBeTruthy();
+    expect(screen.getByText("Asansörlü Taşıma")).toBeTruthy();
+    expect(screen.getByText("Paketleme")).toBeTruthy();
+    expect(screen.getByText("Planlı Teslimat Takibi")).toBeTruthy();
+    expect(screen.queryByText(/Dış Cephe Asansör Desteği|Özenli Ambalajlama/)).toBeNull();
   });
 });
 
@@ -515,21 +530,10 @@ describe("Demo Theme Adaptive Contrast Engine (demo-theme)", () => {
       const tokens = buildDemoThemeTokens(primary, accent);
 
       expect(getContrastRatio(tokens.primary, tokens.primaryFg)).toBeGreaterThanOrEqual(4.5);
-      expect(getContrastRatio(tokens.accent, tokens.accentFg)).toBeGreaterThanOrEqual(4.5);
-      expect(getContrastRatio(tokens.primaryInkOnLight, DEMO_SURFACE_STONE)).toBeGreaterThanOrEqual(
-        4.5
-      );
-      expect(getContrastRatio(tokens.primaryInkOnLight, DEMO_SURFACE_WHITE)).toBeGreaterThanOrEqual(
-        4.5
-      );
-      expect(getContrastRatio(tokens.primaryOnDark, tokens.heroSurface)).toBeGreaterThanOrEqual(
-        4.5
-      );
-      expect(getContrastRatio(tokens.accentOnDark, tokens.heroSurface)).toBeGreaterThanOrEqual(4.5);
-      expect(getContrastRatio(tokens.ctaOnDarkBg, tokens.ctaOnDarkFg)).toBeGreaterThanOrEqual(4.5);
-      expect(getContrastRatio(tokens.ctaOnDarkBg, tokens.heroSurface)).toBeGreaterThanOrEqual(3.2);
-      expect(getContrastRatio("#FFFFFF", tokens.heroSurface)).toBeGreaterThanOrEqual(10);
-      expect(getContrastRatio("#FFFFFF", tokens.featuredSurface)).toBeGreaterThanOrEqual(8);
+      expect(getContrastRatio(tokens.primaryInk, DEMO_SURFACE_STONE)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(tokens.primaryInk, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(tokens.accent, DEMO_SURFACE_STONE)).toBeGreaterThanOrEqual(3);
+      expect(getContrastRatio(tokens.footer, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(8);
     }
   });
 });

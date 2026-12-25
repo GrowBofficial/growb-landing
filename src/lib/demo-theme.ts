@@ -10,8 +10,7 @@ export interface RgbColor {
 const DEFAULT_PRIMARY = "#0F766E";
 const DEFAULT_ACCENT = "#D97706";
 
-export const DEMO_SURFACE_WHITE = "#FFFFFF";
-export const DEMO_SURFACE_STONE = "#F6F4EF";
+export const DEMO_SURFACE_STONE = "#FAF8F2";
 export const DEMO_SURFACE_INK = "#10141A";
 export const DEMO_TEXT_DARK = "#0B0E14";
 export const DEMO_TEXT_WHITE = "#FFFFFF";
@@ -117,133 +116,26 @@ export function ensureContrastAgainst(
   return best;
 }
 
-export function hexToRgba(hex: string, alpha: number): string {
-  const { r, g, b } = hexToRgb(hex);
-  const clamped = Math.max(0, Math.min(1, alpha));
-  return `rgba(${r}, ${g}, ${b}, ${clamped})`;
-}
-
-export interface DemoThemeTokens {
-  primary: string;
-  primaryFg: string;
-  accent: string;
-  accentFg: string;
-  primaryInkOnLight: string;
-  accentInkOnLight: string;
-  primaryOnDark: string;
-  accentOnDark: string;
-  heroSurface: string;
-  featuredSurface: string;
-  ctaOnDarkBg: string;
-  ctaOnDarkFg: string;
-  ctaOnLightBg: string;
-  ctaOnLightFg: string;
-  ctaOnLightBorder: string;
-  primarySoftBg: string;
-  primarySoftBorder: string;
-  accentSoftBg: string;
-  accentSoftBorder: string;
-  heroGlowPrimary: string;
-  heroGlowAccent: string;
-}
-
-export function buildDemoThemeTokens(
-  rawPrimaryColor: string,
-  rawAccentColor: string
-): DemoThemeTokens {
-  const primary = normalizeHexColor(rawPrimaryColor, DEFAULT_PRIMARY);
-  const accent = normalizeHexColor(rawAccentColor, DEFAULT_ACCENT);
-
-  const primaryFg = getReadableForeground(primary);
-  const accentFg = getReadableForeground(accent);
-
-  // Tinted deep obsidian surfaces that keep >= 11:1 contrast for white copy
-  let heroSurface = mixHex(DEMO_SURFACE_INK, primary, 0.16);
-  if (getRelativeLuminance(heroSurface) > 0.045) {
-    heroSurface = mixHex(DEMO_SURFACE_INK, primary, 0.07);
-  }
-
-  let featuredSurface = mixHex("#141922", primary, 0.28);
-  if (getRelativeLuminance(featuredSurface) > 0.075) {
-    featuredSurface = mixHex("#141922", primary, 0.12);
-  }
-
-  // Brand hues guaranteed readable on stone (#F6F4EF) and white (#FFFFFF)
-  const primaryInkOnLight = ensureContrastAgainst(primary, DEMO_SURFACE_STONE, 5.0);
-  const accentInkOnLight = ensureContrastAgainst(accent, DEMO_SURFACE_STONE, 4.8);
-
-  // Brand hues guaranteed readable on deep dark surfaces
-  const primaryOnDark = ensureContrastAgainst(primary, heroSurface, 5.2);
-  const accentOnDark = ensureContrastAgainst(accent, heroSurface, 5.2);
-
-  // Primary CTA on dark hero/footer: vibrant and unmistakable even for very dark brand colors
-  let ctaOnDarkBg = accent;
-  if (getContrastRatio(accent, heroSurface) < 3.4) {
-    if (getContrastRatio(primary, heroSurface) >= 3.4) {
-      ctaOnDarkBg = primary;
-    } else {
-      ctaOnDarkBg = ensureContrastAgainst(accent, heroSurface, 4.8);
-    }
-  }
-  const ctaOnDarkFg = getReadableForeground(ctaOnDarkBg);
-
-  // Primary CTA on light surfaces: keeps brand fill, adds subtle border if fill is near-white
-  const ctaOnLightBg = primary;
-  const ctaOnLightFg = primaryFg;
-  const ctaOnLightBorder =
-    getContrastRatio(primary, DEMO_SURFACE_WHITE) < 1.6 ? "rgba(16, 20, 26, 0.24)" : "transparent";
-
+export function buildDemoThemeTokens(primaryColor: string, accentColor: string) {
+  const primary = normalizeHexColor(primaryColor, DEFAULT_PRIMARY);
+  const accent = normalizeHexColor(accentColor, DEFAULT_ACCENT);
   return {
     primary,
-    primaryFg,
-    accent,
-    accentFg,
-    primaryInkOnLight,
-    accentInkOnLight,
-    primaryOnDark,
-    accentOnDark,
-    heroSurface,
-    featuredSurface,
-    ctaOnDarkBg,
-    ctaOnDarkFg,
-    ctaOnLightBg,
-    ctaOnLightFg,
-    ctaOnLightBorder,
-    primarySoftBg: hexToRgba(primaryInkOnLight, 0.09),
-    primarySoftBorder: hexToRgba(primaryInkOnLight, 0.22),
-    accentSoftBg: hexToRgba(accentInkOnLight, 0.11),
-    accentSoftBorder: hexToRgba(accentInkOnLight, 0.24),
-    heroGlowPrimary: hexToRgba(primaryOnDark, 0.26),
-    heroGlowAccent: hexToRgba(accentOnDark, 0.18),
+    primaryFg: getReadableForeground(primary),
+    primaryInk: ensureContrastAgainst(primary, DEMO_SURFACE_STONE, 6),
+    accent: ensureContrastAgainst(accent, DEMO_SURFACE_STONE, 3),
+    footer: ensureContrastAgainst(primary, DEMO_TEXT_WHITE, 8),
   };
 }
 
-export function buildDemoThemeCssVars(
-  primaryColor: string,
-  accentColor: string
-): React.CSSProperties {
-  const t = buildDemoThemeTokens(primaryColor, accentColor);
+export function buildDemoThemeCssVars(primary: string, accent: string): React.CSSProperties {
+  const theme = buildDemoThemeTokens(primary, accent);
   return {
-    "--demo-primary": t.primary,
-    "--demo-primary-fg": t.primaryFg,
-    "--demo-accent": t.accent,
-    "--demo-accent-fg": t.accentFg,
-    "--demo-primary-ink": t.primaryInkOnLight,
-    "--demo-accent-ink": t.accentInkOnLight,
-    "--demo-primary-on-dark": t.primaryOnDark,
-    "--demo-accent-on-dark": t.accentOnDark,
-    "--demo-hero-bg": t.heroSurface,
-    "--demo-featured-bg": t.featuredSurface,
-    "--demo-cta-dark-bg": t.ctaOnDarkBg,
-    "--demo-cta-dark-fg": t.ctaOnDarkFg,
-    "--demo-cta-light-bg": t.ctaOnLightBg,
-    "--demo-cta-light-fg": t.ctaOnLightFg,
-    "--demo-cta-light-border": t.ctaOnLightBorder,
-    "--demo-primary-soft": t.primarySoftBg,
-    "--demo-primary-soft-border": t.primarySoftBorder,
-    "--demo-accent-soft": t.accentSoftBg,
-    "--demo-accent-soft-border": t.accentSoftBorder,
-    "--demo-glow-primary": t.heroGlowPrimary,
-    "--demo-glow-accent": t.heroGlowAccent,
+    "--demo-paper": DEMO_SURFACE_STONE,
+    "--demo-primary": theme.primary,
+    "--demo-primary-fg": theme.primaryFg,
+    "--demo-ink": theme.primaryInk,
+    "--demo-accent": theme.accent,
+    "--demo-footer": theme.footer,
   } as React.CSSProperties;
 }

@@ -1,147 +1,95 @@
 import React from "react";
-import { DemoContactFooter } from "@/components/demo/shared/demo-contact-footer";
-import { DemoMobileActionBar } from "@/components/demo/shared/demo-mobile-action-bar";
-import { DemoSiteHeader, type DemoNavItem } from "@/components/demo/shared/demo-site-header";
-import { TasimacilikAbout } from "@/components/demo/tasimacilik/tasimacilik-about";
-import { buildTasimacilikWhatsAppMessage } from "@/components/demo/tasimacilik/tasimacilik-helpers";
-import { TasimacilikHero } from "@/components/demo/tasimacilik/tasimacilik-hero";
-import { TasimacilikProcess } from "@/components/demo/tasimacilik/tasimacilik-process";
-import { TasimacilikRoutesFleet } from "@/components/demo/tasimacilik/tasimacilik-routes-fleet";
-import { TasimacilikServices } from "@/components/demo/tasimacilik/tasimacilik-services";
+import { DemoActionButtons } from "./shared/demo-action-buttons";
+import { DemoContactFooter } from "./shared/demo-contact-footer";
+import { DemoSiteHeader } from "./shared/demo-site-header";
+import { TasimacilikHero } from "./tasimacilik/tasimacilik-hero";
+import {
+  movingServices,
+  TasimacilikRoutes,
+  TasimacilikServices,
+} from "./tasimacilik/tasimacilik-services";
+import styles from "./tasimacilik/tasimacilik.module.css";
 import { buildDemoThemeCssVars } from "@/lib/demo-theme";
 import {
   buildMailtoHref,
-  buildTelHref,
-  buildWhatsAppHref,
   formatLocationLabel,
   type TasimacilikDemoConfig,
 } from "@/lib/growb-demo-types";
 
-export interface TasimacilikTemplateProps {
-  config: TasimacilikDemoConfig;
+function MovingMark() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" className="w-10 shrink-0 sm:w-12">
+      <path fill="currentColor" d="M3 14 24 2l21 12v22L24 47 3 36Z" />
+      <path
+        d="m3 14 21 11 21-11M24 25v22"
+        fill="none"
+        stroke="var(--demo-paper)"
+        strokeWidth="2.5"
+      />
+      <path d="m10 10 7-4 21 12v11l-7 4V21Z" fill="var(--demo-accent)" />
+    </svg>
+  );
 }
 
-export function TasimacilikTemplate({ config }: TasimacilikTemplateProps) {
-  const locationLabel = formatLocationLabel(config.city, config.district);
-  const themeVars = buildDemoThemeCssVars(config.primaryColor, config.accentColor);
-
-  const telHref = buildTelHref(config.phone);
-  const whatsappHref = buildWhatsAppHref(
-    config.whatsappPhone,
-    buildTasimacilikWhatsAppMessage(config.businessName)
-  );
-  const mailtoHref = buildMailtoHref(
-    config.email,
-    `${config.businessName} Taşımacılık Teklif Talebi`
-  );
-
-  const hasServices = config.serviceModes.length > 0;
-  const hasRoutes = config.routes.length > 0;
-
-  let sectionNum = 0;
-  const nextSectionIndex = () => {
-    sectionNum += 1;
-    return `#${String(sectionNum).padStart(2, "0")}`;
-  };
-
-  const servicesIndex = hasServices ? nextSectionIndex() : "";
-  const processIndex = nextSectionIndex();
-  const routesIndex = nextSectionIndex();
-  const aboutIndex = nextSectionIndex();
-  const contactIndex = nextSectionIndex();
-
-  const navItems: DemoNavItem[] = [
-    ...(hasServices ? [{ href: "#hizmetler", label: "Hizmetler" }] : []),
-    { href: "#surec", label: "Taşınma Süreci" },
-    { href: "#guzergahlar", label: hasRoutes ? "Güzergâhlar" : "Planlama" },
-    { href: "#hakkimizda", label: config.aboutText ? "Hakkımızda" : "Teklif Rehberi" },
-    { href: "#iletisim", label: "İletişim" },
+export function TasimacilikTemplate({ config }: { config: TasimacilikDemoConfig }) {
+  const { services, badges } = movingServices(config);
+  const routes = [...new Set(config.routes)];
+  const showServices =
+    services.length !== 1 || !!(config.aboutText || config.fleetSummary || badges.length);
+  const showContact = !!(config.address || config.workingHours || buildMailtoHref(config.email));
+  const navItems = [
+    ...(showServices
+      ? [{ href: "#hizmetler", label: services.length ? "Hizmetlerimiz" : "Hakkımızda" }]
+      : []),
+    ...(routes.length ? [{ href: "#guzergahlar", label: "Güzergâhlar" }] : []),
+    ...(showContact ? [{ href: "#iletisim", label: "İletişim" }] : []),
   ];
+  const contact = {
+    phone: config.phone,
+    whatsappPhone: config.whatsappPhone,
+    message: "Merhaba, taşınmak için fiyat almak istiyorum. Hangi bilgileri paylaşmam gerekiyor?",
+  };
 
   return (
     <div
-      style={themeVars}
-      className="min-h-dvh overflow-x-clip bg-[#F6F4EF] pb-20 text-[#14181F] antialiased md:pb-0"
+      className={styles.page}
+      style={buildDemoThemeCssVars(config.primaryColor, config.accentColor)}
     >
       <DemoSiteHeader
+        mark={<MovingMark />}
         businessName={config.businessName}
-        locationLabel={locationLabel}
-        workingHours={config.workingHours}
-        phone={config.phone}
-        telHref={telHref}
-        whatsappHref={whatsappHref}
         navItems={navItems}
-        primaryCtaLabel="Teklif Al"
       />
-
       <main id="main-content">
         <TasimacilikHero
-          config={config}
-          locationLabel={locationLabel}
-          telHref={telHref}
-          whatsappHref={whatsappHref}
-          mailtoHref={mailtoHref}
-          exploreHref={hasServices ? "#hizmetler" : "#surec"}
-        />
-
-        {hasServices && (
-          <TasimacilikServices
-            sectionIndex={servicesIndex}
-            config={config}
-            locationLabel={locationLabel}
-            telHref={telHref}
-          />
+          location={formatLocationLabel(config.city, config.district)}
+          tagline={config.tagline}
+          service={!showServices ? services[0] : undefined}
+        >
+          <DemoActionButtons {...contact} />
+        </TasimacilikHero>
+        {showServices && (
+          <TasimacilikServices services={services} badges={badges} config={config} />
         )}
-
-        <TasimacilikProcess
-          sectionIndex={processIndex}
-          config={config}
-          telHref={telHref}
-          whatsappHref={whatsappHref}
-        />
-
-        <TasimacilikRoutesFleet
-          sectionIndex={routesIndex}
-          config={config}
-          locationLabel={locationLabel}
-          telHref={telHref}
-          whatsappHref={whatsappHref}
-        />
-
-        <TasimacilikAbout
-          sectionIndex={aboutIndex}
-          config={config}
-          locationLabel={locationLabel}
-          telHref={telHref}
-          whatsappHref={whatsappHref}
-        />
+        {routes.length > 0 && <TasimacilikRoutes routes={routes} />}
       </main>
-
-      <DemoContactFooter
-        sectionIndex={contactIndex}
-        businessName={config.businessName}
-        locationLabel={locationLabel}
-        heading="Taşınma tarihinizi birlikte planlayalım."
-        lead="Çıkış ve varış adresinizi, kat durumunu ve taşınma tarihinizi paylaşın; ihtiyacınıza uygun planlama ve fiyat bilgisi için doğrudan görüşelim."
-        phone={config.phone}
-        telHref={telHref}
-        whatsappHref={whatsappHref}
-        email={config.email}
-        mailtoHref={mailtoHref}
-        address={config.address}
-        workingHours={config.workingHours}
-        workingHoursFallback="Randevulu ve planlı taşıma hizmeti"
-        navItems={navItems}
-        callLabel="Hemen Ara"
-        whatsappLabel="WhatsApp Fiyat Sor"
-      />
-
-      <DemoMobileActionBar
-        telHref={telHref}
-        whatsappHref={whatsappHref}
-        callLabel="Teklif Al"
-        whatsappLabel="WhatsApp"
-      />
+      {showContact && (
+        <DemoContactFooter
+          address={config.address}
+          email={config.email}
+          workingHours={config.workingHours}
+        >
+          <div>
+            <h2>İletişim</h2>
+            <div className="mt-6 hidden md:block">
+              <DemoActionButtons {...contact} callLabel="Bizi ara" />
+            </div>
+          </div>
+        </DemoContactFooter>
+      )}
+      <div className={styles.dock}>
+        <DemoActionButtons {...contact} />
+      </div>
     </div>
   );
 }
