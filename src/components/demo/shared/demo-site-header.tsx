@@ -4,34 +4,60 @@ interface DemoSiteHeaderProps {
   businessName: string;
   mark: React.ReactNode;
   navItems: { href: string; label: string }[];
+  tone?: "light" | "dark";
+  action?: React.ReactNode;
 }
 
-export function DemoSiteHeader({ businessName, mark, navItems }: DemoSiteHeaderProps) {
+export function DemoSiteHeader({
+  businessName,
+  mark,
+  navItems,
+  tone = "light",
+  action,
+}: DemoSiteHeaderProps) {
+  const isDark = tone === "dark";
   return (
-    <header className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-8 px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
-      <div className="flex min-w-0 items-center gap-3 font-extrabold leading-tight tracking-tight text-[var(--demo-ink)]">
+    <header className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:gap-8 lg:px-12 lg:py-6">
+      <div
+        className={`flex min-w-0 items-center gap-3 font-extrabold leading-tight tracking-tight ${
+          isDark ? "text-white" : "text-[var(--demo-ink)]"
+        }`}
+      >
         {mark}
         <span
-          className={businessName.length > 55 ? "max-w-[58ch] text-sm" : "text-lg lg:text-[22px]"}
+          className={
+            businessName.length > 55
+              ? "max-w-[58ch] text-sm leading-snug"
+              : "text-base sm:text-lg lg:text-[21px]"
+          }
         >
           {businessName}
         </span>
       </div>
-      {navItems.length > 0 && (
-        <nav
-          aria-label="Ana gezinme"
-          className="hidden shrink-0 gap-8 text-[15px] font-medium md:flex"
-        >
-          {navItems.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              className="py-3 decoration-2 underline-offset-8 hover:underline"
+      {(navItems.length > 0 || action) && (
+        <div className="hidden shrink-0 items-center gap-6 md:flex lg:gap-8">
+          {navItems.length > 0 && (
+            <nav
+              aria-label="Ana gezinme"
+              className={`flex shrink-0 gap-6 text-[15px] font-medium lg:gap-7 ${
+                isDark ? "text-white/85" : ""
+              }`}
             >
-              {label}
-            </a>
-          ))}
-        </nav>
+              {navItems.map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  className={`py-3 decoration-2 underline-offset-8 hover:underline ${
+                    isDark ? "hover:text-white" : ""
+                  }`}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          )}
+          {action}
+        </div>
       )}
     </header>
   );
