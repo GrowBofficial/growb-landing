@@ -1312,7 +1312,8 @@ const ETICARET_FULL_CONFIG = {
   workingHours: "Salı – Pazar · 10:00 – 19:00",
   primaryColor: "#1B4332",
   accentColor: "#C86D3B",
-  deliveryInfo: "Siparişler hafta içi özenle paketlenip kargoya veya Urla mağaza teslimine hazırlanır.",
+  deliveryInfo:
+    "Siparişler hafta içi özenle paketlenip kargoya veya Urla mağaza teslimine hazırlanır.",
   aboutText:
     "Güz İzi olarak Urla’daki atölyemizde zeytinyağı, defne ve yöresel bitki özleriyle sade içerikli sabun ve günlük bakım ürünleri üretiyoruz.\nMağazamızdan elden teslim alabilir veya seçtiğiniz ürünleri WhatsApp üzerinden doğrudan sipariş verebilirsiniz.",
   trustBadges: ["Küçük Parti Üretim", "Urla Mağazadan Teslim", "Sade İçerik Listesi"],
@@ -1426,7 +1427,8 @@ const ETICARET_CATEGORIES_ONLY_CONFIG = {
   schemaVersion: 1,
   sector: "e_ticaret",
   businessName: "Yalın Kumaş & Tuhafiye",
-  tagline: "Konya’da günlük dikim, ev tekstili ve el işi projeleri için seçili kumaş ve tuhafiye çeşitleri.",
+  tagline:
+    "Konya’da günlük dikim, ev tekstili ve el işi projeleri için seçili kumaş ve tuhafiye çeşitleri.",
   city: "Konya",
   phone: "0535 420 33 33",
   primaryColor: "#5B2333",
@@ -1456,7 +1458,8 @@ const ETICARET_LIGHT_BRAND_CONFIG = {
   workingHours: "Pazartesi – Pazar · 10:30 – 20:00",
   primaryColor: "#FEF08A",
   accentColor: "#BAE6FD",
-  deliveryInfo: "Kırılmaya karşı çift kat koruyucu ambalaj ile mağaza teslimi veya kargo gönderimi.",
+  deliveryInfo:
+    "Kırılmaya karşı çift kat koruyucu ambalaj ile mağaza teslimi veya kargo gönderimi.",
   aboutText:
     "Sarı Liman’da küçük atölyelerden seçilen seramik sofra parçalarını ve sade hediyelik objeleri bir araya getiriyoruz.",
   trustBadges: ["Koruyucu Hediye Paketi", "Mağazadan Teslim"],
@@ -1693,6 +1696,13 @@ const EGITIM_SURUCU_KURSU_CONFIG = {
   hasTrialLesson: false,
 };
 
+const ETICARET_SPECIAL_CHARS_CONTACT_CONFIG = {
+  ...ETICARET_FULL_CONFIG,
+  businessName: "Çelik & Yılmaz \"Özel\" 'Şifa' Mağazası",
+};
+
+const DEMO_CONTACT_SAMPLE = { phone: "+905550001122" };
+
 const DEMO_FIXTURES = {
   "tasimacilik-full-sample-0001": { status: 200, config: FULL_CONFIG },
   "tasimacilik-minimal-0002": { status: 200, config: MINIMAL_CONFIG },
@@ -1709,7 +1719,10 @@ const DEMO_FIXTURES = {
   "saglik-minimal-0013": { status: 200, config: SAGLIK_MINIMAL_CONFIG },
   "saglik-lightbrand-0014": { status: 200, config: SAGLIK_LIGHT_BRAND_CONFIG },
   "saglik-edgecases-0015": { status: 200, config: SAGLIK_EDGECASES_CONFIG },
-  "bilinmeyen-sektor-unimplemented-0016": { status: 200, config: UNKNOWN_SECTOR_UNIMPLEMENTED_CONFIG },
+  "bilinmeyen-sektor-unimplemented-0016": {
+    status: 200,
+    config: UNKNOWN_SECTOR_UNIMPLEMENTED_CONFIG,
+  },
   "yapi-su-yalitimi-0017": { status: 200, config: YAPI_SU_YALITIMI_CONFIG },
   "yapi-makine-kiralama-0018": { status: 200, config: YAPI_MAKINE_KIRALAMA_CONFIG },
   "yapi-hafriyat-minimal-0019": { status: 200, config: YAPI_HAFRIYAT_MINIMAL_CONFIG },
@@ -1739,6 +1752,41 @@ const DEMO_FIXTURES = {
   "egitim-dershane-20-kurs-0043": { status: 200, config: EGITIM_DERSHANE_20_KURS_CONFIG },
   "egitim-acik-renk-0044": { status: 200, config: EGITIM_ACIK_RENK_CONFIG },
   "egitim-surucu-kursu-0045": { status: 200, config: EGITIM_SURUCU_KURSU_CONFIG },
+  "yol-yardim-contact-0061": {
+    status: 200,
+    config: YOL_YARDIM_FULL_CONFIG,
+    contact: DEMO_CONTACT_SAMPLE,
+  },
+  "e-ticaret-contact-0062": {
+    status: 200,
+    config: ETICARET_SPECIAL_CHARS_CONTACT_CONFIG,
+    contact: DEMO_CONTACT_SAMPLE,
+  },
+  "egitim-contact-0063": {
+    status: 200,
+    config: EGITIM_DIL_OKULU_CONFIG,
+    contact: DEMO_CONTACT_SAMPLE,
+  },
+  "yol-yardim-bad-contact-0064": {
+    status: 200,
+    config: YOL_YARDIM_FULL_CONFIG,
+    contact: { phone: "+902121112233" },
+  },
+  "demo-expired-contact-0065": {
+    status: 410,
+    code: "DEMO_EXPIRED",
+    contact: DEMO_CONTACT_SAMPLE,
+  },
+  "demo-revoked-contact-0066": {
+    status: 410,
+    code: "DEMO_REVOKED",
+    contact: DEMO_CONTACT_SAMPLE,
+  },
+  "demo-expired-bad-contact-0067": {
+    status: 410,
+    code: "DEMO_EXPIRED",
+    contact: { phone: "not-a-phone" },
+  },
 };
 
 const server = http.createServer((req, res) => {
@@ -1767,21 +1815,27 @@ const server = http.createServer((req, res) => {
 
   if (entry.status === 410) {
     res.writeHead(410, { "content-type": "application/json" });
-    res.end(JSON.stringify({ code: entry.code }));
+    const body =
+      entry.contact !== undefined
+        ? { code: entry.code, contact: entry.contact }
+        : { code: entry.code };
+    res.end(JSON.stringify(body));
     return;
   }
 
   res.writeHead(200, { "content-type": "application/json" });
-  res.end(
-    JSON.stringify({
-      token,
-      sector: entry.config.sector,
-      businessName: entry.config.businessName,
-      config: entry.config,
-      expiresAt: in47Hours(),
-      remainingSeconds: 47 * 3600 + 18 * 60,
-    })
-  );
+  const payload = {
+    token,
+    sector: entry.config.sector,
+    businessName: entry.config.businessName,
+    config: entry.config,
+    expiresAt: in47Hours(),
+    remainingSeconds: 47 * 3600 + 18 * 60,
+  };
+  if (entry.contact !== undefined) {
+    payload.contact = entry.contact;
+  }
+  res.end(JSON.stringify(payload));
 });
 
 server.listen(PORT, HOST, () => {

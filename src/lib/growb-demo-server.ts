@@ -1,3 +1,4 @@
+import { parseDemoContactFromBody, type DemoContact } from "@/lib/demo-contact";
 import {
   isDemoSector,
   isValidDemoToken,
@@ -10,7 +11,7 @@ export type DemoExpiredCode = "DEMO_EXPIRED" | "DEMO_REVOKED";
 export type FetchDemoResult =
   | { status: "ok"; demo: PublicDemoPayload }
   | { status: "not_found" }
-  | { status: "expired"; code: DemoExpiredCode }
+  | { status: "expired"; code: DemoExpiredCode; contact?: DemoContact }
   | { status: "error" };
 
 export interface FetchDemoOptions {
@@ -137,7 +138,10 @@ export async function fetchDemoByToken(
       } catch {
         // Fallback to DEMO_EXPIRED when upstream body is empty or non-JSON
       }
-      return { status: "expired", code: parseExpiredCode(body) };
+      const contact = parseDemoContactFromBody(body);
+      return contact
+        ? { status: "expired", code: parseExpiredCode(body), contact }
+        : { status: "expired", code: parseExpiredCode(body) };
     }
 
     if (!response.ok) {

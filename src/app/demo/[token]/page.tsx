@@ -2,7 +2,7 @@ import React, { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchDemoByToken } from "@/lib/growb-demo-server";
-import { hasDemoTemplate } from "@/lib/growb-demo-types";
+import { hasDemoTemplate, type DemoSiteConfig } from "@/lib/growb-demo-types";
 import { DemoErrorState } from "@/components/demo/demo-error-state";
 import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
@@ -78,6 +78,34 @@ export async function generateMetadata({ params, searchParams }: DemoPageProps):
   };
 }
 
+function renderDemoTemplate(
+  config: DemoSiteConfig,
+  lang?: string | string[]
+): React.ReactNode | null {
+  switch (config.sector) {
+    case "yol_yardim":
+      return <YolYardimTemplate config={config} />;
+    case "tasimacilik":
+      return <TasimacilikTemplate config={config} />;
+    case "saglik":
+      return <SaglikTemplate config={config} />;
+    case "yapi_is_makinesi":
+      return <YapiIsMakinesiTemplate config={config} />;
+    case "dis_klinigi":
+      return <DisKlinigiTemplate config={config} />;
+    case "gayrimenkul":
+      return <GayrimenkulTemplate config={config} />;
+    case "e_ticaret":
+      return <ETicaretTemplate config={config} />;
+    case "uretim_ihracat":
+      return <UretimIhracatTemplate config={config} initialLang={resolveDemoLang(lang)} />;
+    case "egitim":
+      return <EgitimTemplate config={config} />;
+    default:
+      return null;
+  }
+}
+
 export default async function DemoPage({ params, searchParams }: DemoPageProps) {
   const preview = isPreviewRequest(searchParams);
   const result = await getDemoForRequest(params.token, preview);
@@ -87,7 +115,7 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
   }
 
   if (result.status === "expired") {
-    return <DemoExpiredState code={result.code} />;
+    return <DemoExpiredState code={result.code} contact={result.contact} />;
   }
 
   if (result.status === "error") {
@@ -95,129 +123,22 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
   }
 
   const { demo } = result;
+  const template = renderDemoTemplate(demo.config, searchParams?.lang);
 
-  switch (demo.config.sector) {
-    case "yol_yardim":
-      return (
-        <>
-          <DemoPreviewBar
-            businessName={demo.businessName}
-            expiresAt={demo.expiresAt}
-            remainingSeconds={demo.remainingSeconds}
-            isPreview={preview}
-          />
-          <YolYardimTemplate config={demo.config} />
-        </>
-      );
-
-    case "tasimacilik":
-      return (
-        <>
-          <DemoPreviewBar
-            businessName={demo.businessName}
-            expiresAt={demo.expiresAt}
-            remainingSeconds={demo.remainingSeconds}
-            isPreview={preview}
-          />
-          <TasimacilikTemplate config={demo.config} />
-        </>
-      );
-
-    case "saglik":
-      return (
-        <>
-          <DemoPreviewBar
-            businessName={demo.businessName}
-            expiresAt={demo.expiresAt}
-            remainingSeconds={demo.remainingSeconds}
-            isPreview={preview}
-          />
-          <SaglikTemplate config={demo.config} />
-        </>
-      );
-
-    case "yapi_is_makinesi":
-      return (
-        <>
-          <DemoPreviewBar
-            businessName={demo.businessName}
-            expiresAt={demo.expiresAt}
-            remainingSeconds={demo.remainingSeconds}
-            isPreview={preview}
-          />
-          <YapiIsMakinesiTemplate config={demo.config} />
-        </>
-      );
-
-    case "dis_klinigi":
-      return (
-        <>
-          <DemoPreviewBar
-            businessName={demo.businessName}
-            expiresAt={demo.expiresAt}
-            remainingSeconds={demo.remainingSeconds}
-            isPreview={preview}
-          />
-          <DisKlinigiTemplate config={demo.config} />
-        </>
-      );
-
-    case "gayrimenkul":
-      return (
-        <>
-          <DemoPreviewBar
-            businessName={demo.businessName}
-            expiresAt={demo.expiresAt}
-            remainingSeconds={demo.remainingSeconds}
-            isPreview={preview}
-          />
-          <GayrimenkulTemplate config={demo.config} />
-        </>
-      );
-
-    case "e_ticaret":
-      return (
-        <>
-          <DemoPreviewBar
-            businessName={demo.businessName}
-            expiresAt={demo.expiresAt}
-            remainingSeconds={demo.remainingSeconds}
-            isPreview={preview}
-          />
-          <ETicaretTemplate config={demo.config} />
-        </>
-      );
-
-    case "uretim_ihracat":
-      return (
-        <>
-          <DemoPreviewBar
-            businessName={demo.businessName}
-            expiresAt={demo.expiresAt}
-            remainingSeconds={demo.remainingSeconds}
-            isPreview={preview}
-          />
-          <UretimIhracatTemplate
-            config={demo.config}
-            initialLang={resolveDemoLang(searchParams?.lang)}
-          />
-        </>
-      );
-
-    case "egitim":
-      return (
-        <>
-          <DemoPreviewBar
-            businessName={demo.businessName}
-            expiresAt={demo.expiresAt}
-            remainingSeconds={demo.remainingSeconds}
-            isPreview={preview}
-          />
-          <EgitimTemplate config={demo.config} />
-        </>
-      );
-
-    default:
-      notFound();
+  if (!template) {
+    notFound();
   }
+
+  return (
+    <>
+      <DemoPreviewBar
+        businessName={demo.businessName}
+        expiresAt={demo.expiresAt}
+        remainingSeconds={demo.remainingSeconds}
+        isPreview={preview}
+        contact={demo.contact}
+      />
+      {template}
+    </>
+  );
 }

@@ -1,15 +1,21 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Clock, Sparkles } from "lucide-react";
+import { ArrowUpRight, Clock, Phone, Sparkles } from "lucide-react";
+import {
+  buildDemoPublishMessage,
+  DEMO_CONTACT_CALL_LABEL,
+  resolveDemoContactLinks,
+  type DemoContact,
+} from "@/lib/demo-contact";
 import { formatRemainingTimeTr } from "@/lib/growb-demo-types";
-import { SITE_CONFIG } from "@/lib/site-config";
 
 export interface DemoPreviewBarProps {
   businessName: string;
   expiresAt: string;
   remainingSeconds: number;
   isPreview?: boolean;
+  contact?: DemoContact | null;
 }
 
 export function DemoPreviewBar({
@@ -17,6 +23,7 @@ export function DemoPreviewBar({
   expiresAt,
   remainingSeconds,
   isPreview = false,
+  contact,
 }: DemoPreviewBarProps) {
   const [secondsLeft, setSecondsLeft] = useState<number>(Math.max(0, Math.floor(remainingSeconds)));
 
@@ -38,8 +45,9 @@ export function DemoPreviewBar({
   }, [expiresAt]);
 
   const countdownText = formatRemainingTimeTr(secondsLeft);
-  const publishHref = SITE_CONFIG.getWhatsappUrl(
-    `Merhaba, ${businessName} için hazırlanan demo web sitesini inceledim. Bu siteyi yayına almak için bilgi alabilir miyim?`
+  const { whatsappHref, telHref } = resolveDemoContactLinks(
+    contact,
+    buildDemoPublishMessage(businessName)
   );
 
   return (
@@ -47,36 +55,52 @@ export function DemoPreviewBar({
       aria-label="Demo önizleme bilgi çubuğu"
       className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0B0F17]/95 text-white shadow-sm backdrop-blur-md"
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC300]/35 bg-[#FFC300]/15 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FFC300]">
-            <Sparkles className="h-3 w-3" aria-hidden="true" />
-            <span>GrowB Önizleme</span>
+      <div className="mx-auto flex max-w-6xl flex-nowrap items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <span className="sr-only sm:not-sr-only sm:shrink-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC300]/35 bg-[#FFC300]/15 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FFC300]">
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              <span>GrowB Önizleme</span>
+            </span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-0.5 text-xs font-medium text-slate-200">
-            <Clock className="h-3.5 w-3.5 text-[#FFC300]" aria-hidden="true" />
-            <span>
-              Kalan süre: <strong className="font-semibold text-white">{countdownText}</strong>
+          <span className="inline-flex min-w-0 shrink items-center gap-1.5 whitespace-nowrap rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-200 sm:py-0.5 sm:text-xs">
+            <Clock className="h-3.5 w-3.5 shrink-0 text-[#FFC300]" aria-hidden="true" />
+            <span className="truncate">
+              <span className="sr-only sm:not-sr-only">Kalan süre: </span>
+              <strong className="font-semibold text-white">{countdownText}</strong>
             </span>
           </span>
 
           {isPreview && (
-            <span className="hidden rounded-full border border-sky-400/30 bg-sky-400/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-200 sm:inline-flex">
+            <span className="hidden shrink-0 rounded-full border border-sky-400/30 bg-sky-400/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-200 md:inline-flex">
               Yönetici Önizlemesi
             </span>
           )}
         </div>
 
-        <a
-          href={publishHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#FFC300] px-3.5 py-1.5 text-xs font-extrabold text-[#0A0A0A] shadow-sm transition-all hover:bg-[#FFA000] active:scale-[0.98]"
-        >
-          <span>Bu siteyi yayına al</span>
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FFC300] px-3 text-[11px] font-extrabold text-[#0A0A0A] shadow-sm transition-all hover:bg-[#FFA000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC300] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F17] active:scale-[0.98] sm:px-3.5 sm:text-xs"
+          >
+            <span>Bu siteyi yayına al</span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </a>
+
+          {telHref && (
+            <a
+              href={telHref}
+              aria-label={DEMO_CONTACT_CALL_LABEL}
+              title={DEMO_CONTACT_CALL_LABEL}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:border-[#FFC300]/50 hover:bg-white/15 hover:text-[#FFC300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC300] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F17] active:scale-[0.98]"
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </aside>
   );

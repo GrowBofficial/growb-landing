@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { parseDemoContact, type DemoContact } from "@/lib/demo-contact";
+
+export type { DemoContact };
 
 export const DEMO_SECTORS = [
   "yol_yardim",
@@ -207,6 +210,10 @@ export const PublicDemoPayloadSchema = z
     config: DemoSiteConfigSchema,
     expiresAt: z.string().trim().min(1),
     remainingSeconds: z.number().finite().min(0),
+    contact: z
+      .unknown()
+      .optional()
+      .transform((value) => parseDemoContact(value) ?? undefined),
   })
   .refine((data) => data.sector === data.config.sector, {
     message: "Demo sector must match config.sector",
