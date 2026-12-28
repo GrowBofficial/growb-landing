@@ -21,6 +21,7 @@ import {
   isValidDemoToken,
   PublicDemoPayloadSchema,
   type DisKlinigiDemoConfig,
+  type GayrimenkulDemoConfig,
   type SaglikDemoConfig,
   type TasimacilikDemoConfig,
   type YapiIsMakinesiDemoConfig,
@@ -33,6 +34,16 @@ import { DisKlinigiTemplate } from "@/components/demo/dis-klinigi-template";
 import { selectDisHeroPhoto } from "@/components/demo/dis-klinigi/dis-media";
 import { buildDisThemeTokens, DIS_PORCELAIN_BG } from "@/components/demo/dis-klinigi/dis-theme";
 import { resolveDisTreatments } from "@/components/demo/dis-klinigi/dis-treatments-data";
+import { GayrimenkulTemplate } from "@/components/demo/gayrimenkul-template";
+import {
+  resolveGayrimenkulServices,
+  selectGayrimenkulHeroPhoto,
+  selectGayrimenkulSpecialty,
+} from "@/components/demo/gayrimenkul/gayrimenkul-media";
+import {
+  buildGayrimenkulThemeTokens,
+  GAYRIMENKUL_ALABASTER_BG,
+} from "@/components/demo/gayrimenkul/gayrimenkul-theme";
 import { SaglikTemplate } from "@/components/demo/saglik-template";
 import { selectSaglikHeroPhoto } from "@/components/demo/saglik/saglik-media";
 import { buildSaglikThemeTokens, SAGLIK_LINEN_BG } from "@/components/demo/saglik/saglik-theme";
@@ -266,7 +277,7 @@ describe("GrowB Demo Types & Zod Validation (growb-demo-types)", () => {
       expect(hasDemoTemplate("saglik")).toBe(true);
       expect(hasDemoTemplate("yapi_is_makinesi")).toBe(true);
       expect(hasDemoTemplate("dis_klinigi")).toBe(true);
-      expect(hasDemoTemplate("gayrimenkul")).toBe(false);
+      expect(hasDemoTemplate("gayrimenkul")).toBe(true);
       expect(hasDemoTemplate("e_ticaret")).toBe(false);
       expect(hasDemoTemplate("egitim")).toBe(false);
       expect(hasDemoTemplate("uretim_ihracat")).toBe(false);
@@ -1018,6 +1029,122 @@ describe("Demo UI Components", () => {
     ).toBe("general");
   });
 
+  it("GayrimenkulTemplate portföy kayıtlarını fotoğrafsız, fiyat/WhatsApp bağlantılarıyla ve mülk sahibi rehberiyle render eder", () => {
+    const gayrimenkulConfig: GayrimenkulDemoConfig = {
+      schemaVersion: 1,
+      sector: "gayrimenkul",
+      businessName: "Kaya & Ortakları Gayrimenkul",
+      tagline: "Çankaya’da konut satış, kiralama ve yerel danışmanlık.",
+      city: "Ankara",
+      district: "Çankaya",
+      phone: "0532 410 06 10",
+      whatsappPhone: "0532 410 06 10",
+      email: "iletisim@kayaortaklari-ornek.com.tr",
+      address: "İran Caddesi No: 34, Çankaya / Ankara",
+      workingHours: "Pazartesi – Cumartesi · 09:30 – 19:00",
+      primaryColor: "#243B35",
+      accentColor: "#9A6F3B",
+      aboutText: "Bölgeyi sokak düzeyinde tanıyarak şeffaf süreç yürütüyoruz.",
+      trustBadges: ["Yerinde Gösterim", "Tapu Süreç Takibi"],
+      services: ["Konut Satış Danışmanlığı", "Konut Kiralama", "Yatırım Danışmanlığı"],
+      coverageAreas: ["Gaziosmanpaşa", "Çayyolu", "Oran"],
+      listings: [
+        {
+          title: "Gaziosmanpaşa 3+1 Güney Cepheli Daire",
+          detail: "Brüt 155 m², kapalı otoparklı.",
+          price: "9.450.000 TL",
+        },
+        {
+          title: "Çayyolu Bahçeli Müstakil Konut",
+        },
+      ],
+    };
+
+    const { container } = render(<GayrimenkulTemplate config={gayrimenkulConfig} />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Kaya & Ortakları Gayrimenkul" })
+    ).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Mülkünüzü satmak mı istiyorsunuz/i })).toBeTruthy();
+
+    const listingsSection = container.querySelector("#portfoy");
+    expect(listingsSection).not.toBeNull();
+    // Strict rule: never render any generic photo inside listings
+    expect(listingsSection?.querySelectorAll("img")).toHaveLength(0);
+
+    expect(screen.getByText("9.450.000 TL")).toBeTruthy();
+    expect(screen.getByText("Fiyat için sorun")).toBeTruthy();
+
+    const listingLinks = Array.from(
+      listingsSection?.querySelectorAll('a[href^="https://wa.me/"]') ?? []
+    );
+    expect(listingLinks).toHaveLength(2);
+    expect(decodeURIComponent(listingLinks[0]?.getAttribute("href") ?? "")).toContain(
+      "Gaziosmanpaşa 3+1 Güney Cepheli Daire"
+    );
+    expect(decodeURIComponent(listingLinks[1]?.getAttribute("href") ?? "")).toContain(
+      "Çayyolu Bahçeli Müstakil Konut"
+    );
+  });
+
+  it("GayrimenkulTemplate az veriyle, ilansız ve WhatsApp olmadan eksiksiz render edilir", () => {
+    const minimalGayrimenkul: GayrimenkulDemoConfig = {
+      schemaVersion: 1,
+      sector: "gayrimenkul",
+      businessName: "Sade Emlak Ofisi",
+      tagline: "Konya’da yerel konut ve iş yeri danışmanlığı.",
+      city: "Konya",
+      phone: "0533 420 42 90",
+      primaryColor: "#1E2F42",
+      accentColor: "#A37B4C",
+      services: ["Konut ve İş Yeri Danışmanlığı"],
+      coverageAreas: ["Konya Merkez"],
+    };
+
+    const { container } = render(<GayrimenkulTemplate config={minimalGayrimenkul} />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Sade Emlak Ofisi" })).toBeTruthy();
+    expect(container.querySelector("#portfoy")).toBeNull();
+    expect(container.querySelector("#hakkimizda")).toBeNull();
+    expect(screen.queryByRole("link", { name: /WhatsApp/i })).toBeNull();
+    expect(container.textContent).not.toMatch(/WhatsApp/i);
+    expect(screen.getByRole("heading", { name: /Mülkünüzü satmak mı istiyorsunuz/i })).toBeTruthy();
+
+    const telLinks = screen.getAllByRole("link", { name: /0533 420 42 90/i });
+    expect(telLinks.some((el) => el.getAttribute("href") === "tel:05334204290")).toBe(true);
+  });
+
+  it("resolveGayrimenkulServices iki hizmete asla aynı açıklamayı vermez ve selectGayrimenkulHeroPhoto doğru uzmanlığı seçer", () => {
+    const twentyServices = [
+      "Konut Satış Danışmanlığı",
+      "Daire Satış Danışmanlığı",
+      "İmarlı Arsa Satışı",
+      "Arsa Danışmanlığı",
+      "Tarla ve Bağ Arazisi",
+      ...Array.from({ length: 15 }, (_, i) => `Özel Danışmanlık Hizmeti ${i + 1}`),
+    ];
+
+    const resolved = resolveGayrimenkulServices(twentyServices);
+    const descriptions = resolved
+      .map((item) => item.description)
+      .filter((d): d is string => Boolean(d));
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+
+    expect(resolved[0]?.description).toBeTruthy();
+    expect(resolved[1]?.description).toBeUndefined();
+    expect(resolved[5]?.description).toBeUndefined();
+
+    expect(selectGayrimenkulSpecialty(["İmarlı Arsa", "Tarla ve Bağ"])).toBe("arsa");
+    expect(selectGayrimenkulHeroPhoto(["Yazlık ve Villa Satışı", "Müstakil Ev"]).kind).toBe(
+      "yazlik"
+    );
+    expect(selectGayrimenkulHeroPhoto(["Konut Kiralama", "Ofis Kiralama"]).kind).toBe("kiralama");
+    expect(selectGayrimenkulHeroPhoto(["Konut Satış Danışmanlığı", "Daire Satışı"]).kind).toBe(
+      "konut"
+    );
+    expect(selectGayrimenkulHeroPhoto(["Özel Portföy Hizmeti"]).kind).toBe("genel");
+  });
+
   it("TasimacilikTemplate sigorta/asansör/paketleme vurguları, hikaye, güzergâhlar ve filoyu render eder", () => {
     render(<TasimacilikTemplate config={validTasimacilikConfig} />);
 
@@ -1212,6 +1339,22 @@ describe("Demo Theme Adaptive Contrast Engine (demo-theme)", () => {
         4.5
       );
       expect(getContrastRatio(dkTokens.footerCtaBg, dkTokens.footer)).toBeGreaterThanOrEqual(3);
+
+      const gmTokens = buildGayrimenkulThemeTokens(primary, accent);
+      expect(getContrastRatio(gmTokens.ctaBg, gmTokens.ctaFg)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(gmTokens.ctaBorder, gmTokens.bandBg)).toBeGreaterThanOrEqual(3);
+      expect(
+        getContrastRatio(gmTokens.primaryInk, GAYRIMENKUL_ALABASTER_BG)
+      ).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(gmTokens.primaryInk, gmTokens.bandBg)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(gmTokens.primaryInk, gmTokens.tintBg)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(gmTokens.primaryInk, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(gmTokens.footer, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(8.5);
+      expect(getContrastRatio(gmTokens.footerAccent, gmTokens.footer)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(gmTokens.footerCtaBg, gmTokens.footerCtaFg)).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(getContrastRatio(gmTokens.footerCtaBg, gmTokens.footer)).toBeGreaterThanOrEqual(3);
     }
   });
 });

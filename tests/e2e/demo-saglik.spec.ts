@@ -148,13 +148,13 @@ for (const token of healthcareSamples) {
   });
 }
 
-test("şablonu henüz olmayan geçerli sektör (gayrimenkul) not found ekranı gösterir", async ({
+test("şablonu henüz olmayan geçerli sektör (uretim_ihracat) not found ekranı gösterir", async ({
   page,
 }) => {
-  await page.goto("/demo/gayrimenkul-unimplemented-0016");
+  await page.goto("/demo/uretim-ihracat-unimplemented-0016");
   await expect(page.getByText(/404 \/\/ SAYFA BULUNAMADI/i)).toBeVisible();
   await expect(
     page.getByRole("heading", { level: 1, name: /Yolunuz Kaybolmuş Olabilir/i })
   ).toBeVisible();
-  await expect(page.getByText("Örnek Gayrimenkul Ofisi")).toHaveCount(0);
+  await expect(page.getByText("Örnek Endüstriyel Üretim A.Ş.")).toHaveCount(0);
 });

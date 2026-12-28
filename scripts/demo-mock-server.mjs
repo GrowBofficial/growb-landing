@@ -819,17 +819,269 @@ const DIS_KLINIGI_LIGHT_BRAND_CONFIG = {
   ],
 };
 
-const GAYRIMENKUL_UNIMPLEMENTED_CONFIG = {
+const URETIM_IHRACAT_UNIMPLEMENTED_CONFIG = {
   schemaVersion: 1,
-  sector: "gayrimenkul",
-  businessName: "Örnek Gayrimenkul Ofisi",
+  sector: "uretim_ihracat",
+  businessName: "Örnek Endüstriyel Üretim A.Ş.",
   tagline: "Henüz şablonu eklenmemiş sektör doğrulama örneği.",
   city: "Nevşehir",
   phone: "0532 000 00 00",
   primaryColor: "#0F766E",
   accentColor: "#D97706",
-  services: ["Konut Satış Danışmanlığı"],
-  coverageAreas: ["Nevşehir Merkez"],
+  products: ["Paslanmaz Proses Tankı"],
+};
+
+const GAYRIMENKUL_KONUT_CONFIG = {
+  schemaVersion: 1,
+  sector: "gayrimenkul",
+  businessName: "Kaya & Ortakları Gayrimenkul",
+  tagline:
+    "Çankaya ve çevresinde konut alım-satım, kiralama ve bölge odaklı gayrimenkul danışmanlığı.",
+  city: "Ankara",
+  district: "Çankaya",
+  phone: "0532 410 06 10",
+  whatsappPhone: "0532 410 06 10",
+  email: "iletisim@kayaortaklari-ornek.com.tr",
+  address: "Gaziosmanpaşa Mahallesi İran Caddesi No: 34/2, Çankaya / Ankara",
+  workingHours: "Pazartesi – Cumartesi · 09:30 – 19:00",
+  primaryColor: "#243B35",
+  accentColor: "#9A6F3B",
+  aboutText:
+    "Çankaya’nın farklı mahallelerindeki konut stokunu sokak düzeyinde takip ederek alıcı, satıcı ve mülk sahiplerine sakin, şeffaf bir süreç sunuyoruz.",
+  trustBadges: ["Yerinde Gösterim", "Bölge Odaklı Portföy", "Tapu Süreç Takibi"],
+  services: [
+    "Konut Satış Danışmanlığı",
+    "Konut Kiralama",
+    "Yatırım Danışmanlığı",
+    "Ticari ve Ofis Kiralama",
+    "Tapu ve Devir Süreç Takibi",
+    "Piyasa ve Emsal Araştırması",
+  ],
+  coverageAreas: [
+    "Gaziosmanpaşa",
+    "Çayyolu",
+    "Ümitköy",
+    "Oran",
+    "Ayrancı",
+    "Kavaklıdere",
+    "Yıldız",
+    "Beysukent",
+  ],
+  listings: [
+    {
+      title: "Gaziosmanpaşa’da Güney Cepheli, Geniş Balkonlu 3+1 Daire",
+      detail: "Brüt 155 m², kapalı otoparklı, asansörlü ve gün ışığı alan yüksek giriş kat.",
+      price: "9.450.000 TL",
+    },
+    {
+      title: "Çayyolu Park Caddesi Yakını Site İçi 4+1 Aile Dairesi",
+      detail: "Brüt 195 m², ebeveyn banyolu, giyinme odalı ve düzenli yeşil alan manzaralı.",
+      price: "12.800.000 TL",
+    },
+    {
+      title: "Ayrancı Hoşdere Aksında Yenilenmiş 2+1 Kiralık Daire",
+      detail: "Net 92 m², kombili, toplu ulaşım ve yürüyüş akslarına yürüme mesafesinde.",
+      price: "34.000 TL / Ay",
+    },
+    {
+      title: "Oran Panora Çevresinde Teraslı 3+1 Dubleks Konut",
+      detail: "Brüt 180 m², geniş üst teras, iki araçlık kapalı otopark ve sakin sokak konumu.",
+      price: "11.200.000 TL",
+    },
+    {
+      title: "Kavaklıdere Tunalı Yakını Butik Binada 2+1 Ofis / Konut",
+      detail: "Net 105 m², yüksek tavanlı, yenilenmiş ıslak hacimler ve merkezi ulaşım imkânı.",
+      price: "7.900.000 TL",
+    },
+    {
+      title: "Ümitköy Müstakil Bahçeli, İki Katlı Taş Detaylı 5+1 Villa",
+      detail:
+        "340 m² arsa içinde, bağımsız girişli, kış bahçeli ve düzenli peyzajlı müstakil yapı.",
+      price: "28.500.000 TL",
+    },
+    {
+      title: "Yıldız Sancak Mahallesi’nde Ferah Köşe Konumlu 3+1 Daire",
+      detail: "Brüt 140 m², iki cepheli, kapalı mutfaklı ve temiz teslim edilmeye hazır.",
+      price: "6.750.000 TL",
+    },
+    {
+      title:
+        "Beysukent’te Geniş Bahçe Kullanımlı, Doğa Manzaralı ve Güneş Alan 4+1 Bahçe Katı Konut",
+      detail: "Net 165 m², bağımsız veranda çıkışı, yerden ısıtma ve sakin site yerleşimi.",
+      price: "14.600.000 TL",
+    },
+  ],
+};
+
+const GAYRIMENKUL_ARSA_CONFIG = {
+  schemaVersion: 1,
+  sector: "gayrimenkul",
+  businessName: "Kapadokya Arazi ve Arsa Danışmanlığı",
+  tagline: "Ürgüp, Avanos ve Nevşehir çevresinde imarlı arsa, bağ-bahçe ve tarla portföyü.",
+  city: "Nevşehir",
+  district: "Ürgüp",
+  phone: "0541 340 50 18",
+  whatsappPhone: "0541 340 50 18",
+  email: "bilgi@kapadokyaarazi-ornek.com.tr",
+  address: "Cumhuriyet Meydanı Kayseri Caddesi No: 14, Ürgüp / Nevşehir",
+  workingHours: "Pazartesi – Cumartesi · 09:00 – 18:30",
+  primaryColor: "#3F4A3C",
+  accentColor: "#B47B38",
+  aboutText:
+    "Nevşehir ve ilçelerinde kadastro, imar durumu ve arazi sınırlarını yerinde inceleyerek alıcı ve mülk sahiplerine açık bilgi veriyoruz.",
+  trustBadges: ["Yerinde Parsel Gösterimi", "Müstakil Tapu Odaklı"],
+  services: [
+    "İmarlı Arsa Satış Danışmanlığı",
+    "Tarla ve Bağ Arazisi",
+    "Kat Karşılığı Arsa Görüşmeleri",
+    "Hobi Bahçesi ve Parsel Danışmanlığı",
+    "Tapu ve Süreç Takibi",
+  ],
+  coverageAreas: ["Ürgüp", "Mustafapaşa", "Avanos", "Ortahisar", "Uçhisar", "Nevşehir Merkez"],
+  listings: [
+    {
+      title: "Ürgüp Mustafapaşa Yoluna Cepheli 1.250 m² Konut İmarlı Arsa",
+      detail: "Müstakil tapulu, elektrik ve su altyapısına yakın, düz zeminli köşe parsel.",
+    },
+    {
+      title: "Avanos Çevresinde Kadastro Yollu 4.800 m² Bağ ve Tarla Arazisi",
+      detail: "Araçla doğrudan ulaşılabilir, açık vadi manzaralı ve düzenli sınırlı tarım arazisi.",
+    },
+    {
+      title: "Ortahisar Girişinde Ticari ve Konut Gelişim Aksında 920 m² Arsa",
+      detail: "Ana ulaşım hattına yakın, yerinde gösterime hazır tek tapulu parsel.",
+    },
+  ],
+};
+
+const GAYRIMENKUL_MINIMAL_CONFIG = {
+  schemaVersion: 1,
+  sector: "gayrimenkul",
+  businessName: "Sade Emlak Ofisi",
+  tagline: "Konya’da konut ve iş yeri alım-satım ile kiralama süreçlerinde yerel destek.",
+  city: "Konya",
+  phone: "0533 420 42 90",
+  primaryColor: "#1E2F42",
+  accentColor: "#A37B4C",
+  services: ["Konut ve İş Yeri Danışmanlığı"],
+  coverageAreas: ["Konya Merkez"],
+};
+
+const GAYRIMENKUL_LIGHT_BRAND_CONFIG = {
+  schemaVersion: 1,
+  sector: "gayrimenkul",
+  businessName: "Ege Kıyı Yazlık ve Müstakil Gayrimenkul",
+  tagline:
+    "Urla ve yarımadada taş ev, yazlık, müstakil bahçeli konut ve sezonluk kiralama danışmanlığı.",
+  city: "İzmir",
+  district: "Urla",
+  phone: "0542 350 35 77",
+  whatsappPhone: "0542 350 35 77",
+  email: "merhaba@egekiyi-ornek.com.tr",
+  address: "İskele Mahallesi Mithatpaşa Caddesi No: 28, Urla / İzmir",
+  workingHours: "Pazartesi – Pazar · 10:00 – 19:00",
+  primaryColor: "#F3E3A2",
+  accentColor: "#D6C29F",
+  aboutText:
+    "Urla ve çevre koylarında dört mevsim yaşamaya elverişli taş evler, müstakil bahçeli konutlar ve yazlık seçenekler üzerine çalışıyoruz.",
+  trustBadges: ["Yarımada Bölge Bilgisi", "Randevulu Yer Gösterimi"],
+  services: [
+    "Yazlık ve Villa Satışı",
+    "Müstakil Ev Danışmanlığı",
+    "Sezonluk Kiralama",
+    "Bağ Evi ve Taş Ev Portföyü",
+  ],
+  coverageAreas: [
+    "Urla İskele",
+    "Çeşmealtı",
+    "Kekliktepe",
+    "Zeytinalanı",
+    "Güzelbahçe",
+    "Seferihisar",
+  ],
+  listings: [
+    {
+      title: "Urla İskele’de Zeytin Ağaçlı Bahçeye Sahip, Taş İşçilikli 3+1 Müstakil Yazlık",
+      detail: "420 m² bahçe içinde, geniş taş veranda, yerden ısıtma ve yürüyerek sahile ulaşım.",
+      price: "19.800.000 TL",
+    },
+    {
+      title: "Kekliktepe’de Tek Katlı, Geniş Pergolalı ve Sakin Sokakta 4+1 Bahçeli Ev",
+      detail: "Net 175 m² kapalı alan, müstakil giriş ve gün boyu doğal ışık alan cephe.",
+    },
+  ],
+};
+
+const GAYRIMENKUL_EDGECASES_CONFIG = {
+  schemaVersion: 1,
+  sector: "gayrimenkul",
+  businessName:
+    "Anadolu Marmara Kurumsal Konut, Ticari İş Yeri Kiralama ve Gayrimenkul Portföy Danışmanlığı Ofisi",
+  tagline:
+    "İstanbul’un farklı ilçelerinde konut ve iş yeri kiralama, portföy yönetimi ve danışmanlık.",
+  city: "İstanbul",
+  district: "Kadıköy",
+  phone: "0535 212 34 88",
+  whatsappPhone: "0535 212 34 88",
+  email: "destek@anadolumarmara-ornek.com.tr",
+  address: "Caferağa Mahallesi Moda Caddesi No: 90 Kat: 2, Kadıköy / İstanbul",
+  workingHours: "Pazartesi – Cumartesi · 09:00 – 19:30",
+  primaryColor: "#141414",
+  accentColor: "#C59B5F",
+  aboutText:
+    "Anadolu Yakası’nda kiracı ve mülk sahibi buluşmalarını düzenli, açık ve takip edilebilir bir takvimle yürütüyoruz.",
+  trustBadges: ["Kiralama Odaklı", "Düzenli Süreç Takibi", "Anadolu Yakası"],
+  services: [
+    "Konut Kiralama",
+    "Kiralık Daire Portföyü",
+    "Ticari ve Dükkan Kiralama",
+    "Ofis ve Plaza Kiralama",
+    "Mülk ve Kira Yönetimi",
+    "Kiracı Takip Hizmeti",
+    "Depo ve Sanayi Alanı Kiralama",
+    "Konut Satış Danışmanlığı",
+    "Proje Satış Danışmanlığı",
+    "Kentsel Dönüşüm Danışmanlığı",
+    "Yatırım Danışmanlığı",
+    "Piyasa Araştırması",
+    "Tapu ve Devir Takibi",
+    "Kat Karşılığı Arsa Görüşmeleri",
+    "İmarlı Arsa Danışmanlığı",
+    "Tarla ve Bahçe Portföyü",
+    "Yazlık Kiralama",
+    "Villa Danışmanlığı",
+    "Yabancı Alıcı Danışmanlığı",
+    "Özel Portföy Araştırması",
+  ],
+  coverageAreas: [
+    "Moda",
+    "Caddebostan",
+    "Suadiye",
+    "Erenköy",
+    "Göztepe",
+    "Fenerbahçe",
+    "Kozyatağı",
+    "Acıbadem",
+    "Bostancı",
+    "Ataşehir",
+    "Üsküdar",
+    "Kuzguncuk",
+    "Çengelköy",
+    "Beykoz",
+    "Maltepe",
+    "Kartal",
+    "Pendik",
+    "Ümraniye",
+    "Çekmeköy",
+    "Şile",
+  ],
+  listings: [
+    {
+      title: "Moda’da Yenilenmiş, Yüksek Tavanlı ve Balkonlu 2+1 Kiralık Daire",
+      detail: "Net 88 m², doğalgaz kombili, sakin ara sokakta ve hemen taşınmaya uygun.",
+      price: "48.000 TL / Ay",
+    },
+  ],
 };
 
 const DEMO_FIXTURES = {
@@ -848,7 +1100,7 @@ const DEMO_FIXTURES = {
   "saglik-minimal-0013": { status: 200, config: SAGLIK_MINIMAL_CONFIG },
   "saglik-lightbrand-0014": { status: 200, config: SAGLIK_LIGHT_BRAND_CONFIG },
   "saglik-edgecases-0015": { status: 200, config: SAGLIK_EDGECASES_CONFIG },
-  "gayrimenkul-unimplemented-0016": { status: 200, config: GAYRIMENKUL_UNIMPLEMENTED_CONFIG },
+  "uretim-ihracat-unimplemented-0016": { status: 200, config: URETIM_IHRACAT_UNIMPLEMENTED_CONFIG },
   "yapi-su-yalitimi-0017": { status: 200, config: YAPI_SU_YALITIMI_CONFIG },
   "yapi-makine-kiralama-0018": { status: 200, config: YAPI_MAKINE_KIRALAMA_CONFIG },
   "yapi-hafriyat-minimal-0019": { status: 200, config: YAPI_HAFRIYAT_MINIMAL_CONFIG },
@@ -858,6 +1110,11 @@ const DEMO_FIXTURES = {
   "dis-klinigi-minimal-0023": { status: 200, config: DIS_KLINIGI_MINIMAL_CONFIG },
   "dis-klinigi-edgecases-0024": { status: 200, config: DIS_KLINIGI_EDGECASES_CONFIG },
   "dis-klinigi-lightbrand-0025": { status: 200, config: DIS_KLINIGI_LIGHT_BRAND_CONFIG },
+  "gayrimenkul-konut-0026": { status: 200, config: GAYRIMENKUL_KONUT_CONFIG },
+  "gayrimenkul-arsa-0027": { status: 200, config: GAYRIMENKUL_ARSA_CONFIG },
+  "gayrimenkul-minimal-0028": { status: 200, config: GAYRIMENKUL_MINIMAL_CONFIG },
+  "gayrimenkul-lightbrand-0029": { status: 200, config: GAYRIMENKUL_LIGHT_BRAND_CONFIG },
+  "gayrimenkul-edgecases-0030": { status: 200, config: GAYRIMENKUL_EDGECASES_CONFIG },
 };
 
 const server = http.createServer((req, res) => {
