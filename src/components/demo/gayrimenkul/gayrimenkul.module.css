@@ -1,0 +1,240 @@
+.page {
+  --gm-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  min-height: calc(100svh - 49px);
+  display: flex;
+  flex-direction: column;
+  color: #191816;
+  background: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.page :is(section, footer, main, a, summary) {
+  scroll-margin-block: 6.5rem;
+}
+
+.page :focus-visible {
+  outline: 3px solid #1d4ed8 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.96);
+}
+
+.serif {
+  font-family: var(--gm-serif);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--demo-ink);
+}
+
+.eyebrowLine {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  background: var(--demo-accent);
+  flex-shrink: 0;
+}
+
+.heroBand {
+  background: var(--gm-band);
+  border-bottom: 1px solid rgba(25, 24, 22, 0.12);
+}
+
+.heroInner {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  padding: 1.15rem 1.25rem 2.25rem;
+  display: grid;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.heroTitle {
+  font-family: var(--gm-serif);
+  font-size: clamp(2.15rem, 8.2vw, 3.85rem);
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.024em;
+  color: #151412;
+}
+
+.heroTitleLong {
+  font-family: var(--gm-serif);
+  font-size: clamp(1.55rem, 5.2vw, 2.55rem);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  color: #151412;
+}
+
+.heroLead {
+  max-width: 46ch;
+  color: #4f4b44;
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
+  line-height: 1.7;
+}
+
+.heroPhotoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #eae5dc;
+  border: 1px solid rgba(25, 24, 22, 0.14);
+}
+
+.editorialPhoto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #eae5dc;
+  border: 1px solid rgba(25, 24, 22, 0.12);
+}
+
+.section,
+.band,
+.split {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  padding: 3.5rem 1.25rem;
+}
+
+.section {
+  display: grid;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.split {
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.page h2 {
+  font-family: var(--gm-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.1vw, 2.65rem);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  color: #151412;
+}
+
+.page footer h2 {
+  color: #ffffff;
+}
+
+.listingsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 767px) {
+  .page {
+    min-height: calc(100svh - 81px);
+  }
+}
+
+@media (min-width: 640px) {
+  .heroInner,
+  .section,
+  .band,
+  .split {
+    padding-inline: 2rem;
+  }
+  .serviceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .heroInner {
+    padding-block: 2.75rem 3.75rem;
+    gap: 2.75rem;
+  }
+  .listingsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .section {
+    grid-template-columns: 4fr 6fr;
+    column-gap: 4.5vw;
+    padding-block: 4.75rem;
+  }
+  .split {
+    grid-template-columns: 5fr 6fr;
+    column-gap: 4.5vw;
+    padding-block: 4.75rem;
+  }
+  .band {
+    padding-block: 4.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroInner,
+  .section,
+  .band,
+  .split {
+    padding-inline: 3rem;
+  }
+  .heroInner {
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.08fr);
+    gap: 4rem;
+    padding-block: 3.75rem 4.75rem;
+  }
+  .heroPhotoFrame {
+    aspect-ratio: 4 / 3;
+  }
+  .listingsGrid {
+    gap: 1.75rem;
+  }
+  .section,
+  .split {
+    column-gap: 5rem;
+    padding-block: 6rem;
+  }
+  .band {
+    padding-block: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy {
+    animation: gmFade 0.45s ease-out;
+  }
+  .heroVisual {
+    animation: gmFade 0.58s ease-out;
+  }
+}
+
+@keyframes gmFade {
+  from {
+    opacity: 0.82;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition-property: none;
+  }
+}
