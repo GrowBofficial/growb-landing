@@ -12,6 +12,8 @@ import { SaglikTemplate } from "@/components/demo/saglik-template";
 import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
 import { YapiIsMakinesiTemplate } from "@/components/demo/yapi-is-makinesi-template";
 import { YolYardimTemplate } from "@/components/demo/yol-yardim-template";
+import { UretimIhracatTemplate } from "@/components/demo/uretim-ihracat/uretim-ihracat-template";
+import { resolveDemoLang } from "@/components/demo/uretim-ihracat/uretim-i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +23,7 @@ interface DemoPageProps {
   };
   searchParams?: {
     preview?: string | string[];
+    lang?: string | string[];
   };
 }
 
@@ -167,6 +170,22 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
             isPreview={preview}
           />
           <GayrimenkulTemplate config={demo.config} />
+        </>
+      );
+
+    case "uretim_ihracat":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <UretimIhracatTemplate
+            config={demo.config}
+            initialLang={resolveDemoLang(searchParams?.lang)}
+          />
         </>
       );
 
