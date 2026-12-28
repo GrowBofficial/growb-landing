@@ -819,16 +819,15 @@ const DIS_KLINIGI_LIGHT_BRAND_CONFIG = {
   ],
 };
 
-const URETIM_IHRACAT_UNIMPLEMENTED_CONFIG = {
+const UNKNOWN_SECTOR_UNIMPLEMENTED_CONFIG = {
   schemaVersion: 1,
-  sector: "uretim_ihracat",
-  businessName: "Örnek Endüstriyel Üretim A.Ş.",
-  tagline: "Henüz şablonu eklenmemiş sektör doğrulama örneği.",
+  sector: "bilinmeyen_sektor_ornek",
+  businessName: "Örnek Bilinmeyen Sektör A.Ş.",
+  tagline: "Sistemde tanımlı olmayan sektör doğrulama örneği.",
   city: "Nevşehir",
   phone: "0532 000 00 00",
   primaryColor: "#0F766E",
   accentColor: "#D97706",
-  products: ["Paslanmaz Proses Tankı"],
 };
 
 const GAYRIMENKUL_KONUT_CONFIG = {
@@ -1084,6 +1083,616 @@ const GAYRIMENKUL_EDGECASES_CONFIG = {
   ],
 };
 
+const URETIM_GIDA_FULL_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName: "İç Anadolu Doğal Gıda ve Tarım Ürünleri A.Ş.",
+  tagline:
+    "Gaziantep çıkışlı kuruyemiş, soğuk sıkım bitkisel yağ ve paketli bakliyat gruplarında toptan üretim ve ihracat tedariği.",
+  taglineEn:
+    "Wholesale food processing and export supply of Anatolian nuts, cold-pressed oils, and packed pulses from Gaziantep.",
+  city: "Gaziantep",
+  district: "Şehitkamil",
+  phone: "0342 360 40 50",
+  whatsappPhone: "0532 460 40 50",
+  email: "export@icanadoludogalgida-ornek.com.tr",
+  address: "4. Organize Sanayi Bölgesi 83412 Nolu Cadde No: 14, Şehitkamil / Gaziantep",
+  workingHours: "Pazartesi – Cuma · 08:30 – 18:00 (GMT+3)",
+  primaryColor: "#1B4332",
+  accentColor: "#0F766E",
+  aboutText:
+    "İç Anadolu Doğal Gıda olarak Gaziantep tesisimizde seçme, kavurma, eleme ve ihracata uygun ambalajlama süreçlerini tek çatı altında yürütüyoruz.\nDökme çuval, vakumlu endüstriyel ambalaj ve perakende paket seçenekleriyle yurt içi ve yurt dışı toptan alıcılara düzenli sevkiyat sağlıyoruz.",
+  aboutTextEn:
+    "At İç Anadolu Doğal Gıda, we handle sorting, roasting, grading, and export-ready packaging under one roof at our Gaziantep facility.\nWe supply bulk sacks, vacuum-sealed industrial packs, and retail-ready formats for wholesale buyers in Europe, the Gulf, and Asia.",
+  trustBadges: [
+    "İhracat Ambalaj ve Etiket Desteği",
+    "Özel Markalı (Private Label) Dolum",
+    "Parti Bazlı İzlenebilirlik",
+  ],
+  capacitySummary: "Aylık 420 ton işleme, eleme ve vakumlu ambalajlama kapasitesi.",
+  products: [
+    "Kavrulmuş Antep Fıstığı (Dökme & Vakumlu)",
+    "Natürel Sızma Zeytinyağı (Teneke & Cam Şişe)",
+    "Kırmızı Mercimek ve İri Pilavlık Bulgur",
+    "Doğal Çiğ İç Fındık (11–13 mm Kalibre)",
+    "Kuru Kayısı ve Güneş Kurusu İncir",
+    "Susam Tahini ve Üzüm Pekmezi (Endüstriyel Kova)",
+  ],
+  capabilities: [
+    "Optik Renk ve Boyut Ayıklama",
+    "Azot Gazlı Vakumlu Ambalajlama",
+    "Özel Markalı (Private Label) Paketleme",
+    "Sıcak Hava Kontrollü Kavurma Hattı",
+    "Euro Palet ve Konteyner Yükleme Planlaması",
+    "Çok Dilli İhracat Etiket Hazırlığı",
+  ],
+  certificates: ["ISO 22000", "BRCGS Food Safety", "HACCP", "Helal Gıda Belgesi"],
+  exportCountries: [
+    "Almanya",
+    "Hollanda",
+    "Birleşik Krallık",
+    "Fransa",
+    "Belçika",
+    "Birleşik Arap Emirlikleri",
+    "Suudi Arabistan",
+    "Katar",
+    "Japonya",
+    "Körfez Serbest Bölge",
+  ],
+};
+
+const URETIM_METAL_20_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName:
+    "Marmara Hassas CNC Talaşlı İmalat, Paslanmaz Bağlantı Elemanları ve Endüstriyel Makine Parçaları San. Tic. A.Ş.",
+  tagline:
+    "Teknik resme göre CNC torna, 5 eksen freze ve paslanmaz çelik makine bileşenleri seri imalatı.",
+  taglineEn:
+    "Drawing-based CNC turning, 5-axis milling, and stainless steel industrial components for European and global OEM buyers.",
+  city: "Bursa",
+  district: "Nilüfer",
+  phone: "+90 224 411 28 60",
+  whatsappPhone: "+90 533 411 28 60",
+  email: "rfq@marmarahassascnc-ornek.com.tr",
+  address: "Nilüfer Organize Sanayi Bölgesi (NOSAB) 114. Sokak No: 22, Nilüfer / Bursa",
+  workingHours: "Pazartesi – Cumartesi · 08:00 – 18:30",
+  primaryColor: "#111827",
+  accentColor: "#2563EB",
+  aboutText:
+    "Bursa NOSAB üretim tesisimizde otomotiv yan sanayi, tarım makineleri ve proses ekipmanları için teknik çizime uygun seri parça imalatı gerçekleştiriyoruz.",
+  aboutTextEn:
+    "From our Bursa NOSAB plant, we machine serial metal components to technical drawings for industrial machinery, hydraulics, and process equipment manufacturers.",
+  capacitySummary: "18 CNC tezgâh ile aylık 65.000+ hassas işlenmiş parça üretim kapasitesi.",
+  products: [
+    "Paslanmaz Çelik Hidrolik Flanş (AISI 316L)",
+    "CNC Torna Tahrik Mili ve Burç Grubu",
+    "Alüminyum 6082-T6 Gövde Bloğu",
+    "Yüksek Basınçlı Vana Gövdesi",
+    "Hassas Dişli Kutusu Kapağı",
+    "Endüstriyel Konveyör Rulo Mili",
+    "Özel Ölçü Somun ve Saplama Seti",
+    "Pnömatik Silindir Uç Kapağı",
+    "Lazer Kesim Çelik Şasi Braketi",
+    "Kaynaklı Paslanmaz Manifold Grubu",
+    "Tarım Makinesi Şaft Kavrama Parçası",
+    "Pompa Çarkı ve Sızdırmazlık Halkası",
+    "Isıl İşlemli Pim ve Yataklama Burcu",
+    "Alüminyum Soğutucu Kanat Bloğu",
+    "Paslanmaz Gıda Hattı Kelepçesi",
+    "Özel Bağlantı Plakası ve Konsol",
+    "Boru Büküm ve Flanşlı Dirsek Grubu",
+    "Ağır Hizmet Menteşe ve Kilit Gövdesi",
+    "Otomasyon Robot Tutucu Adaptörü",
+    "Modüler Makine Ayak ve Tesviye Takımı",
+  ],
+  capabilities: [
+    "5 Eksen CNC Dik İşleme",
+    "Kayar Otomat Seri Tornalama",
+    "CMM 3 Boyutlu Ölçüm Kontrolü",
+    "Fiber Lazer Sac Kesim",
+    "TIG ve Robotik MIG Kaynak",
+    "CNC Abkant Büküm",
+    "Eloksal ve Çinko Kaplama Organizasyonu",
+    "İndüksiyon ve Vakum Isıl İşlem",
+    "Ultrasonik Parça Yıkama",
+    "İhracat Sandıklama ve VCI Koruma",
+    "Teknik Resim Üretilebilirlik İncelemesi",
+    "Prototip ve Küçük Parti Üretimi",
+    "Seri Üretim ve Barkodlu Paketleme",
+    "Malzeme Sertifikası (EN 10204 3.1) Takibi",
+  ],
+  certificates: ["ISO 9001", "ISO 3834-2", "EN 1090", "CE"],
+  exportCountries: [
+    "Almanya",
+    "İtalya",
+    "Fransa",
+    "Hollanda",
+    "Avusturya",
+    "İsviçre",
+    "Polonya",
+    "İspanya",
+    "Belçika",
+    "Çekya",
+    "İsveç",
+    "Danimarka",
+    "Norveç",
+    "Birleşik Krallık",
+    "Romanya",
+    "Macaristan",
+    "ABD",
+    "Kanada",
+    "Birleşik Arap Emirlikleri",
+    "Suudi Arabistan",
+  ],
+};
+
+const URETIM_MOBILYA_MINIMAL_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName: "İnegöl Çınar Ahşap Mobilya Atölyesi",
+  tagline: "Masif meşe ve kayın yemek masası, sandalye ve otel mobilyaları seri üretimi.",
+  city: "Bursa",
+  phone: "0224 715 30 40",
+  email: "siparis@cinarahsap-ornek.com.tr",
+  primaryColor: "#334155",
+  accentColor: "#64748B",
+  aboutText:
+    "İnegöl’de masif ahşap yemek odası ve proje bazlı otel-restoran mobilyaları üretiyoruz.",
+  products: [
+    "Masif Meşe Yemek Masası Serisi",
+    "Kumaş Döşemeli Kayın Sandalye",
+    "Proje Bazlı Otel Oda Başlığı ve Komodin",
+  ],
+};
+
+const URETIM_LIGHT_BRAND_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName: "Ege Dokuma Ev Tekstili ve Kumaş İhracat Ltd. Şti.",
+  tagline:
+    "Denizli’de pamuklu havlu, bornoz ve otel tekstili gruplarında doğrudan fabrika üretimi.",
+  taglineEn:
+    "Direct mill production of combed cotton towels, bathrobes, and hospitality linens in Denizli.",
+  city: "Denizli",
+  district: "Honaz",
+  phone: "0258 269 20 20",
+  whatsappPhone: "0535 269 20 20",
+  email: "sales@egedokuma-ornek.com.tr",
+  address: "Denizli Organize Sanayi Bölgesi 2. Kısım Turan Bahadır Cad. No: 8, Honaz / Denizli",
+  workingHours: "Pazartesi – Cuma · 08:30 – 18:00",
+  primaryColor: "#FEF08A",
+  accentColor: "#BAE6FD",
+  aboutText:
+    "Denizli Honaz’daki dokuma ve konfeksiyon hattımızda Avrupa otel zincirleri ve ev tekstili markaları için yüksek gramajlı pamuklu ürünler üretiyoruz.",
+  aboutTextEn:
+    "At our weaving and cut-and-sew facility in Honaz, Denizli, we manufacture heavyweight cotton towels and linens for European hospitality groups and retail brands.",
+  capacitySummary: "Aylık 90 ton havlu dokuma ve 45.000 adet konfeksiyon dikim kapasitesi.",
+  products: [
+    "Penye Pamuk Otel Havlusu (550–650 GSM)",
+    "Şal Yaka ve Kapüşonlu Pamuklu Bornoz",
+    "Saten Dokuma Nevresim ve Yastık Kılıfı",
+    "Organik Pamuk Peştemal ve Plaj Havlusu",
+    "Jakarlı El ve Banyo Havlu Seti",
+  ],
+  capabilities: [
+    "Jakar ve Armürlü Havlu Dokuma",
+    "Reaktif Boya ve Yıkama Terbiyesi",
+    "Nakış, Etiket ve Özel Kutu Paketleme",
+    "Otel Grubu Özel Gramaj Üretimi",
+  ],
+  certificates: ["OEKO-TEX Standard 100", "GOTS", "BSCI"],
+  exportCountries: ["Almanya", "Birleşik Krallık", "Fransa", "Hollanda", "İspanya", "İsveç", "ABD"],
+};
+
+const URETIM_MINIMAL_PHONE_ONLY_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName: "Yalın Ambalaj Kutu Üretim",
+  tagline: "Oluklu mukavva ihracat kolisi ve özel kesim ambalaj üretimi.",
+  city: "Konya",
+  phone: "0332 239 42 10",
+  primaryColor: "#1E3A5F",
+  accentColor: "#0F766E",
+  products: ["Çift Oluklu İhracat Kolisi"],
+};
+
+const ETICARET_FULL_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName: "Güz İzi Doğal Bakım & Sabun Atölyesi",
+  tagline:
+    "İzmir Urla’da küçük partilerle hazırlanan soğuk işlem zeytinyağlı sabunlar, uçucu yağlar ve günlük bakım ürünleri.",
+  city: "İzmir",
+  district: "Urla",
+  phone: "0542 350 31 31",
+  whatsappPhone: "0542 350 31 31",
+  email: "siparis@guzizi-ornek.com.tr",
+  address: "Sanat Sokağı Zafer Caddesi No: 22/A, Urla / İzmir",
+  workingHours: "Salı – Pazar · 10:00 – 19:00",
+  primaryColor: "#1B4332",
+  accentColor: "#C86D3B",
+  deliveryInfo: "Siparişler hafta içi özenle paketlenip kargoya veya Urla mağaza teslimine hazırlanır.",
+  aboutText:
+    "Güz İzi olarak Urla’daki atölyemizde zeytinyağı, defne ve yöresel bitki özleriyle sade içerikli sabun ve günlük bakım ürünleri üretiyoruz.\nMağazamızdan elden teslim alabilir veya seçtiğiniz ürünleri WhatsApp üzerinden doğrudan sipariş verebilirsiniz.",
+  trustBadges: ["Küçük Parti Üretim", "Urla Mağazadan Teslim", "Sade İçerik Listesi"],
+  categories: [
+    "Soğuk İşlem Sabunlar",
+    "Uçucu Yağlar",
+    "El & Dudak Bakımı",
+    "Banyo Tuzları",
+    "Oda & Kumaş Kokuları",
+    "Hediye Kutuları",
+  ],
+  products: [
+    {
+      name: "Soğuk Sıkım Zeytinyağlı Defne Sabunu (120 g)",
+      detail: "Klasik kalıp, yoğun köpüklü ve sade içerikli günlük temizlik sabunu.",
+      price: "195 ₺",
+    },
+    {
+      name: "Lavanta & Biberiye Uçucu Yağı (20 ml)",
+      detail: "Amber cam damlalıklı şişede, buhurdanlık ve bakım karışımlarına uygun.",
+      price: "340 ₺",
+    },
+    {
+      name: "Shea Yağlı Yoğun El Kremi (75 ml)",
+      detail: "Alüminyum tüpte, çabuk emilen günlük el bakım kremi.",
+      price: "285 ₺",
+    },
+    {
+      name: "Isırgan Otu & Kil Saç Sabunu",
+      detail: "Seyahat ve günlük kullanım için katı kalıp şampuan alternatifi.",
+      price: "220 ₺",
+    },
+    {
+      name: "Bergamot & Sedir Oda Spreyi (200 ml)",
+      detail: "Cam sprey şişede taze narenciye ve odunsu notalar.",
+      price: "410 ₺",
+    },
+    {
+      name: "Mineral Banyo Tuzu — Okaliptüs (450 g)",
+      detail: "Yeniden kullanılabilir cam kavanozda aromatik banyo tuzu.",
+      price: "365 ₺",
+    },
+    {
+      name: "Üçlü Klasik Sabun Hediye Kutusu",
+      detail: "Kraft kutuda seçeceğiniz üç adet 120 g doğal sabun ve keten kese.",
+      price: "690 ₺",
+    },
+    {
+      name: "Kış Bakım Seti (El Kremi + Dudak Balmı + Sabun)",
+      detail: "Kuru havalar için hazırlanan üçlü günlük bakım kutusu.",
+      price: "1.150 ₺",
+    },
+  ],
+};
+
+const ETICARET_PARTIAL_PRICE_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName: "Demirtaş Oto Yedek Parça & Aksesuar",
+  tagline:
+    "Kayseri’de binek ve hafif ticari araçlar için bakım filtreleri, fren grubu ve elektrik aksamı tedariki.",
+  city: "Kayseri",
+  district: "Kocasinan",
+  phone: "0533 380 32 32",
+  whatsappPhone: "0533 380 32 32",
+  email: "parca@demirtasoto-ornek.com.tr",
+  address: "Yeni Sanayi Mahallesi 4. Cadde No: 74, Kocasinan / Kayseri",
+  workingHours: "Pazartesi – Cumartesi · 08:30 – 18:30",
+  primaryColor: "#1E3A8A",
+  accentColor: "#D97706",
+  deliveryInfo: "Şasi numarasıyla uyumluluk kontrolü sonrası mağaza teslimi veya anlaşmalı kargo.",
+  aboutText:
+    "Kocasinan Yeni Sanayi’deki mağazamızda binek ve hafif ticari araçların periyodik bakım ve mekanik parça ihtiyaçları için doğrudan destek veriyoruz.",
+  trustBadges: ["Şasi No ile Parça Teyidi", "Sanayiden Elden Teslim"],
+  categories: [
+    "Periyodik Bakım Filtreleri",
+    "Fren Diski & Balata",
+    "Aydınlatma & Ampul",
+    "Silecek & Cam Bakımı",
+    "Motor Yağları",
+    "Akü & Elektrik Aksamı",
+  ],
+  products: [
+    {
+      name: "4’lü Periyodik Bakım Filtre Seti",
+      detail: "Yağ, hava, polen ve yakıt filtresi — araç modeline göre hazırlanır.",
+      price: "1.450 ₺",
+    },
+    {
+      name: "Ön Fren Balata Takımı (Binek Grubu)",
+      detail: "Şasi numarası paylaşımında araca birebir uyumlu takım verilir.",
+      price: "1.180 ₺",
+    },
+    {
+      name: "5W-30 Tam Sentetik Motor Yağı (4 Litre)",
+      detail: "Güncel üretim tarihli kapalı ambalaj.",
+      price: "1.690 ₺",
+    },
+    {
+      name: "Orijinal / Eşdeğer Triger Kayış & Devirdaim Seti",
+      detail: "Motor kodu ve şasi numarasına göre fiyatlandırılır.",
+    },
+    {
+      name: "Araç Modeline Özel LED Far Ampul Takımı",
+      detail: "Duy tipine göre (H4, H7, H11) güncel stok ve fiyat bilgisi verilir.",
+    },
+  ],
+};
+
+const ETICARET_CATEGORIES_ONLY_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName: "Yalın Kumaş & Tuhafiye",
+  tagline: "Konya’da günlük dikim, ev tekstili ve el işi projeleri için seçili kumaş ve tuhafiye çeşitleri.",
+  city: "Konya",
+  phone: "0535 420 33 33",
+  primaryColor: "#5B2333",
+  accentColor: "#D97706",
+  categories: [
+    "Pamuklu Poplin Kumaşlar",
+    "Keten & Müslin Dokumalar",
+    "Perdelik & Döşemelik Kumaş",
+    "Dikiş İplikleri & Fermuar",
+    "Düğme & Biye Çeşitleri",
+    "Nakış & Örgü Malzemeleri",
+  ],
+};
+
+const ETICARET_LIGHT_BRAND_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName: "Sarı Liman Hediyelik & Seramik",
+  tagline:
+    "Antalya Kaleiçi yakınında el yapımı seramik kupalar, sofra objeleri ve kişiye özel hediye kutuları.",
+  city: "Antalya",
+  district: "Muratpaşa",
+  phone: "0544 310 34 34",
+  whatsappPhone: "0544 310 34 34",
+  email: "merhaba@sariliman-ornek.com.tr",
+  address: "Kılınçarslan Mahallesi Hesapçı Sokak No: 19, Muratpaşa / Antalya",
+  workingHours: "Pazartesi – Pazar · 10:30 – 20:00",
+  primaryColor: "#FEF08A",
+  accentColor: "#BAE6FD",
+  deliveryInfo: "Kırılmaya karşı çift kat koruyucu ambalaj ile mağaza teslimi veya kargo gönderimi.",
+  aboutText:
+    "Sarı Liman’da küçük atölyelerden seçilen seramik sofra parçalarını ve sade hediyelik objeleri bir araya getiriyoruz.",
+  trustBadges: ["Koruyucu Hediye Paketi", "Mağazadan Teslim"],
+  categories: [
+    "Seramik Kupalar",
+    "Kahve Fincanları",
+    "Sofra & Sunum Tabakları",
+    "Vazo & Mumluklar",
+    "Hediye Kutuları",
+  ],
+  products: [
+    {
+      name: "Benekli Taş Seramik Kahve Kupası (280 ml)",
+      detail: "Mat sırlı, elde şekillendirilmiş günlük kahve kupası.",
+      price: "420 ₺",
+    },
+    {
+      name: "İkili Espresso Fincan ve Tabak Takımı",
+      detail: "Hediye kutulu, taş dokulu iki kişilik fincan seti.",
+      price: "780 ₺",
+    },
+    {
+      name: "Geniş Kenarlı Seramik Meyve & Salata Kâsesi",
+      detail: "26 cm çapında el yapımı sofra kâsesi.",
+      price: "940 ₺",
+    },
+    {
+      name: "Kurumsal veya Özel Gün İçin Kişisel Seramik Hediye Seti",
+      detail: "Adet ve parça seçimine göre hazırlanır.",
+    },
+  ],
+};
+
+const ETICARET_EDGECASES_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName:
+    "Anadolu Güneş İş Kıyafetleri, Güvenlik Ekipmanları ve Teknik Tekstil Tedarik Mağazası Ltd. Şti.",
+  tagline:
+    "Ankara Ostim’de şantiye, atölye, gıda ve hizmet ekipleri için dayanıklı iş kıyafetleri ve koruyucu ekipmanlar.",
+  city: "Ankara",
+  district: "Yenimahalle",
+  phone: "+90 532 610 35 35",
+  whatsappPhone: "+90 532 610 35 35",
+  email: "satis@anadolugunesis-ornek.com.tr",
+  address: "Ostim OSB 100. Yıl Bulvarı No: 112/C, Yenimahalle / Ankara",
+  workingHours: "Pazartesi – Cumartesi · 08:00 – 18:30",
+  primaryColor: "#0A0A0A",
+  accentColor: "#EAB308",
+  categories: [
+    "İş Pantolonları",
+    "Reflektörlü Yelekler",
+    "İş Güvenliği Ayakkabıları",
+    "Çelik Burunlu Botlar",
+    "Polar & Softshell Montlar",
+    "Aşçı & Mutfak Önlükleri",
+    "Atölye Tulumları",
+    "Koruyucu İş Eldivenleri",
+    "Baret & Baş Koruyucular",
+    "Koruyucu Gözlükler",
+    "Kulak Koruyucular",
+    "Toz Maskeleri",
+    "Yağmurluk & Su Geçirmez Takımlar",
+    "Kışlık Termal İçlikler",
+    "Kısa Kollu Polo Tişörtler",
+    "Saha Çantaları & Kemerler",
+    "İlk Yardım Çantaları",
+    "Uyarı Levhaları",
+    "Tek Kullanımlık Bone & Galoş",
+    "Kurumsal Baskılı İş Kıyafetleri",
+  ],
+  products: [
+    {
+      name: "Çok Cepli, Diz Takviyeli, Reflektör Şeritli Dört Mevsim Saha ve Atölye İş Pantolonu (S–3XL)",
+      detail:
+        "Yırtılmaya dayanıklı pamuk-polyester gabardin kumaş, çift dikişli cep yapısı ve farklı renk seçenekleri.",
+      price: "1.290 ₺",
+    },
+  ],
+};
+
+const EGITIM_DIL_OKULU_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName: "Kuzey Işığı Yabancı Dil Okulu",
+  tagline:
+    "Çankaya’da çocuklar, gençler ve yetişkinler için konuşma odaklı yabancı dil programları.",
+  city: "Ankara",
+  district: "Çankaya",
+  phone: "0532 410 06 41",
+  whatsappPhone: "0532 410 06 41",
+  email: "bilgi@kuzeyisigidil-ornek.com.tr",
+  address: "Kavaklıdere Mahallesi Bestekâr Sokak No: 28 Kat: 3, Çankaya / Ankara",
+  workingHours: "Pazartesi – Cumartesi · 09:00 – 20:30",
+  primaryColor: "#1E4D40",
+  accentColor: "#D97706",
+  aboutText:
+    "Kuzey Işığı Yabancı Dil Okulu’nda her yaş grubunun günlük yaşamda ve iş hayatında dili rahatça kullanabilmesi için düzenli, sade bir ders işleyişi sunuyoruz.\nBaşlamadan önce hedeflerinizi birlikte konuşuyor, size uygun programı ve ders düzenini netleştiriyoruz.",
+  trustBadges: [
+    "Konuşma Odaklı Programlar",
+    "Yüz Yüze ve Çevrim İçi Seçenek",
+    "Çocuk ve Yetişkin Grupları",
+    "Doğrudan Eğitmen Görüşmesi",
+  ],
+  courses: [
+    "Genel İngilizce",
+    "İş İngilizcesi ve Sunum",
+    "Almanca Konuşma Programı",
+    "Çocuklar İçin İngilizce",
+    "İspanyolca Başlangıç",
+    "Sınavlara Hazırlık İngilizce",
+  ],
+  ageGroups: ["İlkokul Öğrencileri", "Ortaokul ve Lise", "Üniversite ve Yetişkinler"],
+  lessonFormats: ["Yüz Yüze Sınıf Dersi", "Birebir Özel Ders", "Canlı Çevrim İçi Ders"],
+  people: [
+    { name: "Defne Şahin", title: "İngilizce Eğitmeni" },
+    { name: "Çağrı Özdemir", title: "Almanca Eğitmeni" },
+    { name: "İpek Gündoğdu", title: "Çocuk Programları Eğitmeni" },
+    { name: "Kerem Arslan", title: "İspanyolca Eğitmeni" },
+  ],
+  hasTrialLesson: true,
+};
+
+const EGITIM_MUZIK_MINIMAL_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName: "Nota Müzik Atölyesi",
+  tagline: "Eskişehir’de her yaştan katılımcı için birebir piyano dersleri.",
+  city: "Eskişehir",
+  phone: "0535 222 26 42",
+  primaryColor: "#7C2D3B",
+  accentColor: "#C88A3B",
+  courses: ["Piyano Eğitimi"],
+  hasTrialLesson: true,
+};
+
+const EGITIM_DERSHANE_20_KURS_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName:
+    "Anadolu Bilim Kültür Fen Matematik ve Yabancı Dil Etüt Özel Öğretim Kursu Ltd. Şti.",
+  tagline:
+    "Kayseri Melikgazi’de okul derslerine destek, etüt takibi ve çok branşlı akademik hazırlık programları.",
+  city: "Kayseri",
+  district: "Melikgazi",
+  phone: "+90 533 380 38 43",
+  whatsappPhone: "+90 533 380 38 43",
+  email: "kayit@anadolubilimkurs-ornek.com.tr",
+  address: "Alpaslan Mahallesi Kızılırmak Caddesi No: 52, Melikgazi / Kayseri",
+  workingHours: "Pazartesi – Pazar · 08:30 – 20:00",
+  primaryColor: "#0F172A",
+  accentColor: "#2563EB",
+  aboutText:
+    "Melikgazi’de ortaokul ve lise öğrencilerinin okul derslerini düzenli takip etmeleri için branş öğretmenleriyle planlı etüt ve konu çalışma programları yürütüyoruz.",
+  trustBadges: ["Branş Öğretmenleri", "Düzenli Etüt Takibi", "Veli Bilgilendirme"],
+  courses: [
+    "Lise Matematik",
+    "Geometri",
+    "Fizik",
+    "Kimya",
+    "Biyoloji",
+    "Türkçe ve Paragraf",
+    "Türk Dili ve Edebiyatı",
+    "Tarih",
+    "Coğrafya",
+    "Felsefe Grubu",
+    "Ortaokul Matematik",
+    "Fen Bilimleri",
+    "Sosyal Bilgiler",
+    "İngilizce Destek",
+    "TYT Hazırlık",
+    "AYT Sayısal",
+    "AYT Eşit Ağırlık",
+    "LGS Hazırlık",
+    "Hızlı Okuma ve Anlama",
+    "Ödev ve Etüt Takibi",
+  ],
+  ageGroups: ["5–8. Sınıf", "9–11. Sınıf", "12. Sınıf ve Mezun"],
+  lessonFormats: ["Küçük Grup Dersi", "Birebir Takviye", "Hafta Sonu Etüt"],
+  people: [
+    { name: "Oğuzhan Çelik", title: "Matematik" },
+    { name: "Şeyma Karataş", title: "Fizik" },
+    { name: "İlker Aydın", title: "Kimya" },
+    { name: "Gülşen Yılmaz", title: "Biyoloji" },
+    { name: "Tuğba Demir", title: "Türkçe ve Edebiyat" },
+    { name: "Mertcan Kaya", title: "Geometri" },
+    { name: "Özgür Şimşek", title: "Tarih ve Coğrafya" },
+    { name: "Büşra Aksoy" },
+  ],
+  hasTrialLesson: false,
+};
+
+const EGITIM_ACIK_RENK_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName: "Güneş Sanat ve Ritim Atölyesi",
+  tagline:
+    "İzmir Karşıyaka’da çocuklar ve yetişkinler için resim, seramik ve temel çizim atölyeleri.",
+  city: "İzmir",
+  district: "Karşıyaka",
+  phone: "0542 350 35 44",
+  whatsappPhone: "0542 350 35 44",
+  email: "merhaba@gunessanat-ornek.com.tr",
+  address: "Bostanlı Mahallesi Cengiz Kocatoros Sokak No: 16/A, Karşıyaka / İzmir",
+  workingHours: "Salı – Pazar · 10:00 – 19:30",
+  primaryColor: "#FEF08A",
+  accentColor: "#BAE6FD",
+  aboutText:
+    "Bostanlı’da sakin ve aydınlık atölyemizde hem çocuklar hem yetişkinler için uygulamalı resim, suluboya ve seramik çalışmaları düzenliyoruz.",
+  trustBadges: ["Uygulamalı Atölye", "Çocuk ve Yetişkin Programları"],
+  courses: ["Suluboya ve Çizim Atölyesi", "Seramik Şekillendirme", "Çocuk Sanat Atölyesi"],
+  ageGroups: ["Çocuklar", "Gençler", "Yetişkinler"],
+  lessonFormats: ["Hafta İçi Atölye", "Hafta Sonu Atölye"],
+  people: [
+    { name: "Eylül Öztürk", title: "Resim ve Çizim" },
+    { name: "Doruk Başaran", title: "Seramik Atölyesi" },
+  ],
+  hasTrialLesson: true,
+};
+
+const EGITIM_SURUCU_KURSU_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName: "Örnek Sürücü ve Trafik Eğitim Merkezi",
+  tagline: "Nevşehir Merkez’de B sınıfı sürücü belgesi ve direksiyon geliştirme eğitimleri.",
+  city: "Nevşehir",
+  district: "Merkez",
+  phone: "0541 384 50 45",
+  primaryColor: "#1D4ED8",
+  accentColor: "#EA580C",
+  courses: ["B Sınıfı Otomatik", "B Sınıfı Manuel", "Direksiyon Geliştirme Dersi", "A2 Motosiklet"],
+  lessonFormats: ["Teorik Sınıf Eğitimi", "Birebir Direksiyon Pratiği"],
+  people: [{ name: "İbrahim Kılıç" }],
+  hasTrialLesson: false,
+};
+
 const DEMO_FIXTURES = {
   "tasimacilik-full-sample-0001": { status: 200, config: FULL_CONFIG },
   "tasimacilik-minimal-0002": { status: 200, config: MINIMAL_CONFIG },
@@ -1100,7 +1709,7 @@ const DEMO_FIXTURES = {
   "saglik-minimal-0013": { status: 200, config: SAGLIK_MINIMAL_CONFIG },
   "saglik-lightbrand-0014": { status: 200, config: SAGLIK_LIGHT_BRAND_CONFIG },
   "saglik-edgecases-0015": { status: 200, config: SAGLIK_EDGECASES_CONFIG },
-  "uretim-ihracat-unimplemented-0016": { status: 200, config: URETIM_IHRACAT_UNIMPLEMENTED_CONFIG },
+  "bilinmeyen-sektor-unimplemented-0016": { status: 200, config: UNKNOWN_SECTOR_UNIMPLEMENTED_CONFIG },
   "yapi-su-yalitimi-0017": { status: 200, config: YAPI_SU_YALITIMI_CONFIG },
   "yapi-makine-kiralama-0018": { status: 200, config: YAPI_MAKINE_KIRALAMA_CONFIG },
   "yapi-hafriyat-minimal-0019": { status: 200, config: YAPI_HAFRIYAT_MINIMAL_CONFIG },
@@ -1115,6 +1724,21 @@ const DEMO_FIXTURES = {
   "gayrimenkul-minimal-0028": { status: 200, config: GAYRIMENKUL_MINIMAL_CONFIG },
   "gayrimenkul-lightbrand-0029": { status: 200, config: GAYRIMENKUL_LIGHT_BRAND_CONFIG },
   "gayrimenkul-edgecases-0030": { status: 200, config: GAYRIMENKUL_EDGECASES_CONFIG },
+  "uretim-ihracat-gida-full-0051": { status: 200, config: URETIM_GIDA_FULL_CONFIG },
+  "uretim-ihracat-metal-20urun-0052": { status: 200, config: URETIM_METAL_20_CONFIG },
+  "uretim-ihracat-mobilya-minimal-0053": { status: 200, config: URETIM_MOBILYA_MINIMAL_CONFIG },
+  "uretim-ihracat-lightbrand-0054": { status: 200, config: URETIM_LIGHT_BRAND_CONFIG },
+  "uretim-ihracat-minimal-phone-0055": { status: 200, config: URETIM_MINIMAL_PHONE_ONLY_CONFIG },
+  "e-ticaret-full-0031": { status: 200, config: ETICARET_FULL_CONFIG },
+  "e-ticaret-partial-price-0032": { status: 200, config: ETICARET_PARTIAL_PRICE_CONFIG },
+  "e-ticaret-categories-only-0033": { status: 200, config: ETICARET_CATEGORIES_ONLY_CONFIG },
+  "e-ticaret-lightbrand-0034": { status: 200, config: ETICARET_LIGHT_BRAND_CONFIG },
+  "e-ticaret-edgecases-0035": { status: 200, config: ETICARET_EDGECASES_CONFIG },
+  "egitim-dil-okulu-0041": { status: 200, config: EGITIM_DIL_OKULU_CONFIG },
+  "egitim-muzik-minimal-0042": { status: 200, config: EGITIM_MUZIK_MINIMAL_CONFIG },
+  "egitim-dershane-20-kurs-0043": { status: 200, config: EGITIM_DERSHANE_20_KURS_CONFIG },
+  "egitim-acik-renk-0044": { status: 200, config: EGITIM_ACIK_RENK_CONFIG },
+  "egitim-surucu-kursu-0045": { status: 200, config: EGITIM_SURUCU_KURSU_CONFIG },
 };
 
 const server = http.createServer((req, res) => {

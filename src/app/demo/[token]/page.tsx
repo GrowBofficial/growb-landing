@@ -7,11 +7,15 @@ import { DemoErrorState } from "@/components/demo/demo-error-state";
 import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
 import { DisKlinigiTemplate } from "@/components/demo/dis-klinigi-template";
+import { ETicaretTemplate } from "@/components/demo/e-ticaret/e-ticaret-template";
+import { EgitimTemplate } from "@/components/demo/egitim/egitim-template";
 import { GayrimenkulTemplate } from "@/components/demo/gayrimenkul-template";
 import { SaglikTemplate } from "@/components/demo/saglik-template";
 import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
 import { YapiIsMakinesiTemplate } from "@/components/demo/yapi-is-makinesi-template";
 import { YolYardimTemplate } from "@/components/demo/yol-yardim-template";
+import { UretimIhracatTemplate } from "@/components/demo/uretim-ihracat/uretim-ihracat-template";
+import { resolveDemoLang } from "@/components/demo/uretim-ihracat/uretim-i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +25,7 @@ interface DemoPageProps {
   };
   searchParams?: {
     preview?: string | string[];
+    lang?: string | string[];
   };
 }
 
@@ -167,6 +172,48 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
             isPreview={preview}
           />
           <GayrimenkulTemplate config={demo.config} />
+        </>
+      );
+
+    case "e_ticaret":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <ETicaretTemplate config={demo.config} />
+        </>
+      );
+
+    case "uretim_ihracat":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <UretimIhracatTemplate
+            config={demo.config}
+            initialLang={resolveDemoLang(searchParams?.lang)}
+          />
+        </>
+      );
+
+    case "egitim":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <EgitimTemplate config={demo.config} />
         </>
       );
 
