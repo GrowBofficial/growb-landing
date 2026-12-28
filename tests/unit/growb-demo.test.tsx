@@ -22,6 +22,7 @@ import {
   PublicDemoPayloadSchema,
   type SaglikDemoConfig,
   type TasimacilikDemoConfig,
+  type YapiIsMakinesiDemoConfig,
   type YolYardimDemoConfig,
 } from "@/lib/growb-demo-types";
 import { fetchDemoByToken, getDemoApiConfig } from "@/lib/growb-demo-server";
@@ -31,6 +32,17 @@ import { SaglikTemplate } from "@/components/demo/saglik-template";
 import { selectSaglikHeroPhoto } from "@/components/demo/saglik/saglik-media";
 import { buildSaglikThemeTokens, SAGLIK_LINEN_BG } from "@/components/demo/saglik/saglik-theme";
 import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
+import { YapiIsMakinesiTemplate } from "@/components/demo/yapi-is-makinesi-template";
+import {
+  resolveYapiServiceItems,
+  selectYapiHeroPhoto,
+  selectYapiSpecialty,
+} from "@/components/demo/yapi-is-makinesi/yapi-media";
+import {
+  buildYapiThemeTokens,
+  YAPI_CONCRETE_BG,
+  YAPI_STONE_BG,
+} from "@/components/demo/yapi-is-makinesi/yapi-theme";
 import { YolYardimTemplate } from "@/components/demo/yol-yardim-template";
 import {
   buildYolYardimThemeTokens,
@@ -104,6 +116,27 @@ const validSaglikConfig: SaglikDemoConfig = {
   trustBadges: ["Randevulu Çalışma", "Sakin Görüşme Ortamı"],
   services: ["Ortopedik Rehabilitasyon", "Manuel Terapi", "Klinik Pilates"],
   people: [{ name: "İrem Karaca", title: "Fizyoterapist" }, { name: "Selin Yılmaz" }],
+};
+
+const validYapiConfig: YapiIsMakinesiDemoConfig = {
+  schemaVersion: 1,
+  sector: "yapi_is_makinesi",
+  businessName: "Anadolu İzolasyon ve Su Yalıtımı",
+  tagline: "Nevşehir’de teras, çatı ve temel su yalıtımı uygulamaları.",
+  city: "Nevşehir",
+  district: "Merkez",
+  phone: "0532 510 50 18",
+  whatsappPhone: "0532 510 50 18",
+  email: "kesif@anadoluizolasyon.com.tr",
+  address: "Yeni Sanayi Sitesi 7. Blok No: 24, Merkez / Nevşehir",
+  workingHours: "Pazartesi – Cumartesi · 08:00 – 19:00",
+  primaryColor: "#1F3A3D",
+  accentColor: "#C26D1F",
+  aboutText: "Yerinde inceleme sonrası açık uygulama planıyla çalışıyoruz.",
+  trustBadges: ["Yerinde İnceleme", "Teras & Çatı"],
+  services: ["Teras Su Yalıtımı", "Çatı İzolasyonu", "Temel Bohçalama"],
+  coverageAreas: ["Nevşehir Merkez", "Ürgüp", "Avanos"],
+  hasFreeSurvey: true,
 };
 
 const commonNewSectorFields = {
@@ -200,8 +233,8 @@ describe("GrowB Demo Types & Zod Validation (growb-demo-types)", () => {
       expect(hasDemoTemplate("yol_yardim")).toBe(true);
       expect(hasDemoTemplate("tasimacilik")).toBe(true);
       expect(hasDemoTemplate("saglik")).toBe(true);
+      expect(hasDemoTemplate("yapi_is_makinesi")).toBe(true);
       expect(hasDemoTemplate("dis_klinigi")).toBe(false);
-      expect(hasDemoTemplate("yapi_is_makinesi")).toBe(false);
       expect(hasDemoTemplate("gayrimenkul")).toBe(false);
       expect(hasDemoTemplate("e_ticaret")).toBe(false);
       expect(hasDemoTemplate("egitim")).toBe(false);
@@ -715,6 +748,119 @@ describe("Demo UI Components", () => {
     expect(selectSaglikHeroPhoto(["Manuel Terapi", "Beslenme Danışmanlığı"]).kind).toBe("general");
   });
 
+  it("YapiIsMakinesiTemplate su yalıtımı tam verisiyle arama öncelikli CTA, ücretsiz keşif ve bölgeleri render eder", () => {
+    const { container } = render(<YapiIsMakinesiTemplate config={validYapiConfig} />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Anadolu İzolasyon ve Su Yalıtımı" })
+    ).toBeTruthy();
+    expect(screen.getAllByText(/Ücretsiz Keşif/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Teras Su Yalıtımı").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Ürgüp")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Nerelerde çalışıyoruz/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /İş nasıl ilerler/i })).toBeTruthy();
+    expect(container.querySelector("#makineler")).toBeNull();
+
+    const telLinks = screen.getAllByRole("link", { name: /Hemen Ara|0532 510 50 18/i });
+    expect(telLinks.some((el) => el.getAttribute("href") === "tel:05325105018")).toBe(true);
+
+    const waLinks = screen.getAllByRole("link", { name: /WhatsApp/i });
+    expect(
+      waLinks.some((el) => el.getAttribute("href")?.startsWith("https://wa.me/905325105018"))
+    ).toBe(true);
+  });
+
+  it("YapiIsMakinesiTemplate az veriyle (makinesiz, ilçesiz, WhatsAppsız, hasFreeSurvey=false) ücretsiz keşif ve WhatsApp göstermez", () => {
+    const minimalYapi: YapiIsMakinesiDemoConfig = {
+      schemaVersion: 1,
+      sector: "yapi_is_makinesi",
+      businessName: "Yalın Hafriyat",
+      tagline: "Konya içi arsa temel kazısı ve saha hafriyat çalışmaları.",
+      city: "Konya",
+      phone: "0535 420 42 70",
+      primaryColor: "#57534E",
+      accentColor: "#B45309",
+      services: ["Temel Kazısı ve Hafriyat"],
+      coverageAreas: ["Konya Merkez", "Selçuklu"],
+      hasFreeSurvey: false,
+    };
+
+    const { container } = render(<YapiIsMakinesiTemplate config={minimalYapi} />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Yalın Hafriyat" })).toBeTruthy();
+    expect(screen.getAllByText("Temel Kazısı ve Hafriyat").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByRole("link", { name: /WhatsApp/i })).toBeNull();
+    expect(container.textContent).not.toMatch(/WhatsApp/i);
+    expect(container.textContent).not.toMatch(/ücretsiz/i);
+    expect(container.querySelector("#makineler")).toBeNull();
+    expect(container.querySelector("#hakkimizda")).toBeNull();
+
+    const telLinks = screen.getAllByRole("link", { name: /Hemen Ara/i });
+    expect(telLinks.some((el) => el.getAttribute("href") === "tel:05354204270")).toBe(true);
+  });
+
+  it("YapiIsMakinesiTemplate aynı listedeki iki hizmete asla aynı açıklamayı vermez ve 20 öğelik listeleri katlar", () => {
+    const twentyServices = [
+      "Teras Su Yalıtımı",
+      "Balkon Su Yalıtımı",
+      "Parapet Su Yalıtımı",
+      ...Array.from({ length: 17 }, (_, i) => `Özel Saha İşi ${i + 1}`),
+    ];
+    const twentyMachines = Array.from({ length: 20 }, (_, i) => `İş Makinesi ${i + 1}`);
+    const twentyAreas = Array.from({ length: 20 }, (_, i) => `Çalışma Bölgesi ${i + 1}`);
+
+    const resolved = resolveYapiServiceItems(twentyServices);
+    const nonEmptyDescriptions = resolved
+      .map((item) => item.description)
+      .filter((d): d is string => Boolean(d));
+    expect(new Set(nonEmptyDescriptions).size).toBe(nonEmptyDescriptions.length);
+    // Teras gets the description; Balkon and Parapet share the same category so they show title alone
+    expect(resolved[0]?.description).toBeTruthy();
+    expect(resolved[1]?.description).toBeUndefined();
+    expect(resolved[2]?.description).toBeUndefined();
+    expect(resolved[3]?.description).toBeUndefined();
+
+    const { container } = render(
+      <YapiIsMakinesiTemplate
+        config={{
+          ...validYapiConfig,
+          phone: "javascript:alert(1)",
+          whatsappPhone: "bad",
+          email: "not-an-email",
+          services: twentyServices,
+          machines: twentyMachines,
+          coverageAreas: twentyAreas,
+          hasFreeSurvey: false,
+        }}
+      />
+    );
+
+    expect(screen.getByText("Diğer hizmetler (12)")).toBeTruthy();
+    expect(screen.getByText("Diğer makineler (10)")).toBeTruthy();
+    expect(screen.getByText("Diğer çalışma bölgeleri (10)")).toBeTruthy();
+    expect(container.querySelectorAll('a:not([href^="#"])')).toHaveLength(0);
+  });
+
+  it("selectYapiSpecialty ve selectYapiHeroPhoto üç alt sektörü ve nötr seçimi doğru ayırır", () => {
+    expect(selectYapiSpecialty(["Teras Su Yalıtımı", "Çatı İzolasyonu"])).toBe("waterproofing");
+    expect(selectYapiHeroPhoto(["Teras Su Yalıtımı"]).kind).toBe("waterproofing");
+
+    expect(
+      selectYapiSpecialty(["Temel Kazısı", "Arazi Tesviye", "Moloz Alımı"], ["Ekskavatör"])
+    ).toBe("excavation");
+    expect(selectYapiHeroPhoto(["Temel Kazısı", "Hafriyat"]).kind).toBe("excavation");
+
+    expect(
+      selectYapiSpecialty(["Ekskavatör Kiralama", "Beko Loder Kiralama"], ["22 Ton Ekskavatör"])
+    ).toBe("machine_rental");
+    expect(selectYapiHeroPhoto(["İş Makinesi Kiralama"], ["Kepçe"]).kind).toBe("machine_rental");
+
+    // Mixed or unmatched falls back to neutral general
+    expect(selectYapiSpecialty(["Teras Su Yalıtımı", "Temel Kazısı"])).toBe("general");
+    expect(selectYapiSpecialty(["Genel Şantiye Uygulaması"])).toBe("general");
+    expect(selectYapiHeroPhoto(["Genel Şantiye Uygulaması"]).kind).toBe("general");
+  });
+
   it("TasimacilikTemplate sigorta/asansör/paketleme vurguları, hikaye, güzergâhlar ve filoyu render eder", () => {
     render(<TasimacilikTemplate config={validTasimacilikConfig} />);
 
@@ -880,6 +1026,21 @@ describe("Demo Theme Adaptive Contrast Engine (demo-theme)", () => {
         4.5
       );
       expect(getContrastRatio(sgTokens.footerCtaBg, sgTokens.footer)).toBeGreaterThanOrEqual(3);
+
+      const ymTokens = buildYapiThemeTokens(primary, accent);
+      expect(getContrastRatio(ymTokens.ctaBg, ymTokens.ctaFg)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(ymTokens.ctaBorder, ymTokens.heroBg)).toBeGreaterThanOrEqual(3);
+      expect(getContrastRatio(ymTokens.primaryInk, YAPI_CONCRETE_BG)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(ymTokens.primaryInk, YAPI_STONE_BG)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(ymTokens.primaryInk, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(ymTokens.footer, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(8.5);
+      expect(getContrastRatio(ymTokens.footerAccent, ymTokens.footer)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(ymTokens.footerCtaBg, ymTokens.footerCtaFg)).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(getContrastRatio(ymTokens.footerCtaBg, ymTokens.footer)).toBeGreaterThanOrEqual(3);
+      expect(getContrastRatio(ymTokens.surveyBg, ymTokens.surveyFg)).toBeGreaterThanOrEqual(7);
+      expect(getContrastRatio(ymTokens.surveyDot, ymTokens.surveyBg)).toBeGreaterThanOrEqual(4.5);
     }
   });
 });
