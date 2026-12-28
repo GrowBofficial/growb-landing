@@ -1,7 +1,24 @@
 import { z } from "zod";
 
-export const DEMO_SECTORS = ["yol_yardim", "tasimacilik"] as const;
+export const DEMO_SECTORS = [
+  "yol_yardim",
+  "tasimacilik",
+  "saglik",
+  "yapi_is_makinesi",
+  "dis_klinigi",
+  "gayrimenkul",
+  "e_ticaret",
+  "egitim",
+  "uretim_ihracat",
+] as const;
 export type DemoSector = (typeof DEMO_SECTORS)[number];
+
+export const IMPLEMENTED_DEMO_SECTORS = ["yol_yardim", "tasimacilik", "saglik"] as const;
+export type ImplementedDemoSector = (typeof IMPLEMENTED_DEMO_SECTORS)[number];
+
+export function hasDemoTemplate(sector: DemoSector): sector is ImplementedDemoSector {
+  return (IMPLEMENTED_DEMO_SECTORS as readonly string[]).includes(sector);
+}
 
 export const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
 export const DEMO_TOKEN_REGEX = /^[A-Za-z0-9_-]{16,64}$/;
@@ -20,6 +37,30 @@ const requiredTrimmedString = (maxLength: number) => z.string().trim().min(1).ma
 
 const stringListSchema = (maxItems: number, maxItemLength = 120) =>
   z.array(z.string().trim().min(1).max(maxItemLength)).max(maxItems);
+
+const requiredStringListSchema = (maxItems: number, maxItemLength = 120) =>
+  z.array(z.string().trim().min(1).max(maxItemLength)).min(1).max(maxItems);
+
+export const DemoPersonSchema = z.object({
+  name: requiredTrimmedString(120),
+  title: optionalTrimmedString(120),
+});
+
+export const DemoListingSchema = z.object({
+  title: requiredTrimmedString(160),
+  detail: optionalTrimmedString(400),
+  price: optionalTrimmedString(80),
+});
+
+export const DemoProductItemSchema = z.object({
+  name: requiredTrimmedString(160),
+  detail: optionalTrimmedString(400),
+  price: optionalTrimmedString(80),
+});
+
+export type DemoPerson = z.infer<typeof DemoPersonSchema>;
+export type DemoListing = z.infer<typeof DemoListingSchema>;
+export type DemoProductItem = z.infer<typeof DemoProductItemSchema>;
 
 const HexColorSchema = z
   .string()
@@ -64,13 +105,88 @@ export const TasimacilikDemoConfigSchema = z.object({
   fleetSummary: optionalTrimmedString(600),
 });
 
+export const SaglikDemoConfigSchema = z.object({
+  ...DemoCommonConfigShape,
+  sector: z.literal("saglik"),
+  services: requiredStringListSchema(20, 120),
+  people: z.array(DemoPersonSchema).max(8).optional(),
+});
+
+export const YapiIsMakinesiDemoConfigSchema = z.object({
+  ...DemoCommonConfigShape,
+  sector: z.literal("yapi_is_makinesi"),
+  services: requiredStringListSchema(20, 120),
+  machines: stringListSchema(20, 120).optional(),
+  coverageAreas: requiredStringListSchema(20, 100),
+  hasFreeSurvey: z.boolean(),
+});
+
+export const DisKlinigiDemoConfigSchema = z.object({
+  ...DemoCommonConfigShape,
+  sector: z.literal("dis_klinigi"),
+  services: requiredStringListSchema(20, 120),
+  people: z.array(DemoPersonSchema).max(8).optional(),
+});
+
+export const GayrimenkulDemoConfigSchema = z.object({
+  ...DemoCommonConfigShape,
+  sector: z.literal("gayrimenkul"),
+  services: requiredStringListSchema(20, 120),
+  coverageAreas: requiredStringListSchema(20, 100),
+  listings: z.array(DemoListingSchema).max(8).optional(),
+});
+
+export const ETicaretDemoConfigSchema = z.object({
+  ...DemoCommonConfigShape,
+  sector: z.literal("e_ticaret"),
+  categories: requiredStringListSchema(20, 120),
+  products: z.array(DemoProductItemSchema).max(8).optional(),
+  deliveryInfo: optionalTrimmedString(400),
+});
+
+export const EgitimDemoConfigSchema = z.object({
+  ...DemoCommonConfigShape,
+  sector: z.literal("egitim"),
+  courses: requiredStringListSchema(20, 120),
+  ageGroups: stringListSchema(20, 100).optional(),
+  lessonFormats: stringListSchema(20, 100).optional(),
+  people: z.array(DemoPersonSchema).max(8).optional(),
+  hasTrialLesson: z.boolean(),
+});
+
+export const UretimIhracatDemoConfigSchema = z.object({
+  ...DemoCommonConfigShape,
+  sector: z.literal("uretim_ihracat"),
+  products: requiredStringListSchema(20, 120),
+  capabilities: stringListSchema(20, 120).optional(),
+  certificates: stringListSchema(20, 120).optional(),
+  exportCountries: stringListSchema(20, 100).optional(),
+  capacitySummary: optionalTrimmedString(600),
+  taglineEn: optionalTrimmedString(240),
+  aboutTextEn: optionalTrimmedString(1500),
+});
+
 export const DemoSiteConfigSchema = z.discriminatedUnion("sector", [
   YolYardimDemoConfigSchema,
   TasimacilikDemoConfigSchema,
+  SaglikDemoConfigSchema,
+  YapiIsMakinesiDemoConfigSchema,
+  DisKlinigiDemoConfigSchema,
+  GayrimenkulDemoConfigSchema,
+  ETicaretDemoConfigSchema,
+  EgitimDemoConfigSchema,
+  UretimIhracatDemoConfigSchema,
 ]);
 
 export type YolYardimDemoConfig = z.infer<typeof YolYardimDemoConfigSchema>;
 export type TasimacilikDemoConfig = z.infer<typeof TasimacilikDemoConfigSchema>;
+export type SaglikDemoConfig = z.infer<typeof SaglikDemoConfigSchema>;
+export type YapiIsMakinesiDemoConfig = z.infer<typeof YapiIsMakinesiDemoConfigSchema>;
+export type DisKlinigiDemoConfig = z.infer<typeof DisKlinigiDemoConfigSchema>;
+export type GayrimenkulDemoConfig = z.infer<typeof GayrimenkulDemoConfigSchema>;
+export type ETicaretDemoConfig = z.infer<typeof ETicaretDemoConfigSchema>;
+export type EgitimDemoConfig = z.infer<typeof EgitimDemoConfigSchema>;
+export type UretimIhracatDemoConfig = z.infer<typeof UretimIhracatDemoConfigSchema>;
 export type DemoSiteConfig = z.infer<typeof DemoSiteConfigSchema>;
 
 export const PublicDemoPayloadSchema = z
@@ -244,6 +360,13 @@ export function getBusinessInitials(businessName: string): string {
 export const DEMO_SECTOR_LABELS_TR: Record<DemoSector, string> = {
   yol_yardim: "Yol Yardım & Çekici",
   tasimacilik: "Taşımacılık & Nakliyat",
+  saglik: "Sağlık & Klinik",
+  yapi_is_makinesi: "Yapı & İş Makinesi",
+  dis_klinigi: "Diş Kliniği",
+  gayrimenkul: "Gayrimenkul & Emlak",
+  e_ticaret: "E-Ticaret",
+  egitim: "Eğitim & Kurs",
+  uretim_ihracat: "Üretim & İhracat",
 };
 
 export function getDemoSectorLabelTr(sector: DemoSector): string {
