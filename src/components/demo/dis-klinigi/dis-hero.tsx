@@ -85,14 +85,14 @@ export function DisHero({ config, location, heroPhoto, actions }: DisHeroProps) 
               href="#ani-dis-agrisi"
               className="inline-flex items-center gap-1.5 font-semibold text-[#3f525d] underline-offset-4 hover:text-[var(--demo-ink)] hover:underline"
             >
-              <span>Ani diş ağrınız mı var? Randevuya kadar öneriler</span>
+              <span>Ani diş ağrısında randevuya kadar öneriler</span>
               <ArrowRight size={15} aria-hidden="true" className="shrink-0" />
             </a>
           </div>
         </div>
 
         <div className={`${styles.heroVisual} relative`}>
-          <div className={styles.heroPhotoFrame}>
+          <div className={`${styles.heroPhotoFrame} ring-1 ring-[var(--dk-glaze-border)]`}>
             <Image
               src={heroPhoto.src}
               alt={heroPhoto.alt}
@@ -102,20 +102,6 @@ export function DisHero({ config, location, heroPhoto, actions }: DisHeroProps) 
               className="object-cover"
             />
           </div>
-
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 180 28"
-            fill="none"
-            className="pointer-events-none mx-auto mt-3 hidden h-5 w-32 text-[var(--dk-lively)] opacity-80 lg:block"
-          >
-            <path
-              d="M12 6 C54 24, 126 24, 168 6"
-              stroke="currentColor"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-            />
-          </svg>
         </div>
       </div>
 

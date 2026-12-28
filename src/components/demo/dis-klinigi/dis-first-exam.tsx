@@ -49,7 +49,7 @@ export function DisFirstExam({
   surface?: "white" | "porcelain";
 }) {
   const steps = buildExamSteps(hasWhatsapp);
-  const calmCardSurface = surface === "white" ? "bg-[var(--dk-band)]" : "bg-white";
+  const calmCardSurface = surface === "white" ? "bg-[var(--dk-glaze)]" : "bg-white";
 
   return (
     <section

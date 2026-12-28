@@ -43,8 +43,8 @@ export function buildDisThemeTokens(primaryColor: string, accentColor: string): 
   const rawPrimary = normalizeHexColor(primaryColor, DEFAULT_PRIMARY);
   const rawAccent = normalizeHexColor(accentColor, DEFAULT_ACCENT);
 
-  const bandTint = mixHex(DIS_PORCELAIN_BG, rawPrimary, 0.045);
-  const glazeBg = mixHex(DEMO_TEXT_WHITE, rawPrimary, 0.085);
+  const bandTint = mixHex(DIS_PORCELAIN_BG, rawPrimary, 0.028);
+  const glazeBg = mixHex(DEMO_TEXT_WHITE, rawPrimary, 0.08);
   const darkerLightSurface =
     getRelativeLuminance(glazeBg) < getRelativeLuminance(bandTint) ? glazeBg : bandTint;
 
@@ -53,10 +53,17 @@ export function buildDisThemeTokens(primaryColor: string, accentColor: string): 
   const livelyDot = ensureContrastAgainst(rawPrimary, darkerLightSurface, 3.2);
   const accent = ensureContrastAgainst(rawAccent, darkerLightSurface, 3.2);
 
-  // Keep light lively brand colors (e.g. sky, mint, sunlit yellow) directly on buttons
-  // with crisp dark ink; only fall back to primaryInk when primary is near-pure-white.
+  // For medium-to-dark lively brand colors (e.g. dental teal/sky blue), ensure crisp pure-white
+  // CTA text (>= 4.6:1) rather than heavy dark text on mid-tone fills. For truly light brand colors
+  // (e.g. sunlit yellow or pastel sky), preserve the bright brand color with crisp dark ink;
+  // only fall back to primaryInk when primary is near-pure-white.
   const primaryLum = getRelativeLuminance(rawPrimary);
-  const ctaBg = primaryLum > 0.9 ? primaryInk : rawPrimary;
+  const ctaBg =
+    primaryLum > 0.9
+      ? primaryInk
+      : primaryLum <= 0.35
+        ? ensureContrastAgainst(rawPrimary, DEMO_TEXT_WHITE, 4.6)
+        : rawPrimary;
   const ctaFg = getReadableForeground(ctaBg);
   const ctaBorder = getContrastRatio(ctaBg, DEMO_TEXT_WHITE) >= 3 ? ctaBg : primaryInk;
   const secondaryBorder = mixHex(primaryInk, DEMO_TEXT_WHITE, 0.56);

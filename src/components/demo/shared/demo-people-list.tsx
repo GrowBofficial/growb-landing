@@ -10,6 +10,13 @@ export interface DemoPeopleListProps {
   gridClassName?: string;
 }
 
+const PERSON_TITLE_PREFIX_REGEX = /^(?:(?:prof|doç|yrd|uzm|op|dr|dt|fzt|dyt|psk)\.?\s+)+/i;
+
+function getPersonInitials(name: string): string {
+  const withoutPrefix = name.trim().replace(PERSON_TITLE_PREFIX_REGEX, "").trim();
+  return getBusinessInitials(withoutPrefix || name);
+}
+
 /**
  * Adaptive, truthful list of clinic/team people (1 to 8 entries).
  * Renders only the provided name and optional title — never invents credentials.
@@ -38,7 +45,7 @@ export function DemoPeopleList({
       {people.map((person, index) => (
         <li key={`${person.name}-${index}`} className={cardClassName}>
           <span aria-hidden="true" className={avatarClassName}>
-            {getBusinessInitials(person.name)}
+            {getPersonInitials(person.name)}
           </span>
           <div className="min-w-0">
             <h3 className={nameClassName}>{person.name}</h3>
