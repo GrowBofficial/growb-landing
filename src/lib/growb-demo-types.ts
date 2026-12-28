@@ -13,7 +13,12 @@ export const DEMO_SECTORS = [
 ] as const;
 export type DemoSector = (typeof DEMO_SECTORS)[number];
 
-export const IMPLEMENTED_DEMO_SECTORS = ["yol_yardim", "tasimacilik", "saglik"] as const;
+export const IMPLEMENTED_DEMO_SECTORS = [
+  "yol_yardim",
+  "tasimacilik",
+  "saglik",
+  "yapi_is_makinesi",
+] as const;
 export type ImplementedDemoSector = (typeof IMPLEMENTED_DEMO_SECTORS)[number];
 
 export function hasDemoTemplate(sector: DemoSector): sector is ImplementedDemoSector {

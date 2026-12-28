@@ -8,6 +8,7 @@ import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
 import { SaglikTemplate } from "@/components/demo/saglik-template";
 import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
+import { YapiIsMakinesiTemplate } from "@/components/demo/yapi-is-makinesi-template";
 import { YolYardimTemplate } from "@/components/demo/yol-yardim-template";
 
 export const dynamic = "force-dynamic";
@@ -125,6 +126,19 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
             isPreview={preview}
           />
           <SaglikTemplate config={demo.config} />
+        </>
+      );
+
+    case "yapi_is_makinesi":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <YapiIsMakinesiTemplate config={demo.config} />
         </>
       );
 
