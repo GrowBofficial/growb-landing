@@ -35,11 +35,11 @@ export function DemoSiteHeader({
         </span>
       </div>
       {(navItems.length > 0 || action) && (
-        <div className="hidden shrink-0 items-center gap-6 md:flex lg:gap-8">
+        <div className="hidden shrink-0 items-center gap-4 md:flex lg:gap-7">
           {navItems.length > 0 && (
             <nav
               aria-label="Ana gezinme"
-              className={`flex shrink-0 gap-6 text-[15px] font-medium lg:gap-7 ${
+              className={`flex shrink-0 gap-4 text-[14px] font-medium lg:gap-7 lg:text-[15px] ${
                 isDark ? "text-white/85" : ""
               }`}
             >
@@ -47,7 +47,7 @@ export function DemoSiteHeader({
                 <a
                   key={href}
                   href={href}
-                  className={`py-3 decoration-2 underline-offset-8 hover:underline ${
+                  className={`whitespace-nowrap py-3 decoration-2 underline-offset-8 hover:underline ${
                     isDark ? "hover:text-white" : ""
                   }`}
                 >
