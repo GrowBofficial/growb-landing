@@ -819,16 +819,15 @@ const DIS_KLINIGI_LIGHT_BRAND_CONFIG = {
   ],
 };
 
-const URETIM_IHRACAT_UNIMPLEMENTED_CONFIG = {
+const UNKNOWN_SECTOR_UNIMPLEMENTED_CONFIG = {
   schemaVersion: 1,
-  sector: "uretim_ihracat",
-  businessName: "Örnek Endüstriyel Üretim A.Ş.",
-  tagline: "Henüz şablonu eklenmemiş sektör doğrulama örneği.",
+  sector: "bilinmeyen_sektor_ornek",
+  businessName: "Örnek Bilinmeyen Sektör A.Ş.",
+  tagline: "Sistemde tanımlı olmayan sektör doğrulama örneği.",
   city: "Nevşehir",
   phone: "0532 000 00 00",
   primaryColor: "#0F766E",
   accentColor: "#D97706",
-  products: ["Paslanmaz Proses Tankı"],
 };
 
 const GAYRIMENKUL_KONUT_CONFIG = {
@@ -1084,6 +1083,220 @@ const GAYRIMENKUL_EDGECASES_CONFIG = {
   ],
 };
 
+const URETIM_GIDA_FULL_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName: "İç Anadolu Doğal Gıda ve Tarım Ürünleri A.Ş.",
+  tagline:
+    "Gaziantep çıkışlı kuruyemiş, soğuk sıkım bitkisel yağ ve paketli bakliyat gruplarında toptan üretim ve ihracat tedariği.",
+  taglineEn:
+    "Wholesale food processing and export supply of Anatolian nuts, cold-pressed oils, and packed pulses from Gaziantep.",
+  city: "Gaziantep",
+  district: "Şehitkamil",
+  phone: "0342 360 40 50",
+  whatsappPhone: "0532 460 40 50",
+  email: "export@icanadoludogalgida-ornek.com.tr",
+  address: "4. Organize Sanayi Bölgesi 83412 Nolu Cadde No: 14, Şehitkamil / Gaziantep",
+  workingHours: "Pazartesi – Cuma · 08:30 – 18:00 (GMT+3)",
+  primaryColor: "#1B4332",
+  accentColor: "#0F766E",
+  aboutText:
+    "İç Anadolu Doğal Gıda olarak Gaziantep tesisimizde seçme, kavurma, eleme ve ihracata uygun ambalajlama süreçlerini tek çatı altında yürütüyoruz.\nDökme çuval, vakumlu endüstriyel ambalaj ve perakende paket seçenekleriyle yurt içi ve yurt dışı toptan alıcılara düzenli sevkiyat sağlıyoruz.",
+  aboutTextEn:
+    "At İç Anadolu Doğal Gıda, we handle sorting, roasting, grading, and export-ready packaging under one roof at our Gaziantep facility.\nWe supply bulk sacks, vacuum-sealed industrial packs, and retail-ready formats for wholesale buyers in Europe, the Gulf, and Asia.",
+  trustBadges: [
+    "İhracat Ambalaj ve Etiket Desteği",
+    "Özel Markalı (Private Label) Dolum",
+    "Parti Bazlı İzlenebilirlik",
+  ],
+  capacitySummary: "Aylık 420 ton işleme, eleme ve vakumlu ambalajlama kapasitesi.",
+  products: [
+    "Kavrulmuş Antep Fıstığı (Dökme & Vakumlu)",
+    "Natürel Sızma Zeytinyağı (Teneke & Cam Şişe)",
+    "Kırmızı Mercimek ve İri Pilavlık Bulgur",
+    "Doğal Çiğ İç Fındık (11–13 mm Kalibre)",
+    "Kuru Kayısı ve Güneş Kurusu İncir",
+    "Susam Tahini ve Üzüm Pekmezi (Endüstriyel Kova)",
+  ],
+  capabilities: [
+    "Optik Renk ve Boyut Ayıklama",
+    "Azot Gazlı Vakumlu Ambalajlama",
+    "Özel Markalı (Private Label) Paketleme",
+    "Sıcak Hava Kontrollü Kavurma Hattı",
+    "Euro Palet ve Konteyner Yükleme Planlaması",
+    "Çok Dilli İhracat Etiket Hazırlığı",
+  ],
+  certificates: ["ISO 22000", "BRCGS Food Safety", "HACCP", "Helal Gıda Belgesi"],
+  exportCountries: [
+    "Almanya",
+    "Hollanda",
+    "Birleşik Krallık",
+    "Fransa",
+    "Belçika",
+    "Birleşik Arap Emirlikleri",
+    "Suudi Arabistan",
+    "Katar",
+    "Japonya",
+    "Körfez Serbest Bölge",
+  ],
+};
+
+const URETIM_METAL_20_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName:
+    "Marmara Hassas CNC Talaşlı İmalat, Paslanmaz Bağlantı Elemanları ve Endüstriyel Makine Parçaları San. Tic. A.Ş.",
+  tagline:
+    "Teknik resme göre CNC torna, 5 eksen freze ve paslanmaz çelik makine bileşenleri seri imalatı.",
+  taglineEn:
+    "Drawing-based CNC turning, 5-axis milling, and stainless steel industrial components for European and global OEM buyers.",
+  city: "Bursa",
+  district: "Nilüfer",
+  phone: "+90 224 411 28 60",
+  whatsappPhone: "+90 533 411 28 60",
+  email: "rfq@marmarahassascnc-ornek.com.tr",
+  address: "Nilüfer Organize Sanayi Bölgesi (NOSAB) 114. Sokak No: 22, Nilüfer / Bursa",
+  workingHours: "Pazartesi – Cumartesi · 08:00 – 18:30",
+  primaryColor: "#111827",
+  accentColor: "#2563EB",
+  aboutText:
+    "Bursa NOSAB üretim tesisimizde otomotiv yan sanayi, tarım makineleri ve proses ekipmanları için teknik çizime uygun seri parça imalatı gerçekleştiriyoruz.",
+  aboutTextEn:
+    "From our Bursa NOSAB plant, we machine serial metal components to technical drawings for industrial machinery, hydraulics, and process equipment manufacturers.",
+  capacitySummary: "18 CNC tezgâh ile aylık 65.000+ hassas işlenmiş parça üretim kapasitesi.",
+  products: [
+    "Paslanmaz Çelik Hidrolik Flanş (AISI 316L)",
+    "CNC Torna Tahrik Mili ve Burç Grubu",
+    "Alüminyum 6082-T6 Gövde Bloğu",
+    "Yüksek Basınçlı Vana Gövdesi",
+    "Hassas Dişli Kutusu Kapağı",
+    "Endüstriyel Konveyör Rulo Mili",
+    "Özel Ölçü Somun ve Saplama Seti",
+    "Pnömatik Silindir Uç Kapağı",
+    "Lazer Kesim Çelik Şasi Braketi",
+    "Kaynaklı Paslanmaz Manifold Grubu",
+    "Tarım Makinesi Şaft Kavrama Parçası",
+    "Pompa Çarkı ve Sızdırmazlık Halkası",
+    "Isıl İşlemli Pim ve Yataklama Burcu",
+    "Alüminyum Soğutucu Kanat Bloğu",
+    "Paslanmaz Gıda Hattı Kelepçesi",
+    "Özel Bağlantı Plakası ve Konsol",
+    "Boru Büküm ve Flanşlı Dirsek Grubu",
+    "Ağır Hizmet Menteşe ve Kilit Gövdesi",
+    "Otomasyon Robot Tutucu Adaptörü",
+    "Modüler Makine Ayak ve Tesviye Takımı",
+  ],
+  capabilities: [
+    "5 Eksen CNC Dik İşleme",
+    "Kayar Otomat Seri Tornalama",
+    "CMM 3 Boyutlu Ölçüm Kontrolü",
+    "Fiber Lazer Sac Kesim",
+    "TIG ve Robotik MIG Kaynak",
+    "CNC Abkant Büküm",
+    "Eloksal ve Çinko Kaplama Organizasyonu",
+    "İndüksiyon ve Vakum Isıl İşlem",
+    "Ultrasonik Parça Yıkama",
+    "İhracat Sandıklama ve VCI Koruma",
+    "Teknik Resim Üretilebilirlik İncelemesi",
+    "Prototip ve Küçük Parti Üretimi",
+    "Seri Üretim ve Barkodlu Paketleme",
+    "Malzeme Sertifikası (EN 10204 3.1) Takibi",
+  ],
+  certificates: ["ISO 9001", "ISO 3834-2", "EN 1090", "CE"],
+  exportCountries: [
+    "Almanya",
+    "İtalya",
+    "Fransa",
+    "Hollanda",
+    "Avusturya",
+    "İsviçre",
+    "Polonya",
+    "İspanya",
+    "Belçika",
+    "Çekya",
+    "İsveç",
+    "Danimarka",
+    "Norveç",
+    "Birleşik Krallık",
+    "Romanya",
+    "Macaristan",
+    "ABD",
+    "Kanada",
+    "Birleşik Arap Emirlikleri",
+    "Suudi Arabistan",
+  ],
+};
+
+const URETIM_MOBILYA_MINIMAL_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName: "İnegöl Çınar Ahşap Mobilya Atölyesi",
+  tagline: "Masif meşe ve kayın yemek masası, sandalye ve otel mobilyaları seri üretimi.",
+  city: "Bursa",
+  phone: "0224 715 30 40",
+  email: "siparis@cinarahsap-ornek.com.tr",
+  primaryColor: "#334155",
+  accentColor: "#64748B",
+  aboutText:
+    "İnegöl’de masif ahşap yemek odası ve proje bazlı otel-restoran mobilyaları üretiyoruz.",
+  products: [
+    "Masif Meşe Yemek Masası Serisi",
+    "Kumaş Döşemeli Kayın Sandalye",
+    "Proje Bazlı Otel Oda Başlığı ve Komodin",
+  ],
+};
+
+const URETIM_LIGHT_BRAND_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName: "Ege Dokuma Ev Tekstili ve Kumaş İhracat Ltd. Şti.",
+  tagline:
+    "Denizli’de pamuklu havlu, bornoz ve otel tekstili gruplarında doğrudan fabrika üretimi.",
+  taglineEn:
+    "Direct mill production of combed cotton towels, bathrobes, and hospitality linens in Denizli.",
+  city: "Denizli",
+  district: "Honaz",
+  phone: "0258 269 20 20",
+  whatsappPhone: "0535 269 20 20",
+  email: "sales@egedokuma-ornek.com.tr",
+  address: "Denizli Organize Sanayi Bölgesi 2. Kısım Turan Bahadır Cad. No: 8, Honaz / Denizli",
+  workingHours: "Pazartesi – Cuma · 08:30 – 18:00",
+  primaryColor: "#FEF08A",
+  accentColor: "#BAE6FD",
+  aboutText:
+    "Denizli Honaz’daki dokuma ve konfeksiyon hattımızda Avrupa otel zincirleri ve ev tekstili markaları için yüksek gramajlı pamuklu ürünler üretiyoruz.",
+  aboutTextEn:
+    "At our weaving and cut-and-sew facility in Honaz, Denizli, we manufacture heavyweight cotton towels and linens for European hospitality groups and retail brands.",
+  capacitySummary: "Aylık 90 ton havlu dokuma ve 45.000 adet konfeksiyon dikim kapasitesi.",
+  products: [
+    "Penye Pamuk Otel Havlusu (550–650 GSM)",
+    "Şal Yaka ve Kapüşonlu Pamuklu Bornoz",
+    "Saten Dokuma Nevresim ve Yastık Kılıfı",
+    "Organik Pamuk Peştemal ve Plaj Havlusu",
+    "Jakarlı El ve Banyo Havlu Seti",
+  ],
+  capabilities: [
+    "Jakar ve Armürlü Havlu Dokuma",
+    "Reaktif Boya ve Yıkama Terbiyesi",
+    "Nakış, Etiket ve Özel Kutu Paketleme",
+    "Otel Grubu Özel Gramaj Üretimi",
+  ],
+  certificates: ["OEKO-TEX Standard 100", "GOTS", "BSCI"],
+  exportCountries: ["Almanya", "Birleşik Krallık", "Fransa", "Hollanda", "İspanya", "İsveç", "ABD"],
+};
+
+const URETIM_MINIMAL_PHONE_ONLY_CONFIG = {
+  schemaVersion: 1,
+  sector: "uretim_ihracat",
+  businessName: "Yalın Ambalaj Kutu Üretim",
+  tagline: "Oluklu mukavva ihracat kolisi ve özel kesim ambalaj üretimi.",
+  city: "Konya",
+  phone: "0332 239 42 10",
+  primaryColor: "#1E3A5F",
+  accentColor: "#0F766E",
+  products: ["Çift Oluklu İhracat Kolisi"],
+};
+
 const DEMO_FIXTURES = {
   "tasimacilik-full-sample-0001": { status: 200, config: FULL_CONFIG },
   "tasimacilik-minimal-0002": { status: 200, config: MINIMAL_CONFIG },
@@ -1100,7 +1313,7 @@ const DEMO_FIXTURES = {
   "saglik-minimal-0013": { status: 200, config: SAGLIK_MINIMAL_CONFIG },
   "saglik-lightbrand-0014": { status: 200, config: SAGLIK_LIGHT_BRAND_CONFIG },
   "saglik-edgecases-0015": { status: 200, config: SAGLIK_EDGECASES_CONFIG },
-  "uretim-ihracat-unimplemented-0016": { status: 200, config: URETIM_IHRACAT_UNIMPLEMENTED_CONFIG },
+  "bilinmeyen-sektor-unimplemented-0016": { status: 200, config: UNKNOWN_SECTOR_UNIMPLEMENTED_CONFIG },
   "yapi-su-yalitimi-0017": { status: 200, config: YAPI_SU_YALITIMI_CONFIG },
   "yapi-makine-kiralama-0018": { status: 200, config: YAPI_MAKINE_KIRALAMA_CONFIG },
   "yapi-hafriyat-minimal-0019": { status: 200, config: YAPI_HAFRIYAT_MINIMAL_CONFIG },
@@ -1115,6 +1328,11 @@ const DEMO_FIXTURES = {
   "gayrimenkul-minimal-0028": { status: 200, config: GAYRIMENKUL_MINIMAL_CONFIG },
   "gayrimenkul-lightbrand-0029": { status: 200, config: GAYRIMENKUL_LIGHT_BRAND_CONFIG },
   "gayrimenkul-edgecases-0030": { status: 200, config: GAYRIMENKUL_EDGECASES_CONFIG },
+  "uretim-ihracat-gida-full-0051": { status: 200, config: URETIM_GIDA_FULL_CONFIG },
+  "uretim-ihracat-metal-20urun-0052": { status: 200, config: URETIM_METAL_20_CONFIG },
+  "uretim-ihracat-mobilya-minimal-0053": { status: 200, config: URETIM_MOBILYA_MINIMAL_CONFIG },
+  "uretim-ihracat-lightbrand-0054": { status: 200, config: URETIM_LIGHT_BRAND_CONFIG },
+  "uretim-ihracat-minimal-phone-0055": { status: 200, config: URETIM_MINIMAL_PHONE_ONLY_CONFIG },
 };
 
 const server = http.createServer((req, res) => {
