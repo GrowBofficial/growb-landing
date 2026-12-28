@@ -12,18 +12,24 @@ import {
   buildSafeHttpsUrl,
   buildTelHref,
   buildWhatsAppHref,
+  DEMO_SECTORS,
   DemoSiteConfigSchema,
   formatRemainingTimeTr,
   getBusinessInitials,
   getContrastTextColor,
+  hasDemoTemplate,
   isValidDemoToken,
   PublicDemoPayloadSchema,
+  type SaglikDemoConfig,
   type TasimacilikDemoConfig,
   type YolYardimDemoConfig,
 } from "@/lib/growb-demo-types";
 import { fetchDemoByToken, getDemoApiConfig } from "@/lib/growb-demo-server";
 import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
+import { SaglikTemplate } from "@/components/demo/saglik-template";
+import { selectSaglikHeroPhoto } from "@/components/demo/saglik/saglik-media";
+import { buildSaglikThemeTokens, SAGLIK_LINEN_BG } from "@/components/demo/saglik/saglik-theme";
 import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
 import { YolYardimTemplate } from "@/components/demo/yol-yardim-template";
 import {
@@ -80,6 +86,36 @@ const validTasimacilikConfig: TasimacilikDemoConfig = {
   fleetSummary: "6 adet kapalı çelik kasa kamyon ve 2 adet modüler dış cephe asansörü.",
 };
 
+const validSaglikConfig: SaglikDemoConfig = {
+  schemaVersion: 1,
+  sector: "saglik",
+  businessName: "Kapadokya Fizyoterapi ve Hareket Merkezi",
+  tagline: "Nevşehir Merkez’de kişiye özel fizyoterapi değerlendirmesi ve manuel terapi.",
+  city: "Nevşehir",
+  district: "Merkez",
+  phone: "0551 310 50 50",
+  whatsappPhone: "0551 310 50 50",
+  email: "randevu@kapadokyafizyoterapi.com.tr",
+  address: "Yeni Mahalle Lale Caddesi No: 42/B, Merkez / Nevşehir",
+  workingHours: "Pazartesi – Cumartesi · 09:00 – 18:30",
+  primaryColor: "#1D4E4F",
+  accentColor: "#C48B5C",
+  aboutText: "Sakin ve düzenli bir ortamda randevulu görüşmeler düzenliyoruz.",
+  trustBadges: ["Randevulu Çalışma", "Sakin Görüşme Ortamı"],
+  services: ["Ortopedik Rehabilitasyon", "Manuel Terapi", "Klinik Pilates"],
+  people: [{ name: "İrem Karaca", title: "Fizyoterapist" }, { name: "Selin Yılmaz" }],
+};
+
+const commonNewSectorFields = {
+  schemaVersion: 1 as const,
+  businessName: "Örnek İşletme",
+  tagline: "Kısa ve anlaşılır tanıtım cümlesi.",
+  city: "Nevşehir",
+  phone: "0532 111 22 33",
+  primaryColor: "#1D4E4F",
+  accentColor: "#D97706",
+};
+
 describe("GrowB Demo Types & Zod Validation (growb-demo-types)", () => {
   describe("DemoSiteConfigSchema", () => {
     it("geçerli yol_yardim konfigürasyonunu doğrular", () => {
@@ -96,6 +132,134 @@ describe("GrowB Demo Types & Zod Validation (growb-demo-types)", () => {
       if (parsed.success) {
         expect(parsed.data.sector).toBe("tasimacilik");
       }
+    });
+
+    it("yeni yedi sektörün tüm sözleşme şemalarını doğrular ve liste sınırlarını uygular", () => {
+      const validPayloads = [
+        validSaglikConfig,
+        {
+          ...commonNewSectorFields,
+          sector: "yapi_is_makinesi" as const,
+          services: ["Kazı ve Hafriyat"],
+          machines: ["Ekskavatör", "Kepçe"],
+          coverageAreas: ["Nevşehir Merkez", "Ürgüp"],
+          hasFreeSurvey: true,
+        },
+        {
+          ...commonNewSectorFields,
+          sector: "dis_klinigi" as const,
+          services: ["Diş Muayenesi", "Dolgu"],
+          people: [{ name: "Ayşe Kaya", title: "Diş Hekimi" }, { name: "Ali Demir" }],
+        },
+        {
+          ...commonNewSectorFields,
+          sector: "gayrimenkul" as const,
+          services: ["Konut Satış Danışmanlığı"],
+          coverageAreas: ["Çankaya", "Yenimahalle"],
+          listings: [
+            { title: "3+1 Aydınlık Daire", detail: "135 m², site içi", price: "4.850.000 TL" },
+            { title: "Yatırımlık Arsa", price: "Fiyat için arayınız" },
+          ],
+        },
+        {
+          ...commonNewSectorFields,
+          sector: "e_ticaret" as const,
+          categories: ["Doğal Sabunlar", "Zeytinyağı"],
+          products: [{ name: "Soğuk Sıkım Zeytinyağı 1L", detail: "Erken hasat", price: "490 TL" }],
+          deliveryInfo: "Hafta içi verilen siparişler özenle paketlenir.",
+        },
+        {
+          ...commonNewSectorFields,
+          sector: "egitim" as const,
+          courses: ["İngilizce Konuşma Atölyesi"],
+          ageGroups: ["Yetişkin", "Lise"],
+          lessonFormats: ["Yüz Yüze", "Online"],
+          people: [{ name: "Deniz Arslan", title: "Eğitmen" }],
+          hasTrialLesson: true,
+        },
+        {
+          ...commonNewSectorFields,
+          sector: "uretim_ihracat" as const,
+          products: ["Endüstriyel Paslanmaz Tank", "Gıda Dolum Hattı"],
+          capabilities: ["CNC Lazer Kesim", "Özel Ölçü Üretim"],
+          certificates: ["ISO 9001"],
+          exportCountries: ["Almanya", "Hollanda"],
+          capacitySummary: "Aylık 40 ünite üretim kapasitesi.",
+          taglineEn: "Custom stainless processing equipment from central Anatolia.",
+          aboutTextEn: "We design and manufacture industrial equipment for food producers.",
+        },
+      ];
+
+      expect(DEMO_SECTORS).toHaveLength(9);
+      for (const payload of validPayloads) {
+        const parsed = DemoSiteConfigSchema.safeParse(payload);
+        expect(parsed.success, payload.sector).toBe(true);
+      }
+
+      // Only implemented templates return true from hasDemoTemplate
+      expect(hasDemoTemplate("yol_yardim")).toBe(true);
+      expect(hasDemoTemplate("tasimacilik")).toBe(true);
+      expect(hasDemoTemplate("saglik")).toBe(true);
+      expect(hasDemoTemplate("dis_klinigi")).toBe(false);
+      expect(hasDemoTemplate("yapi_is_makinesi")).toBe(false);
+      expect(hasDemoTemplate("gayrimenkul")).toBe(false);
+      expect(hasDemoTemplate("e_ticaret")).toBe(false);
+      expect(hasDemoTemplate("egitim")).toBe(false);
+      expect(hasDemoTemplate("uretim_ihracat")).toBe(false);
+
+      // Required lists reject 0 and 21 entries; accept 20
+      const listOf20 = Array.from({ length: 20 }, (_, i) => `Öğe ${i + 1}`);
+      const listOf21 = [...listOf20, "Öğe 21"];
+      expect(DemoSiteConfigSchema.safeParse({ ...validSaglikConfig, services: [] }).success).toBe(
+        false
+      );
+      expect(
+        DemoSiteConfigSchema.safeParse({ ...validSaglikConfig, services: listOf20 }).success
+      ).toBe(true);
+      expect(
+        DemoSiteConfigSchema.safeParse({ ...validSaglikConfig, services: listOf21 }).success
+      ).toBe(false);
+
+      // Optional text lists cap at 20
+      expect(
+        DemoSiteConfigSchema.safeParse({
+          ...commonNewSectorFields,
+          sector: "uretim_ihracat",
+          products: ["Ürün 1"],
+          exportCountries: listOf21,
+        }).success
+      ).toBe(false);
+
+      // people, listings, e_ticaret.products cap at 8
+      const ninePeople = Array.from({ length: 9 }, (_, i) => ({ name: `Kişi ${i + 1}` }));
+      expect(
+        DemoSiteConfigSchema.safeParse({ ...validSaglikConfig, people: ninePeople }).success
+      ).toBe(false);
+      expect(
+        DemoSiteConfigSchema.safeParse({ ...validSaglikConfig, people: ninePeople.slice(0, 8) })
+          .success
+      ).toBe(true);
+
+      const nineListings = Array.from({ length: 9 }, (_, i) => ({ title: `İlan ${i + 1}` }));
+      expect(
+        DemoSiteConfigSchema.safeParse({
+          ...commonNewSectorFields,
+          sector: "gayrimenkul",
+          services: ["Satış"],
+          coverageAreas: ["Merkez"],
+          listings: nineListings,
+        }).success
+      ).toBe(false);
+
+      const nineProducts = Array.from({ length: 9 }, (_, i) => ({ name: `Ürün ${i + 1}` }));
+      expect(
+        DemoSiteConfigSchema.safeParse({
+          ...commonNewSectorFields,
+          sector: "e_ticaret",
+          categories: ["Kategori 1"],
+          products: nineProducts,
+        }).success
+      ).toBe(false);
     });
 
     it("bilinmeyen veya eksik sektör değerlerini kesin olarak reddeder", () => {
@@ -462,6 +626,95 @@ describe("Demo UI Components", () => {
     expect(container.querySelectorAll('a:not([href^="#"])')).toHaveLength(0);
   });
 
+  it("SaglikTemplate tam veriyle WhatsApp öncelikli CTA, hizmetler, ekip, ilk görüşme ve konum bilgilerini render eder", () => {
+    const { container } = render(<SaglikTemplate config={validSaglikConfig} />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Kapadokya Fizyoterapi ve Hareket Merkezi" })
+    ).toBeTruthy();
+    expect(screen.getAllByText("Ortopedik Rehabilitasyon").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("İrem Karaca")).toBeTruthy();
+    expect(screen.getByText("Fizyoterapist")).toBeTruthy();
+    expect(screen.getByText("Selin Yılmaz")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /İlk ziyaret nasıl ilerler/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Bize nasıl ulaşırsınız/i })).toBeTruthy();
+
+    // No invented doctor or specialist titles
+    expect(container.textContent).not.toMatch(/doktor|uzman/i);
+
+    const waLinks = screen.getAllByRole("link", { name: /WhatsApp/i });
+    expect(
+      waLinks.some((el) => el.getAttribute("href")?.startsWith("https://wa.me/905513105050"))
+    ).toBe(true);
+
+    const telLinks = screen.getAllByRole("link", { name: /0551 310 50 50|Ara/i });
+    expect(telLinks.some((el) => el.getAttribute("href") === "tel:05513105050")).toBe(true);
+  });
+
+  it("SaglikTemplate az veriyle (ekipsiz, ilçesiz, WhatsAppsız, tek hizmet) yalnızca gerçek veriyi gösterir", () => {
+    const minimalSaglik: SaglikDemoConfig = {
+      schemaVersion: 1,
+      sector: "saglik",
+      businessName: "Defne Beslenme Danışmanlığı",
+      tagline: "Konya’da günlük yaşama uyumlu beslenme görüşmeleri.",
+      city: "Konya",
+      phone: "0533 420 42 18",
+      primaryColor: "#2D6A4F",
+      accentColor: "#D97706",
+      services: ["Bireysel Beslenme Danışmanlığı"],
+    };
+
+    const { container } = render(<SaglikTemplate config={minimalSaglik} />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Defne Beslenme Danışmanlığı" })
+    ).toBeTruthy();
+    expect(screen.getAllByText("Bireysel Beslenme Danışmanlığı").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByRole("link", { name: /WhatsApp/i })).toBeNull();
+    expect(container.textContent).not.toMatch(/WhatsApp/i);
+    expect(container.textContent).toMatch(/beslenme yaklaşımı/i);
+    expect(container.querySelector("#ekip")).toBeNull();
+    expect(container.querySelector("#hakkimizda")).toBeNull();
+    expect(container.textContent).not.toMatch(/doktor|uzman/i);
+
+    const telLinks = screen.getAllByRole("link", { name: /Randevu İçin Ara/i });
+    expect(telLinks.some((el) => el.getAttribute("href") === "tel:05334204218")).toBe(true);
+  });
+
+  it("SaglikTemplate 20 hizmeti disclosure ile katlar ve geçersiz iletişim verisinde link üretmez", () => {
+    const twentyServices = Array.from({ length: 20 }, (_, i) => `Sağlık Hizmeti ${i + 1}`);
+    const { container } = render(
+      <SaglikTemplate
+        config={{
+          ...validSaglikConfig,
+          phone: "javascript:alert(1)",
+          whatsappPhone: "bad",
+          email: "not-an-email",
+          services: twentyServices,
+        }}
+      />
+    );
+
+    expect(screen.getAllByText("Sağlık Hizmeti 1").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Sağlık Hizmeti 8")).toBeTruthy();
+    expect(screen.getByText("Diğer çalışma alanları (12)")).toBeTruthy();
+    expect(container.querySelectorAll('a:not([href^="#"])')).toHaveLength(0);
+  });
+
+  it("selectSaglikHeroPhoto hizmetlere göre uygun görseli seçer ve çok branşlı klinikte genel görsele döner", () => {
+    expect(selectSaglikHeroPhoto(["Manuel Terapi", "Ortopedik Rehabilitasyon"]).kind).toBe(
+      "physio"
+    );
+    expect(selectSaglikHeroPhoto(["Bireysel Psikolojik Danışmanlık", "Çift Terapisi"]).kind).toBe(
+      "psychology"
+    );
+    expect(selectSaglikHeroPhoto(["Kilo Yönetimi ve Beslenme Danışmanlığı"]).kind).toBe(
+      "nutrition"
+    );
+    expect(selectSaglikHeroPhoto(["Genel Muayene", "Kan Tahlili"]).kind).toBe("general");
+    expect(selectSaglikHeroPhoto(["Manuel Terapi", "Beslenme Danışmanlığı"]).kind).toBe("general");
+  });
+
   it("TasimacilikTemplate sigorta/asansör/paketleme vurguları, hikaye, güzergâhlar ve filoyu render eder", () => {
     render(<TasimacilikTemplate config={validTasimacilikConfig} />);
 
@@ -615,6 +868,18 @@ describe("Demo Theme Adaptive Contrast Engine (demo-theme)", () => {
       expect(getContrastRatio(yyTokens.heroCallBg, yyTokens.nightBg)).toBeGreaterThanOrEqual(3);
       expect(getContrastRatio(yyTokens.heroAccent, yyTokens.nightBg)).toBeGreaterThanOrEqual(4.5);
       expect(getContrastRatio(yyTokens.primaryInk, YOL_YARDIM_MIST_BG)).toBeGreaterThanOrEqual(6);
+
+      const sgTokens = buildSaglikThemeTokens(primary, accent);
+      expect(getContrastRatio(sgTokens.ctaBg, sgTokens.ctaFg)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(sgTokens.ctaBorder, sgTokens.heroBg)).toBeGreaterThanOrEqual(3);
+      expect(getContrastRatio(sgTokens.primaryInk, SAGLIK_LINEN_BG)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(sgTokens.primaryInk, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(sgTokens.footer, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(8);
+      expect(getContrastRatio(sgTokens.footerAccent, sgTokens.footer)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(sgTokens.footerCtaBg, sgTokens.footerCtaFg)).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(getContrastRatio(sgTokens.footerCtaBg, sgTokens.footer)).toBeGreaterThanOrEqual(3);
     }
   });
 });

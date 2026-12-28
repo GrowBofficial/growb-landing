@@ -82,7 +82,8 @@ const LONG_NAME_CONFIG = {
   phone: "+90 533 380 38 38",
   whatsappPhone: "+90 533 380 38 38",
   email: "kurumsal.teklif.planlama@kapadokya-ornek-lojistik.com.tr",
-  address: "Organize Sanayi Bölgesi 14. Cadde Lojistik Merkezi Blok B No: 42/A, Melikgazi / Kayseri",
+  address:
+    "Organize Sanayi Bölgesi 14. Cadde Lojistik Merkezi Blok B No: 42/A, Melikgazi / Kayseri",
   workingHours: "Haftanın 7 Günü · 07:30 – 22:00",
   primaryColor: "#7C2D12",
   accentColor: "#EAB308",
@@ -162,7 +163,8 @@ const YOL_YARDIM_FULL_CONFIG = {
   schemaVersion: 1,
   sector: "yol_yardim",
   businessName: "Kapadokya Oto Kurtarma",
-  tagline: "Nevşehir ve çevresinde binek ve ticari araçlar için doğrudan çekici ve yol yardım hattı.",
+  tagline:
+    "Nevşehir ve çevresinde binek ve ticari araçlar için doğrudan çekici ve yol yardım hattı.",
   city: "Nevşehir",
   district: "Ürgüp",
   phone: "0532 111 22 33",
@@ -308,6 +310,143 @@ const YOL_YARDIM_LIGHT_BRAND_CONFIG = {
   vehicleTypes: ["Otomobil", "SUV", "Hafif Ticari"],
 };
 
+const SAGLIK_FULL_CONFIG = {
+  schemaVersion: 1,
+  sector: "saglik",
+  businessName: "Kapadokya Fizyoterapi ve Hareket Merkezi",
+  tagline:
+    "Nevşehir Merkez’de kişiye özel fizyoterapi değerlendirmesi, manuel terapi ve klinik egzersiz planlaması.",
+  city: "Nevşehir",
+  district: "Merkez",
+  phone: "0551 310 50 50",
+  whatsappPhone: "0551 310 50 50",
+  email: "randevu@kapadokyafizyoterapi-ornek.com.tr",
+  address: "Yeni Mahalle Lale Caddesi No: 42/B, Merkez / Nevşehir",
+  workingHours: "Pazartesi – Cumartesi · 09:00 – 18:30",
+  primaryColor: "#1D4E4F",
+  accentColor: "#C48B5C",
+  aboutText:
+    "Kapadokya Fizyoterapi ve Hareket Merkezi olarak Nevşehir Merkez’de sakin, düzenli ve randevulu bir görüşme ortamı sunuyoruz.\nİlk başvuruda şikâyetinizi ve günlük hareket alışkanlıklarınızı dinleyerek size uygun değerlendirme ve takip düzenini birlikte konuşuyoruz.",
+  trustBadges: ["Randevulu Görüşme", "Sakin Değerlendirme Ortamı", "Kişiye Özel Planlama"],
+  services: [
+    "Ortopedik Rehabilitasyon",
+    "Manuel Terapi",
+    "Pediatrik Fizyoterapi",
+    "Klinik Pilates ve Postür Çalışması",
+    "Bel ve Boyun Ağrısı Değerlendirmesi",
+    "Skolyoz ve Duruş Takibi",
+  ],
+  people: [
+    { name: "İrem Karaca", title: "Fizyoterapist" },
+    { name: "Mert Aydın", title: "Fizyoterapist" },
+    { name: "Selin Yılmaz" },
+  ],
+};
+
+const SAGLIK_MINIMAL_CONFIG = {
+  schemaVersion: 1,
+  sector: "saglik",
+  businessName: "Defne Beslenme Danışmanlığı",
+  tagline: "Konya’da günlük yaşama uyumlu, sade ve sürdürülebilir beslenme görüşmeleri.",
+  city: "Konya",
+  phone: "0533 420 42 18",
+  primaryColor: "#2D6A4F",
+  accentColor: "#D97706",
+  services: ["Bireysel Beslenme Danışmanlığı"],
+};
+
+const SAGLIK_LIGHT_BRAND_CONFIG = {
+  schemaVersion: 1,
+  sector: "saglik",
+  businessName: "Sakin Adım Psikolojik Danışmanlık",
+  tagline:
+    "İzmir Karşıyaka’da yetişkin, çift ve aileler için gizlilik esaslı, sakin görüşme ortamı.",
+  city: "İzmir",
+  district: "Karşıyaka",
+  phone: "0542 350 35 12",
+  whatsappPhone: "0542 350 35 12",
+  email: "bilgi@sakinadim-ornek.com.tr",
+  address: "Bostanlı Mahallesi Cemal Gürsel Caddesi No: 118 Kat: 2, Karşıyaka / İzmir",
+  workingHours: "Salı – Cumartesi · 10:00 – 19:00",
+  primaryColor: "#FEF08A",
+  accentColor: "#BAE6FD",
+  aboutText:
+    "Bostanlı’da sakin ve mahremiyete özen gösteren görüşme odalarımızda yetişkin, çift ve aile görüşmeleri düzenliyoruz.",
+  trustBadges: ["Gizlilik Esaslı Görüşme", "Yüz Yüze Randevu"],
+  services: [
+    "Bireysel Psikolojik Danışmanlık",
+    "Çift ve Aile Görüşmeleri",
+    "Ergen Danışmanlığı",
+    "Kaygı ve Stres Yönetimi Görüşmeleri",
+  ],
+  people: [{ name: "Elif Demir", title: "Klinik Psikolog" }, { name: "Caner Özkan" }],
+};
+
+const SAGLIK_EDGECASES_CONFIG = {
+  schemaVersion: 1,
+  sector: "saglik",
+  businessName:
+    "Anadolu Bütüncül Aile Sağlığı Fizyoterapi Beslenme ve Özel Klinik Değerlendirme Merkezi Ltd. Şti.",
+  tagline:
+    "Ankara Çankaya’da randevulu genel klinik muayene, koruyucu takip ve farklı sağlık disiplinlerinde düzenli değerlendirme hizmetleri.",
+  city: "Ankara",
+  district: "Çankaya",
+  phone: "+90 532 610 06 06",
+  whatsappPhone: "+90 532 610 06 06",
+  email: "iletisim@anadoluklinik-ornek.com.tr",
+  address: "Kavaklıdere Mahallesi Tunalı Hilmi Caddesi No: 88 Kat: 3, Çankaya / Ankara",
+  workingHours: "Pazartesi – Cumartesi · 08:30 – 19:00",
+  primaryColor: "#0A0A0A",
+  accentColor: "#111827",
+  aboutText:
+    "Ankara Çankaya’da farklı branşlarda randevulu görüşme ve takip süreçlerini sakin, düzenli bir klinik ortamında bir araya getiriyoruz.",
+  trustBadges: ["Randevulu Kabul", "Çok Branşlı Değerlendirme", "Merkezi Konum"],
+  services: [
+    "Genel Sağlık Değerlendirmesi",
+    "Koruyucu Takip Görüşmesi",
+    "Kan Tahlili ve Tetkik Planlaması",
+    "Pansuman ve Enjeksiyon",
+    "Tansiyon ve Şeker İzlemi",
+    "İşe Giriş Sağlık Görüşmesi",
+    "Aile Sağlığı Danışmanlığı",
+    "Cilt ve Bakım Değerlendirmesi",
+    "Uyku Düzeni Görüşmesi",
+    "Evde Bakım Planlaması",
+    "Yaşlı Bakım Takibi",
+    "Kronik Süreç Takibi",
+    "Bağışıklık ve Mevsimsel Kontrol",
+    "Kulak Yıkama ve Kontrol",
+    "Spor Öncesi Sağlık Kontrolü",
+    "Seyahat Öncesi Sağlık Danışmanlığı",
+    "Çocuk Gelişim İzlemi",
+    "Gebelik Öncesi Bilgilendirme",
+    "Emzirme Dönemi Danışmanlığı",
+    "Genel Kontrol ve Raporlama",
+  ],
+  people: [
+    { name: "Zeynep Aksoy", title: "Klinik Koordinatörü" },
+    { name: "Burak Şahin", title: "Hemşire" },
+    { name: "Ayşe Korkmaz", title: "Fizyoterapist" },
+    { name: "Emre Yıldız", title: "Diyetisyen" },
+    { name: "Derya Çetin", title: "Psikolog" },
+    { name: "Hakan Arslan" },
+    { name: "Melis Koç" },
+    { name: "Okan Tunç" },
+  ],
+};
+
+const DIS_KLINIGI_UNIMPLEMENTED_CONFIG = {
+  schemaVersion: 1,
+  sector: "dis_klinigi",
+  businessName: "Örnek Diş Kliniği",
+  tagline: "Henüz şablonu eklenmemiş sektör doğrulama örneği.",
+  city: "Nevşehir",
+  phone: "0532 000 00 00",
+  primaryColor: "#0F766E",
+  accentColor: "#D97706",
+  services: ["Diş Muayenesi"],
+};
+
 const DEMO_FIXTURES = {
   "tasimacilik-full-sample-0001": { status: 200, config: FULL_CONFIG },
   "tasimacilik-minimal-0002": { status: 200, config: MINIMAL_CONFIG },
@@ -320,6 +459,11 @@ const DEMO_FIXTURES = {
   "yol-yardim-minimal-0009": { status: 200, config: YOL_YARDIM_MINIMAL_CONFIG },
   "yol-yardim-longname-0010": { status: 200, config: YOL_YARDIM_LONG_NAME_CONFIG },
   "yol-yardim-lightbrand-0011": { status: 200, config: YOL_YARDIM_LIGHT_BRAND_CONFIG },
+  "saglik-full-sample-0012": { status: 200, config: SAGLIK_FULL_CONFIG },
+  "saglik-minimal-0013": { status: 200, config: SAGLIK_MINIMAL_CONFIG },
+  "saglik-lightbrand-0014": { status: 200, config: SAGLIK_LIGHT_BRAND_CONFIG },
+  "saglik-edgecases-0015": { status: 200, config: SAGLIK_EDGECASES_CONFIG },
+  "dis-klinigi-unimplemented-0016": { status: 200, config: DIS_KLINIGI_UNIMPLEMENTED_CONFIG },
 };
 
 const server = http.createServer((req, res) => {
