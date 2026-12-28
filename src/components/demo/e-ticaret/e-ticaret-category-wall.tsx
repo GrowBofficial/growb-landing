@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { DemoDisclosure } from "../shared/demo-disclosure";
 import { buildTelHref, buildWhatsAppHref } from "@/lib/growb-demo-types";
+import { ETicaretTagShell } from "./e-ticaret-tag-shell";
 import styles from "./e-ticaret.module.css";
 
 interface ETicaretCategoryWallProps {
@@ -37,68 +38,6 @@ function buildCategoryHref(
   return buildWhatsAppHref(whatsappPhone, msg) ?? buildTelHref(phone);
 }
 
-interface TagShellProps {
-  href: string | null;
-  hasWhatsapp: boolean;
-  ariaLabel: string;
-  useCutCorner: boolean;
-  compact: boolean;
-  bg: string;
-  children: React.ReactNode;
-}
-
-function TagShell({
-  href,
-  hasWhatsapp,
-  ariaLabel,
-  useCutCorner,
-  compact,
-  bg,
-  children,
-}: TagShellProps) {
-  const linkProps = href
-    ? {
-        href,
-        target: hasWhatsapp ? "_blank" : undefined,
-        rel: hasWhatsapp ? "noopener noreferrer" : undefined,
-        "aria-label": ariaLabel,
-      }
-    : undefined;
-
-  if (useCutCorner) {
-    const outerClass = `${compact ? styles.cutLabelCompactFrame : styles.cutLabelFrame} ${href ? styles.interactiveLift : ""} ${compact ? "max-w-full" : "h-full"}`;
-    const inner = (
-      <span
-        className={`${compact ? `${styles.cutLabelCompactInner} gap-2.5 px-3.5 py-2.5 sm:px-4` : styles.cutLabelInner}`}
-        style={{ backgroundColor: bg }}
-      >
-        {children}
-      </span>
-    );
-    return linkProps ? (
-      <a {...linkProps} className={outerClass}>
-        {inner}
-      </a>
-    ) : (
-      <div className={outerClass}>{inner}</div>
-    );
-  }
-
-  const punchedClass = `${styles.punchedLabel} ${href ? styles.interactiveLift : ""} ${
-    compact ? "inline-flex max-w-full items-center gap-2.5 px-3.5 py-2.5 sm:px-4" : "block h-full"
-  }`;
-
-  return linkProps ? (
-    <a {...linkProps} className={punchedClass} style={{ backgroundColor: bg }}>
-      {children}
-    </a>
-  ) : (
-    <div className={punchedClass} style={{ backgroundColor: bg }}>
-      {children}
-    </div>
-  );
-}
-
 export function ETicaretCategoryWall({
   businessName,
   phone,
@@ -123,7 +62,7 @@ export function ETicaretCategoryWall({
 
             return (
               <li key={category} className="max-w-full">
-                <TagShell
+                <ETicaretTagShell
                   href={href}
                   hasWhatsapp={hasWhatsapp}
                   ariaLabel={ariaLabel}
@@ -146,7 +85,7 @@ export function ETicaretCategoryWall({
                       className="ml-0.5 shrink-0 text-[#4b4e53]"
                     />
                   )}
-                </TagShell>
+                </ETicaretTagShell>
               </li>
             );
           })}
@@ -166,7 +105,7 @@ export function ETicaretCategoryWall({
 
             return (
               <li key={category} className="min-w-0">
-                <TagShell
+                <ETicaretTagShell
                   href={href}
                   hasWhatsapp={hasWhatsapp}
                   ariaLabel={ariaLabel}
@@ -209,7 +148,7 @@ export function ETicaretCategoryWall({
                       </div>
                     )}
                   </div>
-                </TagShell>
+                </ETicaretTagShell>
               </li>
             );
           })}
