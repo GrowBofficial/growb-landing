@@ -679,16 +679,157 @@ const YAPI_EDGECASES_CONFIG = {
   hasFreeSurvey: false,
 };
 
-const DIS_KLINIGI_UNIMPLEMENTED_CONFIG = {
+const DIS_KLINIGI_FULL_CONFIG = {
   schemaVersion: 1,
   sector: "dis_klinigi",
-  businessName: "Örnek Diş Kliniği",
+  businessName: "Berrak Ağız ve Diş Sağlığı Kliniği",
+  tagline:
+    "Nevşehir Merkez’de genel diş muayenesi, koruyucu bakım, estetik diş hekimliği ve implant planlaması.",
+  city: "Nevşehir",
+  district: "Merkez",
+  phone: "0552 340 50 50",
+  whatsappPhone: "0552 340 50 50",
+  email: "randevu@berrakdis-ornek.com.tr",
+  address: "Yeni Mahalle Milli İrade Caddesi No: 36/A, Merkez / Nevşehir",
+  workingHours: "Pazartesi – Cumartesi · 09:00 – 19:00",
+  primaryColor: "#0E9496",
+  accentColor: "#38BDF8",
+  aboutText:
+    "Berrak Ağız ve Diş Sağlığı Kliniği olarak Nevşehir Merkez’de aydınlık, ferah ve sakin bir ortamda randevulu muayene ve tedavi planlaması sunuyoruz.\nİlk görüşmede şikâyetinizi dinleyip tüm seçenekleri sade bir dille paylaşarak kendi hızınızda karar vermenizi önemsiyoruz.",
+  trustBadges: [
+    "Randevulu Muayene",
+    "Aydınlık ve Ferah Ortam",
+    "Açık Tedavi Planlaması",
+    "Merkezi Ulaşım",
+  ],
+  services: [
+    "Genel Diş Muayenesi",
+    "Diş Taşı Temizliği",
+    "Kompozit Dolgu",
+    "Kanal Tedavisi",
+    "Diş Beyazlatma",
+    "Zirkonyum Kaplama",
+    "Şeffaf Plak Ortodonti",
+    "Dental İmplant",
+    "20’lik Diş Çekimi",
+    "Çocuk Diş Muayenesi",
+  ],
+  people: [
+    { name: "Dt. Ece Karahan", title: "Diş Hekimi" },
+    { name: "Dt. Kerem Yalçın", title: "Diş Hekimi" },
+    { name: "Sude Demir", title: "Klinik Koordinatörü" },
+  ],
+};
+
+const DIS_KLINIGI_MINIMAL_CONFIG = {
+  schemaVersion: 1,
+  sector: "dis_klinigi",
+  businessName: "Mavi İnci Diş Muayenehanesi",
+  tagline: "Konya’da düzenli diş kontrolü ve temel ağız sağlığı muayeneleri.",
+  city: "Konya",
+  phone: "0534 420 42 80",
+  primaryColor: "#0284C7",
+  accentColor: "#0EA5E9",
+  services: ["Diş Muayenesi ve Çürük Tedavisi"],
+};
+
+const DIS_KLINIGI_EDGECASES_CONFIG = {
+  schemaVersion: 1,
+  sector: "dis_klinigi",
+  businessName:
+    "Anadolu Ağız Diş ve Çene Sağlığı Polikliniği Estetik Diş Hekimliği ve İmplant Merkezi Ltd. Şti.",
+  tagline:
+    "Ankara Çankaya’da koruyucu diş hekimliğinden implant, ortodonti ve çocuk diş sağlığına kadar kapsamlı ağız ve diş sağlığı uygulamaları.",
+  city: "Ankara",
+  district: "Çankaya",
+  phone: "+90 532 610 06 55",
+  whatsappPhone: "+90 532 610 06 55",
+  email: "bilgi@anadoludis-ornek.com.tr",
+  address: "Çukurambar Mahallesi Muhsin Yazıcıoğlu Caddesi No: 54 Kat: 2, Çankaya / Ankara",
+  workingHours: "Pazartesi – Cumartesi · 08:30 – 20:00",
+  primaryColor: "#0F172A",
+  accentColor: "#0EA5E9",
+  aboutText:
+    "Ankara Çankaya’da koruyucu bakım, estetik diş hekimliği, cerrahi işlemler ve çocuk diş hekimliği alanlarında randevulu hizmet veriyoruz.",
+  trustBadges: ["Çok Yönlü Planlama", "Merkezi Konum", "Randevulu Kabul"],
+  services: [
+    "Genel Diş Muayenesi",
+    "Diş Taşı Temizliği ve Polisaj",
+    "Kompozit Dolgu",
+    "Çürük Tedavisi",
+    "Kanal Tedavisi (Endodonti)",
+    "Diş Eti Tedavisi",
+    "Gece Plağı ve Bruksizm",
+    "Panoramik Röntgen",
+    "Diş Beyazlatma",
+    "Zirkonyum Kaplama",
+    "Porselen Lamina (Yaprak Porselen)",
+    "Gülüş Tasarımı",
+    "Estetik Bonding",
+    "Şeffaf Plak ve Ortodonti",
+    "Dental İmplant",
+    "All-on-Four Sabit Protez",
+    "Gömülü 20’lik Diş Çekimi",
+    "Çocuk Diş Muayenesi (Pedodonti)",
+    "Süt Dişi Tedavisi",
+    "Fissür Örtücü ve Yer Tutucu",
+  ],
+  people: [
+    { name: "Dt. Selin Kaya", title: "Diş Hekimi" },
+    { name: "Dt. Emre Yıldırım", title: "Diş Hekimi" },
+    { name: "Dt. Zeynep Arslan", title: "Ortodonti" },
+    { name: "Dt. Burak Özdemir", title: "Ağız ve Çene Cerrahisi" },
+    { name: "Dt. Melis Çelik", title: "Çocuk Diş Hekimliği" },
+    { name: "Dt. Hakan Aydın", title: "Protetik Diş Tedavisi" },
+    { name: "Ayşe Yılmaz" },
+    { name: "Deniz Koç" },
+  ],
+};
+
+const DIS_KLINIGI_LIGHT_BRAND_CONFIG = {
+  schemaVersion: 1,
+  sector: "dis_klinigi",
+  businessName: "Güneş Gülüş Diş Kliniği",
+  tagline:
+    "İzmir Karşıyaka’da diş beyazlatma, porselen lamina, şeffaf plak ve koruyucu ağız bakımı.",
+  city: "İzmir",
+  district: "Karşıyaka",
+  phone: "0542 350 35 66",
+  whatsappPhone: "0542 350 35 66",
+  email: "iletisim@gunesgulus-ornek.com.tr",
+  address: "Bostanlı Mahallesi Hasan Ali Yücel Bulvarı No: 72 Kat: 1, Karşıyaka / İzmir",
+  workingHours: "Pazartesi – Cumartesi · 09:30 – 19:00",
+  primaryColor: "#FEF08A",
+  accentColor: "#BAE6FD",
+  aboutText:
+    "Bostanlı’da gün ışığı alan ferah kliniğimizde estetik ve koruyucu diş hekimliği uygulamalarını sakin bir randevu düzeniyle planlıyoruz.",
+  trustBadges: ["Ferah Klinik Ortamı", "Randevulu Çalışma"],
+  services: [
+    "Diş Beyazlatma",
+    "Porselen Lamina",
+    "Zirkonyum Kaplama",
+    "Gülüş Tasarımı",
+    "Şeffaf Plak",
+    "Diş Taşı Temizliği",
+    "Genel Diş Muayenesi",
+  ],
+  people: [
+    { name: "Dt. İpek Şahin", title: "Diş Hekimi" },
+    { name: "Dt. Onur Aktaş", title: "Diş Hekimi" },
+  ],
+};
+
+const GAYRIMENKUL_UNIMPLEMENTED_CONFIG = {
+  schemaVersion: 1,
+  sector: "gayrimenkul",
+  businessName: "Örnek Gayrimenkul Ofisi",
   tagline: "Henüz şablonu eklenmemiş sektör doğrulama örneği.",
   city: "Nevşehir",
   phone: "0532 000 00 00",
   primaryColor: "#0F766E",
   accentColor: "#D97706",
-  services: ["Diş Muayenesi"],
+  services: ["Konut Satış Danışmanlığı"],
+  coverageAreas: ["Nevşehir Merkez"],
 };
 
 const DEMO_FIXTURES = {
@@ -707,12 +848,16 @@ const DEMO_FIXTURES = {
   "saglik-minimal-0013": { status: 200, config: SAGLIK_MINIMAL_CONFIG },
   "saglik-lightbrand-0014": { status: 200, config: SAGLIK_LIGHT_BRAND_CONFIG },
   "saglik-edgecases-0015": { status: 200, config: SAGLIK_EDGECASES_CONFIG },
-  "dis-klinigi-unimplemented-0016": { status: 200, config: DIS_KLINIGI_UNIMPLEMENTED_CONFIG },
+  "gayrimenkul-unimplemented-0016": { status: 200, config: GAYRIMENKUL_UNIMPLEMENTED_CONFIG },
   "yapi-su-yalitimi-0017": { status: 200, config: YAPI_SU_YALITIMI_CONFIG },
   "yapi-makine-kiralama-0018": { status: 200, config: YAPI_MAKINE_KIRALAMA_CONFIG },
   "yapi-hafriyat-minimal-0019": { status: 200, config: YAPI_HAFRIYAT_MINIMAL_CONFIG },
   "yapi-lightbrand-0020": { status: 200, config: YAPI_LIGHT_BRAND_CONFIG },
   "yapi-edgecases-0021": { status: 200, config: YAPI_EDGECASES_CONFIG },
+  "dis-klinigi-full-0022": { status: 200, config: DIS_KLINIGI_FULL_CONFIG },
+  "dis-klinigi-minimal-0023": { status: 200, config: DIS_KLINIGI_MINIMAL_CONFIG },
+  "dis-klinigi-edgecases-0024": { status: 200, config: DIS_KLINIGI_EDGECASES_CONFIG },
+  "dis-klinigi-lightbrand-0025": { status: 200, config: DIS_KLINIGI_LIGHT_BRAND_CONFIG },
 };
 
 const server = http.createServer((req, res) => {

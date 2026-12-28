@@ -20,6 +20,7 @@ import {
   hasDemoTemplate,
   isValidDemoToken,
   PublicDemoPayloadSchema,
+  type DisKlinigiDemoConfig,
   type SaglikDemoConfig,
   type TasimacilikDemoConfig,
   type YapiIsMakinesiDemoConfig,
@@ -28,6 +29,10 @@ import {
 import { fetchDemoByToken, getDemoApiConfig } from "@/lib/growb-demo-server";
 import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
+import { DisKlinigiTemplate } from "@/components/demo/dis-klinigi-template";
+import { selectDisHeroPhoto } from "@/components/demo/dis-klinigi/dis-media";
+import { buildDisThemeTokens, DIS_PORCELAIN_BG } from "@/components/demo/dis-klinigi/dis-theme";
+import { resolveDisTreatments } from "@/components/demo/dis-klinigi/dis-treatments-data";
 import { SaglikTemplate } from "@/components/demo/saglik-template";
 import { selectSaglikHeroPhoto } from "@/components/demo/saglik/saglik-media";
 import { buildSaglikThemeTokens, SAGLIK_LINEN_BG } from "@/components/demo/saglik/saglik-theme";
@@ -139,6 +144,32 @@ const validYapiConfig: YapiIsMakinesiDemoConfig = {
   hasFreeSurvey: true,
 };
 
+const validDisConfig: DisKlinigiDemoConfig = {
+  schemaVersion: 1,
+  sector: "dis_klinigi",
+  businessName: "Berrak Ağız ve Diş Sağlığı Kliniği",
+  tagline: "Nevşehir Merkez’de genel diş muayenesi, koruyucu bakım ve estetik diş hekimliği.",
+  city: "Nevşehir",
+  district: "Merkez",
+  phone: "0552 340 50 50",
+  whatsappPhone: "0552 340 50 50",
+  email: "randevu@berrakdis.com.tr",
+  address: "Yeni Mahalle Milli İrade Caddesi No: 36/A, Merkez / Nevşehir",
+  workingHours: "Pazartesi – Cumartesi · 09:00 – 19:00",
+  primaryColor: "#0E9496",
+  accentColor: "#38BDF8",
+  aboutText: "Aydınlık ve ferah bir ortamda randevulu muayene düzenliyoruz.",
+  trustBadges: ["Randevulu Muayene", "Ferah Ortam"],
+  services: [
+    "Genel Diş Muayenesi",
+    "Diş Taşı Temizliği",
+    "Diş Beyazlatma",
+    "Dental İmplant",
+    "Çocuk Diş Muayenesi",
+  ],
+  people: [{ name: "Dt. Ece Karahan", title: "Diş Hekimi" }, { name: "Sude Demir" }],
+};
+
 const commonNewSectorFields = {
   schemaVersion: 1 as const,
   businessName: "Örnek İşletme",
@@ -234,7 +265,7 @@ describe("GrowB Demo Types & Zod Validation (growb-demo-types)", () => {
       expect(hasDemoTemplate("tasimacilik")).toBe(true);
       expect(hasDemoTemplate("saglik")).toBe(true);
       expect(hasDemoTemplate("yapi_is_makinesi")).toBe(true);
-      expect(hasDemoTemplate("dis_klinigi")).toBe(false);
+      expect(hasDemoTemplate("dis_klinigi")).toBe(true);
       expect(hasDemoTemplate("gayrimenkul")).toBe(false);
       expect(hasDemoTemplate("e_ticaret")).toBe(false);
       expect(hasDemoTemplate("egitim")).toBe(false);
@@ -861,6 +892,132 @@ describe("Demo UI Components", () => {
     expect(selectYapiHeroPhoto(["Genel Şantiye Uygulaması"]).kind).toBe("general");
   });
 
+  it("DisKlinigiTemplate tam veriyle WhatsApp öncelikli CTA, gruplanmış tedaviler, ekip, ilk muayene ve ani diş ağrısı rehberini render eder", () => {
+    const { container } = render(<DisKlinigiTemplate config={validDisConfig} />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Berrak Ağız ve Diş Sağlığı Kliniği" })
+    ).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Tedavi grupları" })).toBeTruthy();
+    expect(screen.getByText("Koruyucu ve Genel Bakım")).toBeTruthy();
+    expect(screen.getByText("Estetik ve Gülüş")).toBeTruthy();
+    expect(screen.getByText("Cerrahi, İmplant ve Protez")).toBeTruthy();
+    expect(screen.getByText("Çocuk Diş Hekimliği")).toBeTruthy();
+    expect(screen.getByText("Dt. Ece Karahan")).toBeTruthy();
+    expect(screen.getByText("Sude Demir")).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: /İlk muayene genel olarak nasıl ilerler/i })
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: /Diş hekimi randevusundan çekiniyor musunuz/i })
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: /Randevuya kadar neler yapabilirsiniz/i })
+    ).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Kliniğe nasıl ulaşırsınız/i })).toBeTruthy();
+
+    // No painlessness promise or invented specialist titles
+    expect(container.textContent).not.toMatch(/ağrısız|acısız|uzman/i);
+
+    const waLinks = screen.getAllByRole("link", { name: /WhatsApp/i });
+    expect(
+      waLinks.some((el) => el.getAttribute("href")?.startsWith("https://wa.me/905523405050"))
+    ).toBe(true);
+
+    const telLinks = screen.getAllByRole("link", { name: /0552 340 50 50|Ara/i });
+    expect(telLinks.some((el) => el.getAttribute("href") === "tel:05523405050")).toBe(true);
+  });
+
+  it("DisKlinigiTemplate az veriyle (ekipsiz, ilçesiz, WhatsAppsız, tek tedavi) aramayı ana buton yapar ve yalnızca gerçek veriyi gösterir", () => {
+    const minimalDis: DisKlinigiDemoConfig = {
+      schemaVersion: 1,
+      sector: "dis_klinigi",
+      businessName: "Mavi İnci Diş Muayenehanesi",
+      tagline: "Konya’da düzenli diş kontrolü ve temel ağız sağlığı muayeneleri.",
+      city: "Konya",
+      phone: "0534 420 42 80",
+      primaryColor: "#0284C7",
+      accentColor: "#0EA5E9",
+      services: ["Diş Muayenesi ve Çürük Tedavisi"],
+    };
+
+    const { container } = render(<DisKlinigiTemplate config={minimalDis} />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Mavi İnci Diş Muayenehanesi" })
+    ).toBeTruthy();
+    expect(screen.getByText("Diş Muayenesi ve Çürük Tedavisi")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /WhatsApp/i })).toBeNull();
+    expect(container.textContent).not.toMatch(/WhatsApp/i);
+    expect(container.querySelector("#ekip")).toBeNull();
+    expect(container.querySelector("#hakkimizda")).toBeNull();
+    expect(container.textContent).not.toMatch(/ağrısız|acısız|uzman/i);
+
+    const telLinks = screen.getAllByRole("link", { name: /Randevu İçin Ara/i });
+    expect(telLinks.some((el) => el.getAttribute("href") === "tel:05344204280")).toBe(true);
+  });
+
+  it("resolveDisTreatments aynı listedeki iki tedaviye asla aynı açıklamayı vermez ve gruplandırmayı doğru uygular", () => {
+    const twentyTreatments = [
+      "Kompozit Dolgu",
+      "Çürük Tedavisi",
+      "Diş Dolgusu",
+      "Dental İmplant",
+      "Tek Diş İmplant",
+      "Diş Beyazlatma",
+      "Çocuk Diş Muayenesi",
+      ...Array.from({ length: 13 }, (_, i) => `Özel Klinik Uygulaması ${i + 1}`),
+    ];
+
+    const resolved = resolveDisTreatments(twentyTreatments);
+    expect(resolved.isGrouped).toBe(true);
+
+    const descriptions = resolved.flatItems
+      .map((item) => item.description)
+      .filter((d): d is string => Boolean(d));
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+
+    // First dolgu gets description; colliding second/third omit description
+    expect(resolved.flatItems[0]?.description).toBeTruthy();
+    expect(resolved.flatItems[1]?.description).toBeUndefined();
+    expect(resolved.flatItems[2]?.description).toBeUndefined();
+    // First implant gets description; colliding second omits description
+    expect(resolved.flatItems[3]?.description).toBeTruthy();
+    expect(resolved.flatItems[4]?.description).toBeUndefined();
+    // Unmatched item omits description cleanly
+    expect(resolved.flatItems[7]?.description).toBeUndefined();
+
+    // Ungrouped 20 unmatched treatments fold behind disclosure and block unsafe links
+    const unmatchedTwenty = Array.from({ length: 20 }, (_, i) => `Klinik Uygulaması ${i + 1}`);
+    expect(resolveDisTreatments(unmatchedTwenty).isGrouped).toBe(false);
+
+    const { container } = render(
+      <DisKlinigiTemplate
+        config={{
+          ...validDisConfig,
+          phone: "javascript:alert(1)",
+          whatsappPhone: "bad",
+          email: "not-an-email",
+          services: unmatchedTwenty,
+        }}
+      />
+    );
+    expect(screen.getByText("Diğer tedaviler (12)")).toBeTruthy();
+    expect(container.querySelectorAll('a:not([href^="#"])')).toHaveLength(0);
+  });
+
+  it("selectDisHeroPhoto tedavi ağırlığına göre uygun klinik görselini seçer", () => {
+    expect(selectDisHeroPhoto(["Diş Beyazlatma", "Porselen Lamina", "Gülüş Tasarımı"]).kind).toBe(
+      "aesthetic"
+    );
+    expect(
+      selectDisHeroPhoto(["Çocuk Diş Muayenesi", "Süt Dişi Tedavisi", "Yer Tutucu"]).kind
+    ).toBe("pediatric");
+    expect(
+      selectDisHeroPhoto(["Genel Diş Muayenesi", "Kanal Tedavisi", "Diş Beyazlatma"]).kind
+    ).toBe("general");
+  });
+
   it("TasimacilikTemplate sigorta/asansör/paketleme vurguları, hikaye, güzergâhlar ve filoyu render eder", () => {
     render(<TasimacilikTemplate config={validTasimacilikConfig} />);
 
@@ -1041,6 +1198,20 @@ describe("Demo Theme Adaptive Contrast Engine (demo-theme)", () => {
       expect(getContrastRatio(ymTokens.footerCtaBg, ymTokens.footer)).toBeGreaterThanOrEqual(3);
       expect(getContrastRatio(ymTokens.surveyBg, ymTokens.surveyFg)).toBeGreaterThanOrEqual(7);
       expect(getContrastRatio(ymTokens.surveyDot, ymTokens.surveyBg)).toBeGreaterThanOrEqual(4.5);
+
+      const dkTokens = buildDisThemeTokens(primary, accent);
+      expect(getContrastRatio(dkTokens.ctaBg, dkTokens.ctaFg)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(dkTokens.ctaBorder, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(3);
+      expect(getContrastRatio(dkTokens.primaryInk, DIS_PORCELAIN_BG)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(dkTokens.primaryInk, dkTokens.bandTint)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(dkTokens.primaryInk, dkTokens.glazeBg)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(dkTokens.primaryInk, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(6);
+      expect(getContrastRatio(dkTokens.footer, DEMO_TEXT_WHITE)).toBeGreaterThanOrEqual(8.5);
+      expect(getContrastRatio(dkTokens.footerAccent, dkTokens.footer)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(dkTokens.footerCtaBg, dkTokens.footerCtaFg)).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(getContrastRatio(dkTokens.footerCtaBg, dkTokens.footer)).toBeGreaterThanOrEqual(3);
     }
   });
 });
