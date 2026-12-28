@@ -278,7 +278,7 @@ describe("GrowB Demo Types & Zod Validation (growb-demo-types)", () => {
       expect(hasDemoTemplate("yapi_is_makinesi")).toBe(true);
       expect(hasDemoTemplate("dis_klinigi")).toBe(true);
       expect(hasDemoTemplate("gayrimenkul")).toBe(true);
-      expect(hasDemoTemplate("e_ticaret")).toBe(false);
+      expect(hasDemoTemplate("e_ticaret")).toBe(true);
       expect(hasDemoTemplate("egitim")).toBe(false);
       expect(hasDemoTemplate("uretim_ihracat")).toBe(false);
 

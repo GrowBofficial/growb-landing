@@ -1084,6 +1084,247 @@ const GAYRIMENKUL_EDGECASES_CONFIG = {
   ],
 };
 
+const ETICARET_FULL_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName: "Güz İzi Doğal Bakım & Sabun Atölyesi",
+  tagline:
+    "İzmir Urla’da küçük partilerle hazırlanan soğuk işlem zeytinyağlı sabunlar, uçucu yağlar ve günlük bakım ürünleri.",
+  city: "İzmir",
+  district: "Urla",
+  phone: "0542 350 31 31",
+  whatsappPhone: "0542 350 31 31",
+  email: "siparis@guzizi-ornek.com.tr",
+  address: "Sanat Sokağı Zafer Caddesi No: 22/A, Urla / İzmir",
+  workingHours: "Salı – Pazar · 10:00 – 19:00",
+  primaryColor: "#1B4332",
+  accentColor: "#C86D3B",
+  deliveryInfo: "Siparişler hafta içi özenle paketlenip kargoya veya Urla mağaza teslimine hazırlanır.",
+  aboutText:
+    "Güz İzi olarak Urla’daki atölyemizde zeytinyağı, defne ve yöresel bitki özleriyle sade içerikli sabun ve günlük bakım ürünleri üretiyoruz.\nMağazamızdan elden teslim alabilir veya seçtiğiniz ürünleri WhatsApp üzerinden doğrudan sipariş verebilirsiniz.",
+  trustBadges: ["Küçük Parti Üretim", "Urla Mağazadan Teslim", "Sade İçerik Listesi"],
+  categories: [
+    "Soğuk İşlem Sabunlar",
+    "Uçucu Yağlar",
+    "El & Dudak Bakımı",
+    "Banyo Tuzları",
+    "Oda & Kumaş Kokuları",
+    "Hediye Kutuları",
+  ],
+  products: [
+    {
+      name: "Soğuk Sıkım Zeytinyağlı Defne Sabunu (120 g)",
+      detail: "Klasik kalıp, yoğun köpüklü ve sade içerikli günlük temizlik sabunu.",
+      price: "195 ₺",
+    },
+    {
+      name: "Lavanta & Biberiye Uçucu Yağı (20 ml)",
+      detail: "Amber cam damlalıklı şişede, buhurdanlık ve bakım karışımlarına uygun.",
+      price: "340 ₺",
+    },
+    {
+      name: "Shea Yağlı Yoğun El Kremi (75 ml)",
+      detail: "Alüminyum tüpte, çabuk emilen günlük el bakım kremi.",
+      price: "285 ₺",
+    },
+    {
+      name: "Isırgan Otu & Kil Saç Sabunu",
+      detail: "Seyahat ve günlük kullanım için katı kalıp şampuan alternatifi.",
+      price: "220 ₺",
+    },
+    {
+      name: "Bergamot & Sedir Oda Spreyi (200 ml)",
+      detail: "Cam sprey şişede taze narenciye ve odunsu notalar.",
+      price: "410 ₺",
+    },
+    {
+      name: "Mineral Banyo Tuzu — Okaliptüs (450 g)",
+      detail: "Yeniden kullanılabilir cam kavanozda aromatik banyo tuzu.",
+      price: "365 ₺",
+    },
+    {
+      name: "Üçlü Klasik Sabun Hediye Kutusu",
+      detail: "Kraft kutuda seçeceğiniz üç adet 120 g doğal sabun ve keten kese.",
+      price: "690 ₺",
+    },
+    {
+      name: "Kış Bakım Seti (El Kremi + Dudak Balmı + Sabun)",
+      detail: "Kuru havalar için hazırlanan üçlü günlük bakım kutusu.",
+      price: "1.150 ₺",
+    },
+  ],
+};
+
+const ETICARET_PARTIAL_PRICE_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName: "Demirtaş Oto Yedek Parça & Aksesuar",
+  tagline:
+    "Kayseri’de binek ve hafif ticari araçlar için bakım filtreleri, fren grubu ve elektrik aksamı tedariki.",
+  city: "Kayseri",
+  district: "Kocasinan",
+  phone: "0533 380 32 32",
+  whatsappPhone: "0533 380 32 32",
+  email: "parca@demirtasoto-ornek.com.tr",
+  address: "Yeni Sanayi Mahallesi 4. Cadde No: 74, Kocasinan / Kayseri",
+  workingHours: "Pazartesi – Cumartesi · 08:30 – 18:30",
+  primaryColor: "#1E3A8A",
+  accentColor: "#D97706",
+  deliveryInfo: "Şasi numarasıyla uyumluluk kontrolü sonrası mağaza teslimi veya anlaşmalı kargo.",
+  aboutText:
+    "Kocasinan Yeni Sanayi’deki mağazamızda binek ve hafif ticari araçların periyodik bakım ve mekanik parça ihtiyaçları için doğrudan destek veriyoruz.",
+  trustBadges: ["Şasi No ile Parça Teyidi", "Sanayiden Elden Teslim"],
+  categories: [
+    "Periyodik Bakım Filtreleri",
+    "Fren Diski & Balata",
+    "Aydınlatma & Ampul",
+    "Silecek & Cam Bakımı",
+    "Motor Yağları",
+    "Akü & Elektrik Aksamı",
+  ],
+  products: [
+    {
+      name: "4’lü Periyodik Bakım Filtre Seti",
+      detail: "Yağ, hava, polen ve yakıt filtresi — araç modeline göre hazırlanır.",
+      price: "1.450 ₺",
+    },
+    {
+      name: "Ön Fren Balata Takımı (Binek Grubu)",
+      detail: "Şasi numarası paylaşımında araca birebir uyumlu takım verilir.",
+      price: "1.180 ₺",
+    },
+    {
+      name: "5W-30 Tam Sentetik Motor Yağı (4 Litre)",
+      detail: "Güncel üretim tarihli kapalı ambalaj.",
+      price: "1.690 ₺",
+    },
+    {
+      name: "Orijinal / Eşdeğer Triger Kayış & Devirdaim Seti",
+      detail: "Motor kodu ve şasi numarasına göre fiyatlandırılır.",
+    },
+    {
+      name: "Araç Modeline Özel LED Far Ampul Takımı",
+      detail: "Duy tipine göre (H4, H7, H11) güncel stok ve fiyat bilgisi verilir.",
+    },
+  ],
+};
+
+const ETICARET_CATEGORIES_ONLY_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName: "Yalın Kumaş & Tuhafiye",
+  tagline: "Konya’da günlük dikim, ev tekstili ve el işi projeleri için seçili kumaş ve tuhafiye çeşitleri.",
+  city: "Konya",
+  phone: "0535 420 33 33",
+  primaryColor: "#5B2333",
+  accentColor: "#D97706",
+  categories: [
+    "Pamuklu Poplin Kumaşlar",
+    "Keten & Müslin Dokumalar",
+    "Perdelik & Döşemelik Kumaş",
+    "Dikiş İplikleri & Fermuar",
+    "Düğme & Biye Çeşitleri",
+    "Nakış & Örgü Malzemeleri",
+  ],
+};
+
+const ETICARET_LIGHT_BRAND_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName: "Sarı Liman Hediyelik & Seramik",
+  tagline:
+    "Antalya Kaleiçi yakınında el yapımı seramik kupalar, sofra objeleri ve kişiye özel hediye kutuları.",
+  city: "Antalya",
+  district: "Muratpaşa",
+  phone: "0544 310 34 34",
+  whatsappPhone: "0544 310 34 34",
+  email: "merhaba@sariliman-ornek.com.tr",
+  address: "Kılınçarslan Mahallesi Hesapçı Sokak No: 19, Muratpaşa / Antalya",
+  workingHours: "Pazartesi – Pazar · 10:30 – 20:00",
+  primaryColor: "#FEF08A",
+  accentColor: "#BAE6FD",
+  deliveryInfo: "Kırılmaya karşı çift kat koruyucu ambalaj ile mağaza teslimi veya kargo gönderimi.",
+  aboutText:
+    "Sarı Liman’da küçük atölyelerden seçilen seramik sofra parçalarını ve sade hediyelik objeleri bir araya getiriyoruz.",
+  trustBadges: ["Koruyucu Hediye Paketi", "Mağazadan Teslim"],
+  categories: [
+    "Seramik Kupalar",
+    "Kahve Fincanları",
+    "Sofra & Sunum Tabakları",
+    "Vazo & Mumluklar",
+    "Hediye Kutuları",
+  ],
+  products: [
+    {
+      name: "Benekli Taş Seramik Kahve Kupası (280 ml)",
+      detail: "Mat sırlı, elde şekillendirilmiş günlük kahve kupası.",
+      price: "420 ₺",
+    },
+    {
+      name: "İkili Espresso Fincan ve Tabak Takımı",
+      detail: "Hediye kutulu, taş dokulu iki kişilik fincan seti.",
+      price: "780 ₺",
+    },
+    {
+      name: "Geniş Kenarlı Seramik Meyve & Salata Kâsesi",
+      detail: "26 cm çapında el yapımı sofra kâsesi.",
+      price: "940 ₺",
+    },
+    {
+      name: "Kurumsal veya Özel Gün İçin Kişisel Seramik Hediye Seti",
+      detail: "Adet ve parça seçimine göre hazırlanır.",
+    },
+  ],
+};
+
+const ETICARET_EDGECASES_CONFIG = {
+  schemaVersion: 1,
+  sector: "e_ticaret",
+  businessName:
+    "Anadolu Güneş İş Kıyafetleri, Güvenlik Ekipmanları ve Teknik Tekstil Tedarik Mağazası Ltd. Şti.",
+  tagline:
+    "Ankara Ostim’de şantiye, atölye, gıda ve hizmet ekipleri için dayanıklı iş kıyafetleri ve koruyucu ekipmanlar.",
+  city: "Ankara",
+  district: "Yenimahalle",
+  phone: "+90 532 610 35 35",
+  whatsappPhone: "+90 532 610 35 35",
+  email: "satis@anadolugunesis-ornek.com.tr",
+  address: "Ostim OSB 100. Yıl Bulvarı No: 112/C, Yenimahalle / Ankara",
+  workingHours: "Pazartesi – Cumartesi · 08:00 – 18:30",
+  primaryColor: "#0A0A0A",
+  accentColor: "#EAB308",
+  categories: [
+    "İş Pantolonları",
+    "Reflektörlü Yelekler",
+    "İş Güvenliği Ayakkabıları",
+    "Çelik Burunlu Botlar",
+    "Polar & Softshell Montlar",
+    "Aşçı & Mutfak Önlükleri",
+    "Atölye Tulumları",
+    "Koruyucu İş Eldivenleri",
+    "Baret & Baş Koruyucular",
+    "Koruyucu Gözlükler",
+    "Kulak Koruyucular",
+    "Toz Maskeleri",
+    "Yağmurluk & Su Geçirmez Takımlar",
+    "Kışlık Termal İçlikler",
+    "Kısa Kollu Polo Tişörtler",
+    "Saha Çantaları & Kemerler",
+    "İlk Yardım Çantaları",
+    "Uyarı Levhaları",
+    "Tek Kullanımlık Bone & Galoş",
+    "Kurumsal Baskılı İş Kıyafetleri",
+  ],
+  products: [
+    {
+      name: "Çok Cepli, Diz Takviyeli, Reflektör Şeritli Dört Mevsim Saha ve Atölye İş Pantolonu (S–3XL)",
+      detail:
+        "Yırtılmaya dayanıklı pamuk-polyester gabardin kumaş, çift dikişli cep yapısı ve farklı renk seçenekleri.",
+      price: "1.290 ₺",
+    },
+  ],
+};
+
 const DEMO_FIXTURES = {
   "tasimacilik-full-sample-0001": { status: 200, config: FULL_CONFIG },
   "tasimacilik-minimal-0002": { status: 200, config: MINIMAL_CONFIG },
@@ -1115,6 +1356,11 @@ const DEMO_FIXTURES = {
   "gayrimenkul-minimal-0028": { status: 200, config: GAYRIMENKUL_MINIMAL_CONFIG },
   "gayrimenkul-lightbrand-0029": { status: 200, config: GAYRIMENKUL_LIGHT_BRAND_CONFIG },
   "gayrimenkul-edgecases-0030": { status: 200, config: GAYRIMENKUL_EDGECASES_CONFIG },
+  "e-ticaret-full-0031": { status: 200, config: ETICARET_FULL_CONFIG },
+  "e-ticaret-partial-price-0032": { status: 200, config: ETICARET_PARTIAL_PRICE_CONFIG },
+  "e-ticaret-categories-only-0033": { status: 200, config: ETICARET_CATEGORIES_ONLY_CONFIG },
+  "e-ticaret-lightbrand-0034": { status: 200, config: ETICARET_LIGHT_BRAND_CONFIG },
+  "e-ticaret-edgecases-0035": { status: 200, config: ETICARET_EDGECASES_CONFIG },
 };
 
 const server = http.createServer((req, res) => {
