@@ -7,6 +7,7 @@ import { DemoErrorState } from "@/components/demo/demo-error-state";
 import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
 import { DisKlinigiTemplate } from "@/components/demo/dis-klinigi-template";
+import { ETicaretTemplate } from "@/components/demo/e-ticaret/e-ticaret-template";
 import { GayrimenkulTemplate } from "@/components/demo/gayrimenkul-template";
 import { SaglikTemplate } from "@/components/demo/saglik-template";
 import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
@@ -167,6 +168,19 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
             isPreview={preview}
           />
           <GayrimenkulTemplate config={demo.config} />
+        </>
+      );
+
+    case "e_ticaret":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <ETicaretTemplate config={demo.config} />
         </>
       );
 

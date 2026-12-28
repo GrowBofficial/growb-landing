@@ -1,0 +1,200 @@
+/* Bricolage Grotesque (OFL 1.1, variable opsz 12..96, wght 200..800) — loaded only on e_ticaret */
+@font-face {
+  font-family: "Bricolage Grotesque Demo";
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/demo/e-ticaret/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque Demo";
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/demo/e-ticaret/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  color: #111111;
+  font-family:
+    "Bricolage Grotesque Demo",
+    var(--font-inter),
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-optical-sizing: auto;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 3rem;
+  }
+}
+
+.shopTitle {
+  font-size: clamp(2.15rem, 4.4vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: #111111;
+  text-wrap: balance;
+}
+
+.shopTitleLong {
+  font-size: clamp(1.6rem, 2.85vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #111111;
+  text-wrap: balance;
+}
+
+.shopLead {
+  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
+  color: #3f4348;
+  max-width: 58ch;
+}
+
+.sectionHeading {
+  font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: #111111;
+}
+
+/* Cut-corner shop label: crisp outer ink frame + matching clipped interior */
+.cutLabelFrame {
+  position: relative;
+  display: block;
+  background-color: #111111;
+  padding: 1.5px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.cutLabelInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 17px, 100% 100%, 0 100%);
+}
+
+.cutLabelCompactFrame {
+  position: relative;
+  display: inline-flex;
+  background-color: #111111;
+  padding: 1.5px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+.cutLabelCompactInner {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+}
+
+/* Punched hang-tag label: crisp rectangular card with physical eyelet hole */
+.punchedLabel {
+  position: relative;
+  border: 1.5px solid #111111;
+  border-radius: 6px;
+}
+
+.eyelet {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  border: 1.5px solid #111111;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--et-tag-tint);
+  flex-shrink: 0;
+}
+
+.eyeletSmall {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  border: 1.5px solid #111111;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.priceValue {
+  font-size: clamp(1.85rem, 2.5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  font-variant-numeric: tabular-nums;
+  color: #111111;
+}
+
+.priceValueFeatured {
+  font-size: clamp(2.1rem, 3.2vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: #111111;
+}
+
+.photoFrame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  overflow: hidden;
+  border: 1.5px solid #111111;
+  border-radius: 6px;
+  background-color: #f4f4f2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .interactiveLift {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .interactiveLift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition-property: none !important;
+    animation: none !important;
+  }
+}
