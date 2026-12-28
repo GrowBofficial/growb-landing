@@ -2,9 +2,11 @@ import React, { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchDemoByToken } from "@/lib/growb-demo-server";
+import { hasDemoTemplate } from "@/lib/growb-demo-types";
 import { DemoErrorState } from "@/components/demo/demo-error-state";
 import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
+import { SaglikTemplate } from "@/components/demo/saglik-template";
 import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
 import { YolYardimTemplate } from "@/components/demo/yol-yardim-template";
 
@@ -42,7 +44,7 @@ export async function generateMetadata({ params, searchParams }: DemoPageProps):
     follow: false,
   };
 
-  if (result.status === "ok") {
+  if (result.status === "ok" && hasDemoTemplate(result.demo.config.sector)) {
     return {
       title: `${result.demo.businessName} — Web Sitesi Önizlemesi`,
       description: result.demo.config.tagline,
@@ -110,6 +112,19 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
             isPreview={preview}
           />
           <TasimacilikTemplate config={demo.config} />
+        </>
+      );
+
+    case "saglik":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <SaglikTemplate config={demo.config} />
         </>
       );
 
