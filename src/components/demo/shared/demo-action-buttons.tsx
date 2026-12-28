@@ -15,6 +15,7 @@ interface DemoActionButtonsProps {
   callPriority?: boolean;
   primaryChannel?: "phone" | "whatsapp";
   whatsappPriority?: boolean;
+  shape?: "pill" | "rect";
 }
 
 export function DemoActionButtons({
@@ -30,13 +31,14 @@ export function DemoActionButtons({
   callPriority = false,
   primaryChannel = "phone",
   whatsappPriority = false,
+  shape = "pill",
 }: DemoActionButtonsProps) {
   const tel = buildTelHref(phone);
   const whatsapp = buildWhatsAppHref(whatsappPhone, message);
   if (!tel && !whatsapp) return null;
 
-  const button =
-    "inline-flex min-h-[52px] flex-auto items-center justify-center gap-2 rounded-full border px-3 py-3 text-sm font-bold motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] md:flex-none lg:px-5 lg:text-base lg:min-h-[58px] xl:px-6";
+  const radius = shape === "rect" ? "rounded-[3px]" : "rounded-full";
+  const button = `inline-flex min-h-[52px] flex-auto items-center justify-center gap-2 ${radius} border px-3 py-3 text-sm font-bold motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] md:flex-none lg:px-5 lg:text-base lg:min-h-[58px] xl:px-6`;
 
   const callButton = tel ? (
     <a
