@@ -1,0 +1,208 @@
+.page {
+  min-height: calc(100svh - 49px);
+  display: flex;
+  flex-direction: column;
+  color: #102029;
+  background: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.page :is(section, footer, main, a, summary, div[id^="tedavi-"]) {
+  scroll-margin-block: 6.5rem;
+}
+
+.page :focus-visible {
+  outline: 3px solid #0284c7 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.96);
+}
+
+.heroBand {
+  position: relative;
+  background: radial-gradient(ellipse 72% 65% at 88% 12%, var(--dk-glaze) 0%, #ffffff 66%);
+  overflow: hidden;
+}
+
+.heroInner {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  padding: 1rem 1.25rem 2.25rem;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.heroTitle {
+  font-size: clamp(1.9rem, 7.8vw, 3.45rem);
+  line-height: 1.07;
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  color: #0b1922;
+}
+
+.heroTitleLong {
+  font-size: clamp(1.42rem, 5vw, 2.3rem);
+  line-height: 1.16;
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  color: #0b1922;
+}
+
+.heroLead {
+  max-width: 47ch;
+  color: #425560;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.66;
+}
+
+.heroPhotoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 2.25rem 2.25rem 1.35rem 1.35rem;
+  background: #edf4f7;
+  box-shadow:
+    0 24px 54px -32px rgba(11, 25, 34, 0.22),
+    0 0 0 1px rgba(16, 32, 41, 0.06);
+}
+
+.enamelPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2.5rem 2.5rem 1.4rem 1.4rem;
+  background: #edf4f7;
+  box-shadow: 0 18px 42px -28px rgba(11, 25, 34, 0.2);
+}
+
+.section,
+.band,
+.split {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  padding: 3.1rem 1.25rem;
+}
+
+.split {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.section {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.page h2 {
+  font-weight: 750;
+  font-size: clamp(1.65rem, 2.85vw, 2.4rem);
+  line-height: 1.14;
+  letter-spacing: -0.036em;
+  color: #0b1922;
+}
+
+.page footer h2 {
+  color: #ffffff;
+}
+
+.treatmentGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+@media (max-width: 767px) {
+  .page {
+    min-height: calc(100svh - 81px);
+  }
+}
+
+@media (min-width: 640px) {
+  .heroInner,
+  .section,
+  .band,
+  .split {
+    padding-inline: 2rem;
+  }
+  .treatmentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .heroInner {
+    padding-block: 2.25rem 3.5rem;
+    gap: 2.5rem;
+  }
+  .section {
+    grid-template-columns: 4fr 6fr;
+    column-gap: 4.5vw;
+    padding-block: 4.4rem;
+  }
+  .split {
+    grid-template-columns: 5fr 6fr;
+    column-gap: 4.5vw;
+    padding-block: 4.4rem;
+  }
+  .band {
+    padding-block: 4.4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroInner,
+  .section,
+  .band,
+  .split {
+    padding-inline: 3rem;
+  }
+  .heroInner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.96fr);
+    gap: 3.5rem;
+    padding-block: 2.75rem 4.25rem;
+  }
+  .heroPhotoFrame {
+    aspect-ratio: 5 / 4;
+    border-radius: 3.5rem 3.5rem 1.75rem 1.75rem;
+  }
+  .enamelPhoto {
+    border-radius: 3rem 3rem 1.5rem 1.5rem;
+  }
+  .band {
+    padding-block: 5rem;
+  }
+  .section,
+  .split {
+    column-gap: 4.5rem;
+    padding-block: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy {
+    animation: dkLift 0.42s ease-out;
+  }
+  .heroVisual {
+    animation: dkLift 0.54s ease-out;
+  }
+}
+
+@keyframes dkLift {
+  from {
+    opacity: 0.8;
+    transform: translateY(7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition-property: none;
+  }
+}

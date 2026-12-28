@@ -18,6 +18,7 @@ export const IMPLEMENTED_DEMO_SECTORS = [
   "tasimacilik",
   "saglik",
   "yapi_is_makinesi",
+  "dis_klinigi",
 ] as const;
 export type ImplementedDemoSector = (typeof IMPLEMENTED_DEMO_SECTORS)[number];
 
