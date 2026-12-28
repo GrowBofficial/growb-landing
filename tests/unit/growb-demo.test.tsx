@@ -279,7 +279,7 @@ describe("GrowB Demo Types & Zod Validation (growb-demo-types)", () => {
       expect(hasDemoTemplate("dis_klinigi")).toBe(true);
       expect(hasDemoTemplate("gayrimenkul")).toBe(true);
       expect(hasDemoTemplate("e_ticaret")).toBe(false);
-      expect(hasDemoTemplate("egitim")).toBe(false);
+      expect(hasDemoTemplate("egitim")).toBe(true);
       expect(hasDemoTemplate("uretim_ihracat")).toBe(false);
 
       // Required lists reject 0 and 21 entries; accept 20

@@ -1084,6 +1084,161 @@ const GAYRIMENKUL_EDGECASES_CONFIG = {
   ],
 };
 
+const EGITIM_DIL_OKULU_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName: "Kuzey Işığı Yabancı Dil Okulu",
+  tagline:
+    "Çankaya’da çocuklar, gençler ve yetişkinler için konuşma odaklı yabancı dil programları.",
+  city: "Ankara",
+  district: "Çankaya",
+  phone: "0532 410 06 41",
+  whatsappPhone: "0532 410 06 41",
+  email: "bilgi@kuzeyisigidil-ornek.com.tr",
+  address: "Kavaklıdere Mahallesi Bestekâr Sokak No: 28 Kat: 3, Çankaya / Ankara",
+  workingHours: "Pazartesi – Cumartesi · 09:00 – 20:30",
+  primaryColor: "#1E4D40",
+  accentColor: "#D97706",
+  aboutText:
+    "Kuzey Işığı Yabancı Dil Okulu’nda her yaş grubunun günlük yaşamda ve iş hayatında dili rahatça kullanabilmesi için düzenli, sade bir ders işleyişi sunuyoruz.\nBaşlamadan önce hedeflerinizi birlikte konuşuyor, size uygun programı ve ders düzenini netleştiriyoruz.",
+  trustBadges: [
+    "Konuşma Odaklı Programlar",
+    "Yüz Yüze ve Çevrim İçi Seçenek",
+    "Çocuk ve Yetişkin Grupları",
+    "Doğrudan Eğitmen Görüşmesi",
+  ],
+  courses: [
+    "Genel İngilizce",
+    "İş İngilizcesi ve Sunum",
+    "Almanca Konuşma Programı",
+    "Çocuklar İçin İngilizce",
+    "İspanyolca Başlangıç",
+    "Sınavlara Hazırlık İngilizce",
+  ],
+  ageGroups: ["İlkokul Öğrencileri", "Ortaokul ve Lise", "Üniversite ve Yetişkinler"],
+  lessonFormats: ["Yüz Yüze Sınıf Dersi", "Birebir Özel Ders", "Canlı Çevrim İçi Ders"],
+  people: [
+    { name: "Defne Şahin", title: "İngilizce Eğitmeni" },
+    { name: "Çağrı Özdemir", title: "Almanca Eğitmeni" },
+    { name: "İpek Gündoğdu", title: "Çocuk Programları Eğitmeni" },
+    { name: "Kerem Arslan", title: "İspanyolca Eğitmeni" },
+  ],
+  hasTrialLesson: true,
+};
+
+const EGITIM_MUZIK_MINIMAL_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName: "Nota Müzik Atölyesi",
+  tagline: "Eskişehir’de her yaştan katılımcı için birebir piyano dersleri.",
+  city: "Eskişehir",
+  phone: "0535 222 26 42",
+  primaryColor: "#7C2D3B",
+  accentColor: "#C88A3B",
+  courses: ["Piyano Eğitimi"],
+  hasTrialLesson: true,
+};
+
+const EGITIM_DERSHANE_20_KURS_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName:
+    "Anadolu Bilim Kültür Fen Matematik ve Yabancı Dil Etüt Özel Öğretim Kursu Ltd. Şti.",
+  tagline:
+    "Kayseri Melikgazi’de okul derslerine destek, etüt takibi ve çok branşlı akademik hazırlık programları.",
+  city: "Kayseri",
+  district: "Melikgazi",
+  phone: "+90 533 380 38 43",
+  whatsappPhone: "+90 533 380 38 43",
+  email: "kayit@anadolubilimkurs-ornek.com.tr",
+  address: "Alpaslan Mahallesi Kızılırmak Caddesi No: 52, Melikgazi / Kayseri",
+  workingHours: "Pazartesi – Pazar · 08:30 – 20:00",
+  primaryColor: "#0F172A",
+  accentColor: "#2563EB",
+  aboutText:
+    "Melikgazi’de ortaokul ve lise öğrencilerinin okul derslerini düzenli takip etmeleri için branş öğretmenleriyle planlı etüt ve konu çalışma programları yürütüyoruz.",
+  trustBadges: ["Branş Öğretmenleri", "Düzenli Etüt Takibi", "Veli Bilgilendirme"],
+  courses: [
+    "Lise Matematik",
+    "Geometri",
+    "Fizik",
+    "Kimya",
+    "Biyoloji",
+    "Türkçe ve Paragraf",
+    "Türk Dili ve Edebiyatı",
+    "Tarih",
+    "Coğrafya",
+    "Felsefe Grubu",
+    "Ortaokul Matematik",
+    "Fen Bilimleri",
+    "Sosyal Bilgiler",
+    "İngilizce Destek",
+    "TYT Hazırlık",
+    "AYT Sayısal",
+    "AYT Eşit Ağırlık",
+    "LGS Hazırlık",
+    "Hızlı Okuma ve Anlama",
+    "Ödev ve Etüt Takibi",
+  ],
+  ageGroups: ["5–8. Sınıf", "9–11. Sınıf", "12. Sınıf ve Mezun"],
+  lessonFormats: ["Küçük Grup Dersi", "Birebir Takviye", "Hafta Sonu Etüt"],
+  people: [
+    { name: "Oğuzhan Çelik", title: "Matematik" },
+    { name: "Şeyma Karataş", title: "Fizik" },
+    { name: "İlker Aydın", title: "Kimya" },
+    { name: "Gülşen Yılmaz", title: "Biyoloji" },
+    { name: "Tuğba Demir", title: "Türkçe ve Edebiyat" },
+    { name: "Mertcan Kaya", title: "Geometri" },
+    { name: "Özgür Şimşek", title: "Tarih ve Coğrafya" },
+    { name: "Büşra Aksoy" },
+  ],
+  hasTrialLesson: false,
+};
+
+const EGITIM_ACIK_RENK_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName: "Güneş Sanat ve Ritim Atölyesi",
+  tagline:
+    "İzmir Karşıyaka’da çocuklar ve yetişkinler için resim, seramik ve temel çizim atölyeleri.",
+  city: "İzmir",
+  district: "Karşıyaka",
+  phone: "0542 350 35 44",
+  whatsappPhone: "0542 350 35 44",
+  email: "merhaba@gunessanat-ornek.com.tr",
+  address: "Bostanlı Mahallesi Cengiz Kocatoros Sokak No: 16/A, Karşıyaka / İzmir",
+  workingHours: "Salı – Pazar · 10:00 – 19:30",
+  primaryColor: "#FEF08A",
+  accentColor: "#BAE6FD",
+  aboutText:
+    "Bostanlı’da sakin ve aydınlık atölyemizde hem çocuklar hem yetişkinler için uygulamalı resim, suluboya ve seramik çalışmaları düzenliyoruz.",
+  trustBadges: ["Uygulamalı Atölye", "Çocuk ve Yetişkin Programları"],
+  courses: ["Suluboya ve Çizim Atölyesi", "Seramik Şekillendirme", "Çocuk Sanat Atölyesi"],
+  ageGroups: ["Çocuklar", "Gençler", "Yetişkinler"],
+  lessonFormats: ["Hafta İçi Atölye", "Hafta Sonu Atölye"],
+  people: [
+    { name: "Eylül Öztürk", title: "Resim ve Çizim" },
+    { name: "Doruk Başaran", title: "Seramik Atölyesi" },
+  ],
+  hasTrialLesson: true,
+};
+
+const EGITIM_SURUCU_KURSU_CONFIG = {
+  schemaVersion: 1,
+  sector: "egitim",
+  businessName: "Örnek Sürücü ve Trafik Eğitim Merkezi",
+  tagline: "Nevşehir Merkez’de B sınıfı sürücü belgesi ve direksiyon geliştirme eğitimleri.",
+  city: "Nevşehir",
+  district: "Merkez",
+  phone: "0541 384 50 45",
+  primaryColor: "#1D4ED8",
+  accentColor: "#EA580C",
+  courses: ["B Sınıfı Otomatik", "B Sınıfı Manuel", "Direksiyon Geliştirme Dersi", "A2 Motosiklet"],
+  lessonFormats: ["Teorik Sınıf Eğitimi", "Birebir Direksiyon Pratiği"],
+  people: [{ name: "İbrahim Kılıç" }],
+  hasTrialLesson: false,
+};
+
 const DEMO_FIXTURES = {
   "tasimacilik-full-sample-0001": { status: 200, config: FULL_CONFIG },
   "tasimacilik-minimal-0002": { status: 200, config: MINIMAL_CONFIG },
@@ -1115,6 +1270,11 @@ const DEMO_FIXTURES = {
   "gayrimenkul-minimal-0028": { status: 200, config: GAYRIMENKUL_MINIMAL_CONFIG },
   "gayrimenkul-lightbrand-0029": { status: 200, config: GAYRIMENKUL_LIGHT_BRAND_CONFIG },
   "gayrimenkul-edgecases-0030": { status: 200, config: GAYRIMENKUL_EDGECASES_CONFIG },
+  "egitim-dil-okulu-0041": { status: 200, config: EGITIM_DIL_OKULU_CONFIG },
+  "egitim-muzik-minimal-0042": { status: 200, config: EGITIM_MUZIK_MINIMAL_CONFIG },
+  "egitim-dershane-20-kurs-0043": { status: 200, config: EGITIM_DERSHANE_20_KURS_CONFIG },
+  "egitim-acik-renk-0044": { status: 200, config: EGITIM_ACIK_RENK_CONFIG },
+  "egitim-surucu-kursu-0045": { status: 200, config: EGITIM_SURUCU_KURSU_CONFIG },
 };
 
 const server = http.createServer((req, res) => {
