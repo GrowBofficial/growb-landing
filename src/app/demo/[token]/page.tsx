@@ -8,6 +8,7 @@ import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
 import { DisKlinigiTemplate } from "@/components/demo/dis-klinigi-template";
 import { GayrimenkulTemplate } from "@/components/demo/gayrimenkul-template";
+import { EgitimTemplate } from "@/components/demo/egitim/egitim-template";
 import { SaglikTemplate } from "@/components/demo/saglik-template";
 import { TasimacilikTemplate } from "@/components/demo/tasimacilik-template";
 import { YapiIsMakinesiTemplate } from "@/components/demo/yapi-is-makinesi-template";
@@ -167,6 +168,19 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
             isPreview={preview}
           />
           <GayrimenkulTemplate config={demo.config} />
+        </>
+      );
+
+    case "egitim":
+      return (
+        <>
+          <DemoPreviewBar
+            businessName={demo.businessName}
+            expiresAt={demo.expiresAt}
+            remainingSeconds={demo.remainingSeconds}
+            isPreview={preview}
+          />
+          <EgitimTemplate config={demo.config} />
         </>
       );
 

@@ -20,6 +20,7 @@ export const IMPLEMENTED_DEMO_SECTORS = [
   "yapi_is_makinesi",
   "dis_klinigi",
   "gayrimenkul",
+  "egitim",
 ] as const;
 export type ImplementedDemoSector = (typeof IMPLEMENTED_DEMO_SECTORS)[number];
 
