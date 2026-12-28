@@ -1,5 +1,6 @@
 import React from "react";
-import { getBusinessInitials, type DemoPerson } from "@/lib/growb-demo-types";
+import type { DemoPerson } from "@/lib/growb-demo-types";
+import { DemoPeopleList } from "../shared/demo-people-list";
 import styles from "./saglik.module.css";
 
 interface SaglikPeopleProps {
@@ -11,13 +12,6 @@ export function SaglikPeople({ people, surface = "linen" }: SaglikPeopleProps) {
   if (people.length === 0) return null;
 
   const isSingle = people.length === 1;
-  const gridCols = isSingle
-    ? "grid-cols-1 max-w-xl"
-    : people.length === 2
-      ? "grid-cols-1 sm:grid-cols-2"
-      : people.length === 4
-        ? "grid-cols-1 sm:grid-cols-2"
-        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
   return (
     <section
@@ -40,31 +34,13 @@ export function SaglikPeople({ people, surface = "linen" }: SaglikPeopleProps) {
           </p>
         </div>
 
-        <ul className={`grid gap-4 sm:gap-5 ${gridCols}`}>
-          {people.map((person, index) => (
-            <li
-              key={`${person.name}-${index}`}
-              className={`flex items-center gap-4 rounded-2xl border border-[#182226]/10 p-5 sm:p-6 ${
-                surface === "white" ? "bg-[var(--demo-paper)]" : "bg-white"
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className="ring-[#182226]/8 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--sg-soft-tint)] text-base font-bold tracking-tight text-[var(--demo-ink)] ring-1"
-              >
-                {getBusinessInitials(person.name)}
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-[1.03rem] font-bold leading-snug tracking-[-0.015em] text-[#131c20]">
-                  {person.name}
-                </h3>
-                {person.title && (
-                  <p className="mt-1 text-[14px] leading-snug text-[#46545a]">{person.title}</p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <DemoPeopleList
+          people={people}
+          cardClassName={`flex items-center gap-4 rounded-2xl border border-[#182226]/10 p-5 sm:p-6 ${
+            surface === "white" ? "bg-[var(--demo-paper)]" : "bg-white"
+          }`}
+          avatarClassName="ring-[#182226]/8 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--sg-soft-tint)] text-base font-bold tracking-tight text-[var(--demo-ink)] ring-1"
+        />
       </div>
     </section>
   );
