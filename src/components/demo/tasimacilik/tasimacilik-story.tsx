@@ -21,6 +21,7 @@ export function TasimacilikStory({
   return (
     <section
       id="hakkimizda"
+      data-demo-section="about"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.storyGrid}>

@@ -20,7 +20,7 @@ export function SaglikHero({ config, location, services, heroPhoto, actions }: S
   const extraCount = Math.max(0, services.length - previewServices.length);
 
   return (
-    <section aria-labelledby="sg-hero-title" className={styles.heroBand}>
+    <section aria-labelledby="sg-hero-title" data-demo-section="hero" className={styles.heroBand}>
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] font-semibold text-[var(--demo-ink)]">

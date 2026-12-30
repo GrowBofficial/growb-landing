@@ -92,6 +92,7 @@ export function EgitimCourseGrid({
   return (
     <ul
       aria-label="Eğitim programları"
+      data-demo-section="courses"
       className={
         isCompact
           ? "grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-4"
@@ -220,13 +221,18 @@ function PosterCourseBlock({
   const posterClasses = `${styles.courseBlock} ${styles.tileStrong} rounded-[26px] p-6 sm:rounded-[30px] sm:p-10`;
 
   if (!href) {
-    return <div className={posterClasses}>{inner}</div>;
+    return (
+      <div data-demo-section="courses" className={posterClasses}>
+        {inner}
+      </div>
+    );
   }
 
   return (
     <a
       href={href}
       data-course-block="true"
+      data-demo-section="courses"
       target={hasWhatsapp ? "_blank" : undefined}
       rel={hasWhatsapp ? "noopener noreferrer" : undefined}
       aria-label={

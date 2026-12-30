@@ -59,6 +59,7 @@ export function UretimCapabilities({
     <section
       id="yetenekler"
       aria-labelledby="ui-capabilities-title"
+      data-demo-section="capabilities"
       className="border-b border-[var(--ui-rule)] bg-[var(--ui-ground)] py-11 sm:py-14 lg:py-16"
     >
       <div className={styles.sheet}>

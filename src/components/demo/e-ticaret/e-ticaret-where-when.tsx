@@ -34,6 +34,7 @@ export function ETicaretWhereWhen({
     <section
       id="nerede-ne-zaman"
       aria-labelledby="et-where-heading"
+      data-demo-section="contact"
       className="border-t-[1.5px] border-[#111111]/15 bg-white"
     >
       <div className={`${styles.container} py-12 sm:py-16 lg:py-20`}>
@@ -101,7 +102,10 @@ export function ETicaretWhereWhen({
             </div>
 
             {deliveryInfo && (
-              <div className={`${styles.punchedLabel} bg-white p-5 sm:col-span-2 sm:p-6`}>
+              <div
+                data-demo-section="delivery"
+                className={`${styles.punchedLabel} bg-white p-5 sm:col-span-2 sm:p-6`}
+              >
                 <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#111111]">
                   <Package
                     size={16}

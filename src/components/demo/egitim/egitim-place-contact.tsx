@@ -55,9 +55,10 @@ export function EgitimPlaceContact({
     <footer
       id="iletisim"
       aria-label="Yer ve iletişim"
+      data-demo-section="footer"
       className="mt-6 pb-8 pt-4 sm:mt-8 sm:pb-12 lg:pb-16"
     >
-      <div className={styles.boardContainer}>
+      <div data-demo-section="contact" className={styles.boardContainer}>
         <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
           {/* Place & Hours block */}
           <div className="rounded-[26px] border border-[#171a1f]/10 bg-white p-5 sm:rounded-[30px] sm:p-8 lg:col-span-7 lg:p-10">

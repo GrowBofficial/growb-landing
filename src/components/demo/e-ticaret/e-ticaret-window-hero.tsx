@@ -23,7 +23,7 @@ export function ETicaretWindowHero({
   const hasWhatsapp = Boolean(buildWhatsAppHref(config.whatsappPhone));
 
   return (
-    <section aria-labelledby="et-shop-title" className="bg-white">
+    <section aria-labelledby="et-shop-title" data-demo-section="hero" className="bg-white">
       <div className={`${styles.container} pb-10 pt-6 sm:pb-12 sm:pt-9 lg:pb-14 lg:pt-11`}>
         {/* Shop name, one sentence, and immediate primary action — NO hero photo */}
         <div className="flex flex-col gap-5 border-b-[1.5px] border-[#111111] pb-5 sm:pb-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
@@ -38,7 +38,7 @@ export function ETicaretWindowHero({
         </div>
 
         {/* Category wall directly on the first screen (desktop & 390px phone) */}
-        <div id="kategoriler" className="pt-5 sm:pt-7">
+        <div id="kategoriler" data-demo-section="categories" className="pt-5 sm:pt-7">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 sm:mb-5">
             <div className="flex items-center gap-2.5">
               <span

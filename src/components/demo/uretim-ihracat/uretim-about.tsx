@@ -39,6 +39,7 @@ export function UretimAbout({
     <section
       id="hakkimizda"
       aria-labelledby="ui-about-title"
+      data-demo-section="about"
       className="border-b border-[var(--ui-rule)] bg-[var(--ui-ground)] py-11 sm:py-14 lg:py-16"
     >
       <div className={styles.sheet}>

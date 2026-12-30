@@ -25,7 +25,12 @@ export function EgitimAbout({ businessName, aboutText, trustBadges }: EgitimAbou
     : [];
 
   return (
-    <section id="hakkimizda" aria-labelledby="eg-about-title" className="py-5 sm:py-7 lg:py-9">
+    <section
+      id="hakkimizda"
+      aria-labelledby="eg-about-title"
+      data-demo-section="about"
+      className="py-5 sm:py-7 lg:py-9"
+    >
       <div className={styles.boardContainer}>
         <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
           {hasAbout && (

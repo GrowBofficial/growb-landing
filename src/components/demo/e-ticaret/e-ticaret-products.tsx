@@ -69,7 +69,12 @@ export function ETicaretProducts({
   const hasWhatsapp = Boolean(buildWhatsAppHref(whatsappPhone));
 
   return (
-    <section id="urunler" aria-labelledby="et-products-heading" className="bg-white">
+    <section
+      id="urunler"
+      aria-labelledby="et-products-heading"
+      data-demo-section="products"
+      className="bg-white"
+    >
       <div className={`${styles.container} pb-14 pt-2 sm:pb-16 lg:pb-20`}>
         <div className="mb-7 flex flex-col gap-3 border-t-[1.5px] border-[#111111]/15 pt-8 sm:mb-9 md:flex-row md:items-end md:justify-between">
           <div>

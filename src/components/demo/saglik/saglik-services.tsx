@@ -67,6 +67,7 @@ export function SaglikServices({ services, surface = "white" }: SaglikServicesPr
     <section
       id="hizmetler"
       aria-labelledby="sg-services-heading"
+      data-demo-section="services"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.section}>

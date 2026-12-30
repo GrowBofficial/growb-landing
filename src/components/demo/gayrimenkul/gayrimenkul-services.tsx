@@ -84,6 +84,7 @@ export function GayrimenkulServices({
     <section
       id="hizmetler"
       aria-labelledby="gm-services-heading"
+      data-demo-section="services"
       className={surface === "white" ? "bg-white" : "bg-[var(--gm-band)]"}
     >
       <div className={styles.section}>

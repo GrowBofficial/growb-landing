@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchDemoByToken } from "@/lib/growb-demo-server";
 import { hasDemoTemplate, type DemoSiteConfig } from "@/lib/growb-demo-types";
+import { isDemoPreviewQueryValue } from "@/lib/demo-signals";
 import { DemoErrorState } from "@/components/demo/demo-error-state";
 import { DemoExpiredState } from "@/components/demo/demo-expired-state";
 import { DemoPreviewBar } from "@/components/demo/demo-preview-bar";
+import { DemoSignalTracker } from "@/components/demo/demo-signal-tracker";
 import { DisKlinigiTemplate } from "@/components/demo/dis-klinigi-template";
 import { ETicaretTemplate } from "@/components/demo/e-ticaret/e-ticaret-template";
 import { EgitimTemplate } from "@/components/demo/egitim/egitim-template";
@@ -30,11 +32,7 @@ interface DemoPageProps {
 }
 
 function isPreviewRequest(searchParams?: { preview?: string | string[] }): boolean {
-  const value = searchParams?.preview;
-  if (Array.isArray(value)) {
-    return value.includes("1");
-  }
-  return value === "1";
+  return isDemoPreviewQueryValue(searchParams?.preview);
 }
 
 // Per-request memoization so generateMetadata and DemoPage share one upstream fetch
@@ -115,7 +113,11 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
   }
 
   if (result.status === "expired") {
-    return <DemoExpiredState code={result.code} contact={result.contact} />;
+    const expiredView = <DemoExpiredState code={result.code} contact={result.contact} />;
+    if (result.code === "DEMO_EXPIRED" && !preview) {
+      return <DemoSignalTracker token={params.token.trim()}>{expiredView}</DemoSignalTracker>;
+    }
+    return expiredView;
   }
 
   if (result.status === "error") {
@@ -129,7 +131,7 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
     notFound();
   }
 
-  return (
+  const demoContent = (
     <>
       <DemoPreviewBar
         businessName={demo.businessName}
@@ -141,4 +143,10 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
       {template}
     </>
   );
+
+  if (preview) {
+    return demoContent;
+  }
+
+  return <DemoSignalTracker token={demo.token}>{demoContent}</DemoSignalTracker>;
 }

@@ -35,6 +35,7 @@ export function SaglikLocationHours({
     <section
       id="ulasim"
       aria-labelledby="sg-location-heading"
+      data-demo-section="contact"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={showLoungePhoto ? styles.split : styles.section}>

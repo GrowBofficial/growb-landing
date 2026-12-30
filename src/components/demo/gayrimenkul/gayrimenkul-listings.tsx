@@ -33,6 +33,7 @@ export function GayrimenkulListings({
     <section
       id="portfoy"
       aria-labelledby="gm-listings-heading"
+      data-demo-section="listings"
       className={surface === "white" ? "bg-white" : "bg-[var(--gm-band)]"}
     >
       <div className={styles.band}>

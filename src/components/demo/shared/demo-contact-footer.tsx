@@ -33,10 +33,14 @@ export function DemoContactFooter({
     <footer
       id="iletisim"
       aria-label="İletişim"
+      data-demo-section="footer"
       className="bg-[var(--demo-footer)] text-white [&_a[href^=tel]]:border-white"
     >
       <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 lg:px-12 lg:py-20">
-        <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
+        <div
+          data-demo-section="contact"
+          className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16"
+        >
           <div>{children}</div>
 
           <address className="grid gap-4 border-t border-white/15 pt-7 text-[15px] not-italic leading-relaxed text-white/90 lg:border-l lg:border-t-0 lg:py-2 lg:pl-10">

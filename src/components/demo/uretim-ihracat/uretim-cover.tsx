@@ -109,6 +109,7 @@ export function UretimCover({
   return (
     <section
       aria-labelledby="ui-cover-title"
+      data-demo-section="hero"
       className="border-b-2 border-[var(--ui-ink)] bg-[var(--ui-sheet)]"
     >
       <div className={`${styles.sheet} pb-8 pt-7 sm:pb-10 sm:pt-10 lg:pb-12 lg:pt-12`}>

@@ -12,7 +12,7 @@ interface HeroProps {
 
 export function TasimacilikHero({ location, tagline, service, children }: HeroProps) {
   return (
-    <section className={styles.hero}>
+    <section data-demo-section="hero" className={styles.hero}>
       <div className={styles.copy}>
         <p className="flex items-center gap-2 text-[15px] font-semibold text-[var(--demo-ink)] sm:text-base">
           <MapPin size={19} className="shrink-0" aria-hidden="true" />

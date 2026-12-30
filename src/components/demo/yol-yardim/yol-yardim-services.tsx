@@ -76,6 +76,7 @@ export function YolYardimServices({ services, surface = "white" }: YolYardimServ
     <section
       id="hizmetler"
       aria-labelledby="yy-services-heading"
+      data-demo-section="services"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.section}>

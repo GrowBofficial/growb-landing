@@ -16,6 +16,7 @@ export function UretimCountries({ sectionIndex, countries, lang, copy }: UretimC
     <section
       id="ihracat"
       aria-labelledby="ui-countries-title"
+      data-demo-section="exports"
       className="border-b border-[var(--ui-rule)] bg-[var(--ui-ground)] py-11 sm:py-14 lg:py-16"
     >
       <div className={styles.sheet}>

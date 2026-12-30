@@ -22,6 +22,7 @@ export function YapiAbout({
     <section
       id="hakkimizda"
       aria-labelledby="ym-about-heading"
+      data-demo-section="about"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.split}>

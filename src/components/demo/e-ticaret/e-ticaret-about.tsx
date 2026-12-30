@@ -17,7 +17,12 @@ export function ETicaretAbout({ businessName, aboutText, trustBadges }: ETicaret
   if (paragraphs.length === 0 && trustBadges.length === 0) return null;
 
   return (
-    <section id="hakkimizda" aria-labelledby="et-about-heading" className="bg-white">
+    <section
+      id="hakkimizda"
+      aria-labelledby="et-about-heading"
+      data-demo-section="about"
+      className="bg-white"
+    >
       <div className={`${styles.container} py-12 sm:py-16 lg:py-20`}>
         <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div className="min-w-0">

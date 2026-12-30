@@ -17,7 +17,12 @@ export function EgitimTeachers({ people }: EgitimTeachersProps) {
   const isSingle = people.length === 1;
 
   return (
-    <section id="egitmenler" aria-labelledby="eg-teachers-title" className="py-5 sm:py-7 lg:py-9">
+    <section
+      id="egitmenler"
+      aria-labelledby="eg-teachers-title"
+      data-demo-section="team"
+      className="py-5 sm:py-7 lg:py-9"
+    >
       <div className={styles.boardContainer}>
         <div className="rounded-[26px] border border-[#171a1f]/10 bg-white p-5 sm:rounded-[30px] sm:p-8 lg:p-10">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">

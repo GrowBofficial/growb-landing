@@ -84,6 +84,7 @@ export function DemoPreviewBar({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            data-demo-signal-tap="publish"
             className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FFC300] px-3 text-[11px] font-extrabold text-[#0A0A0A] shadow-sm transition-all hover:bg-[#FFA000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC300] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F17] active:scale-[0.98] sm:px-3.5 sm:text-xs"
           >
             <span>Bu siteyi yayına al</span>

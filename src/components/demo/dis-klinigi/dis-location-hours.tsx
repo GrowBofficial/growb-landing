@@ -35,6 +35,7 @@ export function DisLocationHours({
     <section
       id="konum"
       aria-labelledby="dk-location-heading"
+      data-demo-section="contact"
       className={surface === "white" ? "bg-white" : "bg-[var(--dk-band)]"}
     >
       <div className={showLoungePhoto ? styles.split : styles.section}>

@@ -42,7 +42,7 @@ export function DisHero({ config, location, heroPhoto, actions }: DisHeroProps) 
   const telHref = buildTelHref(config.phone);
 
   return (
-    <section aria-labelledby="dk-hero-title" className={styles.heroBand}>
+    <section aria-labelledby="dk-hero-title" data-demo-section="hero" className={styles.heroBand}>
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <div className="flex flex-wrap items-center gap-2.5 text-[13.5px] font-semibold">

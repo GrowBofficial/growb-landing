@@ -41,9 +41,10 @@ export function ETicaretContactFooter({
     <footer
       id="iletisim"
       aria-label="Mağaza iletişim bilgileri"
+      data-demo-section="footer"
       className="border-t-2 border-[#111111] bg-white text-[#111111]"
     >
-      <div className={`${styles.container} py-12 sm:py-16 lg:py-20`}>
+      <div data-demo-section="contact" className={`${styles.container} py-12 sm:py-16 lg:py-20`}>
         <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
           <div className="min-w-0">
             <p className="text-[12px] font-extrabold uppercase tracking-[0.15em] text-[var(--et-brand-ink)]">

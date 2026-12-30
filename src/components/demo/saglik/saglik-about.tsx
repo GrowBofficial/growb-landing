@@ -22,6 +22,7 @@ export function SaglikAbout({
     <section
       id="hakkimizda"
       aria-labelledby="sg-about-heading"
+      data-demo-section="about"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.split}>

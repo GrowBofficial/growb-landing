@@ -23,6 +23,7 @@ export function YolYardimVehicles({ vehicleTypes, surface = "white" }: YolYardim
     <section
       id="arac-turleri"
       aria-labelledby="yy-vehicles-heading"
+      data-demo-section="vehicles"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.section}>
@@ -89,6 +90,7 @@ export function YolYardimAbout({
     <section
       id="hakkimizda"
       aria-labelledby="yy-about-heading"
+      data-demo-section="about"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.section}>

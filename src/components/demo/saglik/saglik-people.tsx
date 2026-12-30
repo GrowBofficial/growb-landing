@@ -17,6 +17,7 @@ export function SaglikPeople({ people, surface = "linen" }: SaglikPeopleProps) {
     <section
       id="ekip"
       aria-labelledby="sg-people-heading"
+      data-demo-section="team"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.band}>

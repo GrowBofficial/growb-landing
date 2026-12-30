@@ -82,6 +82,7 @@ export function UretimProducts({
     <section
       id="urunler"
       aria-labelledby="ui-products-title"
+      data-demo-section="products"
       className="border-b border-[var(--ui-rule)] bg-[var(--ui-ground)] py-11 sm:py-14 lg:py-16"
     >
       <div className={styles.sheet}>

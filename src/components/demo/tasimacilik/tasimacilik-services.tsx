@@ -104,7 +104,11 @@ export function TasimacilikServices({ services, surface = "white" }: ServicesPro
   if (services.length === 0) return null;
 
   return (
-    <section id="hizmetler" className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}>
+    <section
+      id="hizmetler"
+      data-demo-section="services"
+      className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
+    >
       <div className={styles.sectionTop}>
         <div className="md:sticky md:top-24">
           <h2>Hizmetlerimiz</h2>

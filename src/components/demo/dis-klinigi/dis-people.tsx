@@ -41,6 +41,7 @@ export function DisPeople({ people, surface = "white" }: DisPeopleProps) {
     <section
       id="ekip"
       aria-labelledby="dk-people-heading"
+      data-demo-section="team"
       className={surface === "white" ? "bg-white" : "bg-[var(--dk-band)]"}
     >
       <div className={styles.band}>

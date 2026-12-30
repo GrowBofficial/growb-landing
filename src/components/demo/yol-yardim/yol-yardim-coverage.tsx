@@ -38,6 +38,7 @@ export function YolYardimCoverage({ areas, city, surface = "mist" }: YolYardimCo
     <section
       id="bolgeler"
       aria-labelledby="yy-coverage-heading"
+      data-demo-section="coverage"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.section}>

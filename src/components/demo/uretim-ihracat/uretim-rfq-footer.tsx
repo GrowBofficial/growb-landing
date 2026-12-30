@@ -49,8 +49,13 @@ export function UretimRfqFooter({
   const hasEmail = Boolean(mailHref);
 
   return (
-    <footer id="teklif" aria-labelledby="ui-rfq-title" className="bg-[var(--ui-ground)]">
-      <div className={`${styles.sheet} py-12 sm:py-14 lg:py-16`}>
+    <footer
+      id="teklif"
+      aria-labelledby="ui-rfq-title"
+      data-demo-section="footer"
+      className="bg-[var(--ui-ground)]"
+    >
+      <div data-demo-section="contact" className={`${styles.sheet} py-12 sm:py-14 lg:py-16`}>
         <div className="flex flex-wrap items-start justify-between gap-4 pb-6">
           <div>
             <p

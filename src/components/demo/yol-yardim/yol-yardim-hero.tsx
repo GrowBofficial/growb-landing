@@ -18,7 +18,7 @@ export function YolYardimHero({ config, location, actions }: YolYardimHeroProps)
   const hoursLabel = config.workingHours ?? (config.is24Hours ? "7 Gün 24 Saat" : undefined);
 
   return (
-    <section aria-labelledby="yy-hero-title" className={styles.heroBand}>
+    <section aria-labelledby="yy-hero-title" data-demo-section="hero" className={styles.heroBand}>
       <Image
         src="/demo/yol-yardim/hero-yol-yardim.webp"
         alt="Emniyet şeridinde sarı ikaz lambaları yanan kayar kasa çekici ve yol kenarında bekleyen binek araç"

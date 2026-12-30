@@ -127,6 +127,7 @@ export function DisTreatments({ services, surface = "porcelain" }: DisTreatments
     <section
       id="tedaviler"
       aria-labelledby="dk-treatments-heading"
+      data-demo-section="services"
       className={surface === "white" ? "bg-white" : "bg-[var(--dk-band)]"}
     >
       <div className={styles.band}>

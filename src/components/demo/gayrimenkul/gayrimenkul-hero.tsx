@@ -54,7 +54,7 @@ export function GayrimenkulHero({
   const telHref = buildTelHref(config.phone);
 
   return (
-    <section aria-labelledby="gm-hero-title" className={styles.heroBand}>
+    <section aria-labelledby="gm-hero-title" data-demo-section="hero" className={styles.heroBand}>
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">

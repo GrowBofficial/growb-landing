@@ -50,6 +50,7 @@ export function EgitimBoardHero({
     <section
       id="programlar"
       aria-labelledby="eg-hero-question"
+      data-demo-section="hero"
       className="pb-6 pt-4 sm:pb-10 sm:pt-7 lg:pb-12 lg:pt-8"
     >
       <div className={styles.boardContainer}>

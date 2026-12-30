@@ -42,6 +42,7 @@ export function GayrimenkulAreas({ areas, intro, surface = "alabaster" }: Gayrim
     <section
       id="bolgeler"
       aria-labelledby="gm-areas-heading"
+      data-demo-section="coverage"
       className={surface === "white" ? "bg-white" : "bg-[var(--gm-band)]"}
     >
       <div className={styles.section}>

@@ -34,7 +34,7 @@ export function YapiHero({
   const extraCount = Math.max(0, services.length - previewServices.length);
 
   return (
-    <section aria-labelledby="ym-hero-title" className={styles.heroBand}>
+    <section aria-labelledby="ym-hero-title" data-demo-section="hero" className={styles.heroBand}>
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-bold uppercase tracking-[0.09em]">

@@ -38,6 +38,7 @@ export function YapiCoverage({ areas, city, hasFreeSurvey, surface = "white" }: 
     <section
       id="bolgeler"
       aria-labelledby="ym-coverage-heading"
+      data-demo-section="coverage"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.section}>

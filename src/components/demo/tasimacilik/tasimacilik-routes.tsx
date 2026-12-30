@@ -29,6 +29,7 @@ export function TasimacilikRoutes({ routes, surface = "paper" }: TasimacilikRout
   return (
     <section
       id="guzergahlar"
+      data-demo-section="routes"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.sectionTop}>

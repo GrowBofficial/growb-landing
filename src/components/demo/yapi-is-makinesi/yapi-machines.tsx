@@ -53,6 +53,7 @@ export function YapiMachines({ machines, surface = "concrete" }: YapiMachinesPro
     <section
       id="makineler"
       aria-labelledby="ym-machines-heading"
+      data-demo-section="machines"
       className={surface === "white" ? "bg-white" : "bg-[var(--demo-paper)]"}
     >
       <div className={styles.section}>

@@ -22,6 +22,7 @@ export function GayrimenkulAbout({
     <section
       id="hakkimizda"
       aria-labelledby="gm-about-heading"
+      data-demo-section="about"
       className={surface === "white" ? "bg-white" : "bg-[var(--gm-band)]"}
     >
       <div className={styles.split}>

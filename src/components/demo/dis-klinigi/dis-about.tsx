@@ -22,6 +22,7 @@ export function DisAbout({
     <section
       id="hakkimizda"
       aria-labelledby="dk-about-heading"
+      data-demo-section="about"
       className={surface === "white" ? "bg-white" : "bg-[var(--dk-band)]"}
     >
       <div className={styles.split}>
