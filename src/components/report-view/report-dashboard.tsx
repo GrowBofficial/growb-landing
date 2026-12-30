@@ -33,6 +33,7 @@ export interface ReportDashboardProps {
   url?: string;
   domain?: string;
   reportDate?: string;
+  variant?: "public" | "panel";
 }
 
 function formatReportDateTr(rawDate?: string): string {
@@ -69,7 +70,9 @@ export const ReportDashboard: React.FC<ReportDashboardProps> = ({
   url,
   domain,
   reportDate,
+  variant = "public",
 }) => {
+  const isPanel = variant === "panel";
   const hasInitialScreenshot = Boolean(report.screenshotUrl && report.screenshotUrl.trim());
   const [showScreenshotCol, setShowScreenshotCol] = useState(hasInitialScreenshot);
 
@@ -98,17 +101,23 @@ export const ReportDashboard: React.FC<ReportDashboardProps> = ({
 
   return (
     <>
-      {/* Automatic Lowest-Metric Hellish Red Warning Popup (outside PDF capture root) */}
-      <ReportLowestMetricModal sections={sections} domain={displayDomain} />
+      {/* Automatic Lowest-Metric Hellish Red Warning Popup (public view only, outside PDF capture root) */}
+      {!isPanel && <ReportLowestMetricModal sections={sections} domain={displayDomain} />}
 
-      {/* Big Fixed Top-Right "PDF'ye Dönüştür" Direct Download Button */}
-      <ReportPdfButton targetId="growb-report-capture-root" domain={displayDomain} />
+      {/* "PDF'ye Dönüştür" Direct Download Button */}
+      <ReportPdfButton
+        targetId="growb-report-capture-root"
+        domain={displayDomain}
+        placement={isPanel ? "inline" : "fixed"}
+      />
 
       {/* Capture Root for Razor-Sharp Direct PDF Generation */}
       <div
         id="growb-report-capture-root"
         data-testid="report-dashboard"
-        className="mx-auto w-full max-w-7xl bg-[#0A0A0A] px-4 pb-16 pt-4 sm:px-6 lg:px-8"
+        className={`mx-auto w-full max-w-7xl bg-[#0A0A0A] px-4 sm:px-6 lg:px-8 ${
+          isPanel ? "pb-8 pt-3" : "pb-16 pt-4"
+        }`}
       >
         {/* Executive Report Banner */}
         <div className="relative overflow-hidden rounded-[2rem] border border-[#FFC300]/30 bg-gradient-to-br from-[#191507] via-[#121212] to-[#0E0E0E] p-6 shadow-2xl sm:p-10">
@@ -245,47 +254,49 @@ export const ReportDashboard: React.FC<ReportDashboardProps> = ({
         {/* Dynamic Sections & Post-it Sticky Cards */}
         <ReportPostitCards sections={sections} />
 
-        {/* Bottom Agency Action Card */}
-        <div className="mt-12 overflow-hidden rounded-[2rem] border border-[#FFC300]/30 bg-gradient-to-r from-[#171307] via-[#121212] to-[#171307] p-6 shadow-2xl sm:p-10">
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#FFC300]">
-                GROWB DİJİTAL BÜYÜME EKİBİ
-              </span>
-              <h2 className="mt-2 font-sans text-2xl font-black tracking-tight text-white sm:text-3xl">
-                Bu Aksiyon Önerilerini Siteniz İçin Biz Uygulayalım
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-300 sm:text-base">
-                Sayfa hızı optimizasyonundan teknik SEO altyapısına, dönüşüm odaklı arayüz
-                yenilemesinden Google &amp; Meta performans reklamlarına kadar tüm süreci anahtar
-                teslim yönetiyoruz.
-              </p>
-            </div>
+        {/* Bottom Agency Action Card (public view only — hidden in bare panel iframe) */}
+        {!isPanel && (
+          <div className="mt-12 overflow-hidden rounded-[2rem] border border-[#FFC300]/30 bg-gradient-to-r from-[#171307] via-[#121212] to-[#171307] p-6 shadow-2xl sm:p-10">
+            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+              <div className="max-w-2xl">
+                <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#FFC300]">
+                  GROWB DİJİTAL BÜYÜME EKİBİ
+                </span>
+                <h2 className="mt-2 font-sans text-2xl font-black tracking-tight text-white sm:text-3xl">
+                  Bu Aksiyon Önerilerini Siteniz İçin Biz Uygulayalım
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-300 sm:text-base">
+                  Sayfa hızı optimizasyonundan teknik SEO altyapısına, dönüşüm odaklı arayüz
+                  yenilemesinden Google &amp; Meta performans reklamlarına kadar tüm süreci anahtar
+                  teslim yönetiyoruz.
+                </p>
+              </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={SITE_CONFIG.getWhatsappUrl(
-                  `Merhaba GrowB Dijital, ${displayDomain} sitemin performans raporunu inceledim. İyileştirme süreci hakkında görüşmek istiyorum.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FFC300] px-6 py-3.5 text-sm font-black text-[#0A0A0A] shadow-lg transition-all hover:bg-[#FFA000]"
-              >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                <span>Uzmanla Raporu Değerlendir</span>
-                <ArrowUpRight className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={SITE_CONFIG.getWhatsappUrl(
+                    `Merhaba GrowB Dijital, ${displayDomain} sitemin performans raporunu inceledim. İyileştirme süreci hakkında görüşmek istiyorum.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FFC300] px-6 py-3.5 text-sm font-black text-[#0A0A0A] shadow-lg transition-all hover:bg-[#FFA000]"
+                >
+                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                  <span>Uzmanla Raporu Değerlendir</span>
+                  <ArrowUpRight className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                </a>
 
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:border-[#FFC300]/40 hover:text-[#FFC300]"
-              >
-                <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                <span>Başka Site Analiz Et</span>
-              </Link>
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:border-[#FFC300]/40 hover:text-[#FFC300]"
+                >
+                  <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                  <span>Başka Site Analiz Et</span>
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </>
   );

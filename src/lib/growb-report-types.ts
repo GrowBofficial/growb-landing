@@ -62,6 +62,14 @@ export interface JobStatusClientResponse {
   report: ClientReportDocument | null;
 }
 
+export interface ReportByIdClientDocument {
+  id: string;
+  url: string;
+  domain: string;
+  reportDate: string;
+  report: ClientReportDocument;
+}
+
 export interface ClientApiErrorResponse {
   statusCode: number;
   code: string;
@@ -203,6 +211,7 @@ const ERROR_MESSAGES_TR: Record<string, string> = {
     "Analiz servisi yetkilendirme doğrulaması başarısız oldu. Lütfen daha sonra tekrar deneyin.",
   JOB_NOT_FOUND:
     "Aradığınız analiz raporu bulunamadı veya bağlantının geçerlilik süresi dolmuş olabilir.",
+  REPORT_NOT_FOUND: "Aradığınız rapor bulunamadı veya bağlantı geçersiz olabilir.",
   NOT_FOUND: "İstenen analiz kaydı bulunamadı.",
   REPORT_ALREADY_QUEUED:
     "Bu web sitesi için şu anda devam eden bir analiz bulunuyor. Lütfen birkaç saniye bekleyin.",

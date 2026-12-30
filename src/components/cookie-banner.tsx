@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Cookie, X, Check } from "lucide-react";
 import { updateConsent } from "@/lib/analytics";
+import { isReportByIdPathname } from "@/lib/security-headers";
 
 export const CookieBanner: React.FC = () => {
   const pathname = usePathname();
   const isDemoRoute = pathname?.startsWith("/demo/") ?? false;
+  const isReportByIdRoute = isReportByIdPathname(pathname ?? "");
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -16,13 +18,20 @@ export const CookieBanner: React.FC = () => {
       setIsVisible(false);
       return;
     }
+    if (isReportByIdRoute) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("gorunum") === "panel") {
+        setIsVisible(false);
+        return;
+      }
+    }
     // Sadece tarayici ortaminda ve henuz onay verilmemisse goster
     const consent = localStorage.getItem("growb_cookie_consent");
     if (!consent) {
       const timer = setTimeout(() => setIsVisible(true), 1200);
       return () => clearTimeout(timer);
     }
-  }, [isDemoRoute]);
+  }, [isDemoRoute, isReportByIdRoute, pathname]);
 
   const handleAcceptAll = () => {
     updateConsent("all");

@@ -3,6 +3,7 @@ import {
   ClientApiErrorResponse,
   ClientReportDocument,
   getErrorMessageTr,
+  ReportByIdClientDocument,
   ReportNote,
   ReportSection,
 } from "@/lib/growb-report-types";
@@ -308,4 +309,98 @@ export function extractForwardHeaders(request: Request, apiKey: string): Record<
   }
 
   return headers;
+}
+
+export type FetchReportByIdResult =
+  | { status: "ok"; data: ReportByIdClientDocument }
+  | { status: "not_found"; code: "VALIDATION_ERROR" | "REPORT_NOT_FOUND" }
+  | { status: "error"; code: string };
+
+const REPORT_BY_ID_TIMEOUT_MS = 15_000;
+
+export async function fetchReportById(reportId: string): Promise<FetchReportByIdResult> {
+  const trimmedId = typeof reportId === "string" ? reportId.trim() : "";
+
+  if (!isValidUuid(trimmedId)) {
+    return { status: "not_found", code: "VALIDATION_ERROR" };
+  }
+
+  const config = getReportApiConfig();
+  if (!config.ok) {
+    return { status: "error", code: "CONFIG_MISSING" };
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REPORT_BY_ID_TIMEOUT_MS);
+
+  let upstreamRes: Response;
+  try {
+    upstreamRes = await fetch(
+      `${config.baseUrl}/v1/reports/by-id/${encodeURIComponent(trimmedId)}`,
+      {
+        method: "GET",
+        headers: {
+          "x-api-key": config.apiKey,
+          Accept: "application/json",
+        },
+        cache: "no-store",
+        signal: controller.signal,
+      }
+    );
+  } catch (err) {
+    console.error(`[GROWB REPORT API] Failed to fetch report by id ${trimmedId}:`, err);
+    return { status: "error", code: "UPSTREAM_UNREACHABLE" };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+
+  if (!upstreamRes.ok) {
+    let parsedCode = "";
+    try {
+      const rawText = await upstreamRes.text();
+      if (rawText) {
+        const parsed = JSON.parse(rawText) as Record<string, unknown>;
+        if (typeof parsed.code === "string" && parsed.code.trim()) {
+          parsedCode = parsed.code.trim().toUpperCase();
+        }
+      }
+    } catch {
+      // Upstream returned non-JSON body
+    }
+
+    if (upstreamRes.status === 400 || parsedCode === "VALIDATION_ERROR") {
+      return { status: "not_found", code: "VALIDATION_ERROR" };
+    }
+
+    if (upstreamRes.status === 404 || parsedCode === "REPORT_NOT_FOUND") {
+      return { status: "not_found", code: "REPORT_NOT_FOUND" };
+    }
+
+    return {
+      status: "error",
+      code: parsedCode || inferDefaultErrorCode(upstreamRes.status),
+    };
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = (await upstreamRes.json()) as Record<string, unknown>;
+  } catch {
+    return { status: "error", code: "HTTP_ERROR" };
+  }
+
+  if (!body || typeof body !== "object" || !body.report || typeof body.report !== "object") {
+    return { status: "error", code: "HTTP_ERROR" };
+  }
+
+  return {
+    status: "ok",
+    data: {
+      id: typeof body.id === "string" && body.id.trim() ? body.id.trim() : trimmedId,
+      url: typeof body.url === "string" ? body.url : "",
+      domain: typeof body.domain === "string" ? body.domain : "",
+      reportDate: typeof body.reportDate === "string" ? body.reportDate : "",
+      report: toClientReportDocument(body.report as UpstreamReportDocument),
+    },
+  };
 }

@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
+import { NextRequest } from "next/server";
+import { middleware } from "@/middleware";
 import {
   normalizeTurkishPhone,
   escapeHtml,
@@ -213,7 +215,7 @@ describe("Penetrasyon & Siber Güvenlik Test Paketi", () => {
   });
 
   describe("7. HTTP Güvenlik Başlıkları Yapılandırma Denetimi", () => {
-    it("next.config.js tüm kritik güvenlik başlıklarını eksiksiz sağlar", async () => {
+    it("next.config.js ve middleware tüm kritik güvenlik başlıklarını eksiksiz sağlar", async () => {
       const headersConfig = await nextConfig.headers();
       const globalRule = headersConfig.find((rule: { source: string }) => rule.source === "/(.*)");
 
@@ -222,19 +224,21 @@ describe("Penetrasyon & Siber Güvenlik Test Paketi", () => {
         globalRule.headers.map((h: { key: string; value: string }) => [h.key, h.value])
       );
 
-      // CSP
-      expect(headersMap.has("Content-Security-Policy")).toBe(true);
-      expect(headersMap.get("Content-Security-Policy")).toContain("default-src 'self'");
-      expect(headersMap.get("Content-Security-Policy")).toContain("object-src 'none'");
+      // CSP ve X-Frame-Options (middleware üzerinden rota bazlı dinamik uygulanır)
+      const homeRes = middleware(new NextRequest("https://growbdijital.com/"));
+      const csp = homeRes.headers.get("Content-Security-Policy") ?? "";
+      expect(csp).toContain("default-src 'self'");
+      expect(csp).toContain("object-src 'none'");
+      expect(csp).toContain("frame-ancestors 'self'");
+
+      // X-Frame-Options (Clickjacking önleme)
+      expect(homeRes.headers.get("X-Frame-Options")).toBe("SAMEORIGIN");
 
       // HSTS
       expect(headersMap.get("Strict-Transport-Security")).toContain("max-age=63072000");
 
       // X-Content-Type-Options
       expect(headersMap.get("X-Content-Type-Options")).toBe("nosniff");
-
-      // X-Frame-Options (Clickjacking önleme)
-      expect(headersMap.get("X-Frame-Options")).toBe("SAMEORIGIN");
 
       // X-XSS-Protection (OWASP/MDN: 0 deprecated/vulnerable block mode disabled)
       expect(headersMap.get("X-XSS-Protection")).toBe("0");

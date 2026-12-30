@@ -11,29 +11,43 @@ import {
   trackPageView,
   hasAnalyticsConsent,
 } from "@/lib/analytics";
+import { isReportByIdPathname } from "@/lib/security-headers";
 
 export const AnalyticsProvider: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname();
   const isDemoRoute = pathname?.startsWith("/demo/") ?? false;
+  const isReportByIdRoute = isReportByIdPathname(pathname ?? "");
+  const [isPanelReport, setIsPanelReport] = React.useState(isReportByIdRoute);
   const [hasTrackingConsent, setHasTrackingConsent] = React.useState(false);
+
+  useEffect(() => {
+    if (!isReportByIdRoute) {
+      setIsPanelReport(false);
+      return;
+    }
+    const params = new URLSearchParams(window.location.search);
+    setIsPanelReport(params.get("gorunum") === "panel");
+  }, [isReportByIdRoute, pathname]);
+
+  const isSuppressed = isDemoRoute || isPanelReport;
 
   // 1. Consent Mode v2'yi en basta baslat ve mevcut riza durumunu oku
   useEffect(() => {
-    if (isDemoRoute) return;
+    if (isSuppressed) return;
     initConsentMode();
     setHasTrackingConsent(hasAnalyticsConsent());
-  }, [isDemoRoute]);
+  }, [isSuppressed]);
 
   // 2. Sayfa degisimlerinde otomatik page_view gonder
   useEffect(() => {
-    if (pathname && !isDemoRoute) {
+    if (pathname && !isSuppressed) {
       trackPageView(window.location.href);
     }
-  }, [pathname, isDemoRoute]);
+  }, [pathname, isSuppressed]);
 
   // 3. Cerez onay tercihi degistiginde consent guncelle
   useEffect(() => {
-    if (isDemoRoute) return;
+    if (isSuppressed) return;
     const handleConsentChange = () => {
       const consentGiven = hasAnalyticsConsent();
       setHasTrackingConsent(consentGiven);
@@ -46,9 +60,9 @@ export const AnalyticsProvider: React.FC<{ children?: React.ReactNode }> = ({ ch
     return () => {
       window.removeEventListener("cookie_consent_updated", handleConsentChange);
     };
-  }, [pathname, isDemoRoute]);
+  }, [pathname, isSuppressed]);
 
-  if (isDemoRoute) {
+  if (isSuppressed) {
     return <>{children}</>;
   }
 

@@ -6,6 +6,7 @@ import { CheckCircle2, ExternalLink, FileDown, Loader2, Share2, X } from "lucide
 export interface ReportPdfButtonProps {
   targetId: string;
   domain?: string;
+  placement?: "fixed" | "inline";
 }
 
 interface ReadyPdfState {
@@ -71,7 +72,11 @@ function triggerBlobDownload(blobUrl: string, filename: string): void {
   document.body.removeChild(anchor);
 }
 
-export const ReportPdfButton: React.FC<ReportPdfButtonProps> = ({ targetId, domain }) => {
+export const ReportPdfButton: React.FC<ReportPdfButtonProps> = ({
+  targetId,
+  domain,
+  placement = "fixed",
+}) => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [errorTr, setErrorTr] = useState<string | null>(null);
   const [readyPdf, setReadyPdf] = useState<ReadyPdfState | null>(null);
@@ -326,15 +331,25 @@ export const ReportPdfButton: React.FC<ReportPdfButtonProps> = ({ targetId, doma
     }
   };
 
+  const wrapperClasses =
+    placement === "inline"
+      ? "mx-auto flex w-full max-w-7xl flex-col items-end gap-2 px-4 pt-4 sm:px-6 lg:px-8"
+      : "fixed right-3 top-3 z-[60] flex flex-col items-end gap-2 sm:right-6 sm:top-6";
+
+  const buttonClasses =
+    placement === "inline"
+      ? "inline-flex items-center gap-2 rounded-2xl border-2 border-black/15 bg-[#FFC300] px-4 py-2.5 font-sans text-sm font-black tracking-tight text-[#0A0A0A] shadow-[0_12px_32px_rgba(255,195,0,0.3)] transition-all duration-200 hover:scale-[1.02] hover:bg-[#FFA000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98] disabled:cursor-wait disabled:opacity-90 sm:gap-2.5 sm:px-6 sm:py-3 sm:text-base"
+      : "inline-flex items-center gap-2.5 rounded-2xl border-2 border-black/15 bg-[#FFC300] px-4 py-3 font-sans text-sm font-black tracking-tight text-[#0A0A0A] shadow-[0_20px_50px_rgba(255,195,0,0.4)] transition-all duration-200 hover:scale-[1.03] hover:bg-[#FFA000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98] disabled:cursor-wait disabled:opacity-90 sm:gap-3 sm:px-8 sm:py-4 sm:text-lg";
+
   return (
-    <div className="fixed right-3 top-3 z-[60] flex flex-col items-end gap-2 sm:right-6 sm:top-6">
+    <div className={wrapperClasses}>
       <button
         type="button"
         data-testid="report-pdf-download-btn"
         onClick={handleDownloadPdf}
         disabled={isGenerating}
         aria-busy={isGenerating}
-        className="inline-flex items-center gap-2.5 rounded-2xl border-2 border-black/15 bg-[#FFC300] px-4 py-3 font-sans text-sm font-black tracking-tight text-[#0A0A0A] shadow-[0_20px_50px_rgba(255,195,0,0.4)] transition-all duration-200 hover:scale-[1.03] hover:bg-[#FFA000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98] disabled:cursor-wait disabled:opacity-90 sm:gap-3 sm:px-8 sm:py-4 sm:text-lg"
+        className={buttonClasses}
       >
         {isGenerating ? (
           <>

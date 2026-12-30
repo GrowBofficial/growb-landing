@@ -104,6 +104,11 @@ UPSTASH_REDIS_REST_TOKEN=your_upstash_token
 
 # Google PageSpeed API (Opsiyonel - Tanımlanmazsa Lighthouse Fallback Çalışır)
 PAGESPEED_API_KEY=your_google_pagespeed_api_key
+
+# GrowB Rapor Paneli Iframe Çerçeveleme (Opsiyonel - Sunucu tarafı)
+# /rapor/<reportId>?gorunum=panel sayfasını iframe içinde açabilecek ek origin adresleri (boşluk veya virgülle ayrılır).
+# Tanımlanmazsa yalnızca https://admin.growbdijital.com izinli olur.
+REPORT_FRAME_ANCESTORS=http://localhost:3002
 ```
 
 ---
