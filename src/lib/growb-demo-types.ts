@@ -102,16 +102,16 @@ export const YolYardimDemoConfigSchema = z.object({
   sector: z.literal("yol_yardim"),
   is24Hours: z.boolean(),
   avgArrivalMinutes: z.number().int().min(1).max(1440).optional(),
-  coverageAreas: stringListSchema(30, 100),
-  services: stringListSchema(30, 120),
+  coverageAreas: stringListSchema(30, 100).default([]),
+  services: stringListSchema(30, 120).default([]),
   vehicleTypes: stringListSchema(20, 80).optional(),
 });
 
 export const TasimacilikDemoConfigSchema = z.object({
   ...DemoCommonConfigShape,
   sector: z.literal("tasimacilik"),
-  serviceModes: stringListSchema(30, 120),
-  routes: stringListSchema(40, 120),
+  serviceModes: stringListSchema(30, 120).default([]),
+  routes: stringListSchema(40, 120).default([]),
   hasInsuredShipping: z.boolean(),
   hasElevatorService: z.boolean(),
   hasPackagingService: z.boolean(),
@@ -210,6 +210,7 @@ export const PublicDemoPayloadSchema = z
     config: DemoSiteConfigSchema,
     expiresAt: z.string().trim().min(1),
     remainingSeconds: z.number().finite().min(0),
+    startsWhenSent: z.boolean().optional(),
     contact: z
       .unknown()
       .optional()

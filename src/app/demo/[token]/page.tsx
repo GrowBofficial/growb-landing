@@ -137,6 +137,7 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
         businessName={demo.businessName}
         expiresAt={demo.expiresAt}
         remainingSeconds={demo.remainingSeconds}
+        startsWhenSent={demo.startsWhenSent}
         isPreview={preview}
         contact={demo.contact}
       />

@@ -10,10 +10,13 @@ import {
 } from "@/lib/demo-contact";
 import { formatRemainingTimeTr } from "@/lib/growb-demo-types";
 
+export const DEMO_STARTS_WHEN_SENT_LABEL = "48 saat, gönderilince başlar";
+
 export interface DemoPreviewBarProps {
   businessName: string;
   expiresAt: string;
   remainingSeconds: number;
+  startsWhenSent?: boolean;
   isPreview?: boolean;
   contact?: DemoContact | null;
 }
@@ -22,12 +25,17 @@ export function DemoPreviewBar({
   businessName,
   expiresAt,
   remainingSeconds,
+  startsWhenSent = false,
   isPreview = false,
   contact,
 }: DemoPreviewBarProps) {
   const [secondsLeft, setSecondsLeft] = useState<number>(Math.max(0, Math.floor(remainingSeconds)));
 
   useEffect(() => {
+    if (startsWhenSent) {
+      return;
+    }
+
     const expiryMs = Date.parse(expiresAt);
     const hasValidExpiry = Number.isFinite(expiryMs);
 
@@ -42,9 +50,11 @@ export function DemoPreviewBar({
 
     const intervalId = window.setInterval(tick, 30_000);
     return () => window.clearInterval(intervalId);
-  }, [expiresAt]);
+  }, [expiresAt, startsWhenSent]);
 
-  const countdownText = formatRemainingTimeTr(secondsLeft);
+  const countdownText = startsWhenSent
+    ? DEMO_STARTS_WHEN_SENT_LABEL
+    : formatRemainingTimeTr(secondsLeft);
   const { whatsappHref, telHref } = resolveDemoContactLinks(
     contact,
     buildDemoPublishMessage(businessName)
@@ -64,12 +74,20 @@ export function DemoPreviewBar({
             </span>
           </span>
 
-          <span className="inline-flex min-w-0 shrink items-center gap-1.5 whitespace-nowrap rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-200 sm:py-0.5 sm:text-xs">
+          <span
+            className={`inline-flex min-w-0 shrink items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-200 sm:whitespace-nowrap sm:py-0.5 sm:text-xs ${
+              startsWhenSent ? "whitespace-normal leading-tight" : "whitespace-nowrap"
+            }`}
+          >
             <Clock className="h-3.5 w-3.5 shrink-0 text-[#FFC300]" aria-hidden="true" />
-            <span className="truncate">
-              <span className="sr-only sm:not-sr-only">Kalan süre: </span>
+            {startsWhenSent ? (
               <strong className="font-semibold text-white">{countdownText}</strong>
-            </span>
+            ) : (
+              <span className="truncate">
+                <span className="sr-only sm:not-sr-only">Kalan süre: </span>
+                <strong className="font-semibold text-white">{countdownText}</strong>
+              </span>
+            )}
           </span>
 
           {isPreview && (

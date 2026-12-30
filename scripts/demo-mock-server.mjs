@@ -1787,6 +1787,14 @@ const DEMO_FIXTURES = {
     code: "DEMO_EXPIRED",
     contact: { phone: "not-a-phone" },
   },
+  "demo-starts-when-sent-0068": {
+    status: 200,
+    config: FULL_CONFIG,
+    contact: DEMO_CONTACT_SAMPLE,
+    startsWhenSent: true,
+    expiresAt: "2020-01-01T00:00:00.000Z",
+    remainingSeconds: 0,
+  },
 };
 
 const server = http.createServer((req, res) => {
@@ -1829,9 +1837,12 @@ const server = http.createServer((req, res) => {
     sector: entry.config.sector,
     businessName: entry.config.businessName,
     config: entry.config,
-    expiresAt: in47Hours(),
-    remainingSeconds: 47 * 3600 + 18 * 60,
+    expiresAt: entry.expiresAt ?? in47Hours(),
+    remainingSeconds: entry.remainingSeconds ?? 47 * 3600 + 18 * 60,
   };
+  if (entry.startsWhenSent !== undefined) {
+    payload.startsWhenSent = entry.startsWhenSent;
+  }
   if (entry.contact !== undefined) {
     payload.contact = entry.contact;
   }

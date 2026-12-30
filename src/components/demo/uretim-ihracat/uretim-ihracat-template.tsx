@@ -69,9 +69,8 @@ export function UretimIhracatTemplate({ config, initialLang = "tr" }: UretimIhra
   const showCapabilities = capabilities.length > 0;
   const showCertificates = certificates.length > 0;
   const showCountries = exportCountries.length > 0;
-  const showAbout = Boolean(
-    config.aboutText || config.aboutTextEn || config.capacitySummary || trustBadges.length > 0
-  );
+  const activeAbout = lang === "en" ? (config.aboutTextEn ?? config.aboutText) : config.aboutText;
+  const showAbout = Boolean(activeAbout || config.capacitySummary || trustBadges.length > 0);
 
   const primaryQuote = resolvePrimaryQuoteLink({
     businessName: config.businessName,

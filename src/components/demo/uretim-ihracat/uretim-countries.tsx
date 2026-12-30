@@ -12,6 +12,8 @@ interface UretimCountriesProps {
 }
 
 export function UretimCountries({ sectionIndex, countries, lang, copy }: UretimCountriesProps) {
+  if (countries.length === 0) return null;
+
   return (
     <section
       id="ihracat"

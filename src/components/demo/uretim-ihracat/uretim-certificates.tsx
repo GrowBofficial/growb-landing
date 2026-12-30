@@ -16,6 +16,8 @@ export function UretimCertificates({
   lang,
   copy,
 }: UretimCertificatesProps) {
+  if (certificates.length === 0) return null;
+
   return (
     <section
       id="belgeler"

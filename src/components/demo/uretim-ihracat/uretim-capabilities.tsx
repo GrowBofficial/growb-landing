@@ -19,6 +19,8 @@ export function UretimCapabilities({
   lang,
   copy,
 }: UretimCapabilitiesProps) {
+  if (capabilities.length === 0) return null;
+
   const initialItems = capabilities.slice(0, VISIBLE_CAPABILITIES);
   const extraItems = capabilities.slice(VISIBLE_CAPABILITIES);
 

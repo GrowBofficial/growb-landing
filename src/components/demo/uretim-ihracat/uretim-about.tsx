@@ -35,6 +35,8 @@ export function UretimAbout({
 
   const hasSidebar = Boolean(capacitySummary || trustBadges.length > 0);
 
+  if (paragraphs.length === 0 && !hasSidebar) return null;
+
   return (
     <section
       id="hakkimizda"
